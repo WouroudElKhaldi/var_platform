@@ -1,0 +1,16 @@
+[
+  {
+    "id": "err-1",
+    "factCheck": {
+      "id": "fc-1",
+      "slug": "currency-collapse-video",
+      "titleAr": "فيديو متداول يزعم انهيارًا فوريًا لسعر الصرف مفبرك بالمونتاج",
+      "titleEn": "Viral video claiming instant currency collapse is edited footage"
+    },
+    "reporterName": "مستخدم",
+    "reporterEmail": "user@example.com",
+    "message": "أعتقد أن أحد الروابط في المصادر لا يعمل.",
+    "status": "NEW",
+    "createdAt": "2026-08-17T08:00:00.000Z"
+  }
+]

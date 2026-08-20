@@ -1,0 +1,30 @@
+[
+  {
+    "id": "c-1",
+    "factCheckId": "fc-1",
+    "user": {
+      "id": "u-public-4",
+      "name": "قارئ",
+      "email": "reader1@example.com",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "body": "شكرًا على التوضيح، كنت شاهدت هذا الفيديو ولم أتأكد من مصدره.",
+    "status": "HIDDEN",
+    "createdAt": "2026-08-16T12:00:00.000Z"
+  },
+  {
+    "id": "c-2",
+    "factCheckId": "fc-2",
+    "user": {
+      "id": "u-public-5",
+      "name": "قارئة",
+      "email": "reader2@example.com",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "body": "تحقيق ممتاز، هل يمكن مشاركة أداة كشف الصور المستخدمة؟",
+    "status": "APPROVED",
+    "createdAt": "2026-08-06T09:00:00.000Z"
+  }
+]

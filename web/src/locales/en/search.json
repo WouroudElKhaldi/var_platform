@@ -1,0 +1,7 @@
+{
+  "title": "Search results",
+  "placeholder": "Search all content…",
+  "resultsFor": "Results for “{{query}}”",
+  "empty": "No results found.",
+  "type": { "factCheck": "Fact-check", "article": "Article", "resource": "Resource" }
+}

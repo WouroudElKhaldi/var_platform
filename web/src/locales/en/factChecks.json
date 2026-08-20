@@ -1,0 +1,49 @@
+{
+  "listing": {
+    "title": "Fact-checks",
+    "description": "Our full archive, filterable by topic, verdict, or keyword.",
+    "searchPlaceholder": "Search a claim…",
+    "searchSubmit": "Search",
+    "allCategories": "All topics",
+    "allVerdicts": "All verdicts",
+    "empty": "No matching results."
+  },
+  "detail": {
+    "claim": "The Claim",
+    "response": "The Verification",
+    "sources": "Sources",
+    "rightOfReply": "Right of reply",
+    "viewSource": "View source",
+    "archivedCopy": "Archived copy",
+    "by": "By",
+    "notFound": "This fact-check could not be found.",
+    "comments": "Comments",
+    "commentPlaceholder": "Write a comment…",
+    "commentSubmit": "Post",
+    "commentPendingNote": "Your comment will appear once approved by moderators.",
+    "commentLoginPrompt": "Log in to leave a comment"
+  },
+  "home": {
+    "featuredTitle": "Latest fact-checks",
+    "verdictWidgetTitle": "Our verdicts at a glance",
+    "viewAll": "View all",
+    "liveLabel": "Live",
+    "readMore": "Read the full fact-check",
+    "aboutEyebrow": "Why VAR exists",
+    "aboutTitle": "Because trust shouldn’t be a guess",
+    "aboutBody": "In a media landscape flooded with rumors and manipulated content, VAR verifies what’s actually true — publishing every finding with the full evidence behind it, so credibility doesn’t have to be taken on faith.",
+    "aboutLink": "Learn more about us",
+    "aiEyebrow": "The new challenge",
+    "aiTitle": "Real news in the age of AI",
+    "aiIntro": "Generative AI has made fabricated articles, cloned voices, and deepfake video easier to produce than ever — and harder to tell apart from the real thing at a glance. This is exactly the gap VAR exists to close.",
+    "aiPoint1Title": "AI-generated text & headlines",
+    "aiPoint1Body": "We trace suspicious articles back to their source and check whether the claims inside hold up against verifiable facts — not just whether the writing sounds convincing.",
+    "aiPoint2Title": "Deepfake video & audio",
+    "aiPoint2Body": "We examine manipulated video and cloned-voice recordings for the digital and contextual inconsistencies that give synthetic media away.",
+    "aiPoint3Title": "Manipulated & out-of-context images",
+    "aiPoint3Body": "Reverse image search and metadata analysis show us when a real photo is being used to tell a fake story.",
+    "ctaTitle": "Seen something that looks fake?",
+    "ctaBody": "Send it to our team for verification — text, a link, a photo, or a video. We’ll check it and publish our findings.",
+    "ctaButton": "Submit a claim"
+  }
+}

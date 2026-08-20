@@ -1,0 +1,30 @@
+[
+  {
+    "id": "r-trainee",
+    "name": "Trainee",
+    "descriptionAr": "يعمل فقط على البلاغات المسندة إليه",
+    "descriptionEn": "Works only on assigned reports",
+    "isSystemDefault": true
+  },
+  {
+    "id": "r-editor",
+    "name": "Editor",
+    "descriptionAr": "يعمل على أي بلاغ ويكتب تقارير التحقق",
+    "descriptionEn": "Works on any report, drafts fact-checks",
+    "isSystemDefault": true
+  },
+  {
+    "id": "r-supervisor",
+    "name": "Supervisor",
+    "descriptionAr": "يسند البلاغات وينشر المحتوى المعتمد",
+    "descriptionEn": "Assigns reports, publishes approved content",
+    "isSystemDefault": true
+  },
+  {
+    "id": "r-admin",
+    "name": "Admin",
+    "descriptionAr": "صلاحية كاملة على المنصة",
+    "descriptionEn": "Full platform access",
+    "isSystemDefault": true
+  }
+]

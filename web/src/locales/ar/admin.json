@@ -1,0 +1,427 @@
+{
+  "common": {
+    "add": "إضافة",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "export": "تصدير CSV",
+    "name": "الاسم",
+    "actions": "إجراءات"
+  },
+  "articlesManager": {
+    "title": "إدارة المقالات",
+    "description": "الأخبار والادّعاءات التي كتب الفريق مقالات كاملة حولها.",
+    "columns": {
+      "title": "العنوان",
+      "status": "الحالة",
+      "category": "الفئة",
+      "author": "الكاتب",
+      "origin": "المصدر"
+    },
+    "originSubmission": "بلاغ عام",
+    "originTeam": "رصد الفريق",
+    "empty": "لا توجد مقالات بعد.",
+    "deleteConfirmTitle": "حذف المقال؟",
+    "deleteConfirmDescription": "سيتم حذف \"{{title}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "resourcesManager": {
+    "title": "إدارة الموارد",
+    "description": "أدلة وتقارير ومواد مرجعية منشورة للجمهور.",
+    "columns": {
+      "title": "العنوان",
+      "type": "النوع",
+      "category": "الفئة"
+    },
+    "kind": {
+      "file": "ملف",
+      "link": "رابط",
+      "video": "فيديو",
+      "article": "مقال"
+    },
+    "empty": "لا توجد موارد بعد.",
+    "addTitle": "إضافة مورد",
+    "editTitle": "تعديل مورد",
+    "formDescription": "يحتوي كل مورد على ملف أو رابط أو فيديو، واحد فقط.",
+    "titleAr": "العنوان (عربي)",
+    "titleEn": "العنوان (إنجليزي)",
+    "descriptionAr": "الوصف (عربي)",
+    "descriptionEn": "الوصف (إنجليزي)",
+    "category": "الفئة",
+    "categoryPlaceholder": "مثال: دليل، تقرير",
+    "linkType": "النوع",
+    "urlValue": "الرابط",
+    "deleteConfirmTitle": "حذف المورد؟",
+    "deleteConfirmDescription": "سيتم حذف \"{{title}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "workshopsManager": {
+    "title": "إدارة الورش",
+    "description": "الورش والفعاليات، المفتوحة أو المغلقة للتسجيل.",
+    "columns": {
+      "title": "العنوان",
+      "format": "النمط",
+      "date": "التاريخ",
+      "registrations": "التسجيلات",
+      "status": "الحالة"
+    },
+    "format": {
+      "ONSITE": "حضوري",
+      "ONLINE": "عن بُعد",
+      "HYBRID": "مختلط"
+    },
+    "registrationOpen": "مفتوح",
+    "registrationClosed": "مغلق",
+    "empty": "لا توجد ورش بعد.",
+    "addTitle": "إضافة ورشة",
+    "editTitle": "تعديل ورشة",
+    "formDescription": "التفاصيل الأساسية للورشة. استخدم منشئ النموذج لإدارة حقول التسجيل.",
+    "titleAr": "العنوان (عربي)",
+    "titleEn": "العنوان (إنجليزي)",
+    "descriptionAr": "الوصف (عربي)",
+    "descriptionEn": "الوصف (إنجليزي)",
+    "locationOrPlatformNote": "ملاحظة الموقع أو المنصة",
+    "capacity": "السعة",
+    "startsAt": "تبدأ في",
+    "endsAt": "تنتهي في",
+    "registrationDeadline": "الموعد النهائي للتسجيل",
+    "formBuilderLink": "حقول نموذج التسجيل",
+    "deleteConfirmTitle": "حذف الورشة؟",
+    "deleteConfirmDescription": "سيتم حذف \"{{title}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "formBuilder": {
+    "title": "منشئ نموذج التسجيل",
+    "description": "أضف الحقول التي تريدها لهذه الورشة تحديدًا.",
+    "baseline": "الحقلان الأساسيان (الاسم والبريد) موجودان دائمًا ولا يمكن حذفهما.",
+    "baselineBadge": "أساسي",
+    "fieldNumber": "الحقل {{number}}",
+    "addField": "إضافة حقل",
+    "fieldType": "نوع الحقل",
+    "fieldTypes": {
+      "TEXT": "نص قصير",
+      "TEXTAREA": "نص طويل",
+      "EMAIL": "بريد إلكتروني",
+      "PHONE": "هاتف",
+      "SELECT": "قائمة منسدلة",
+      "MULTI_SELECT": "اختيار متعدد",
+      "RADIO": "اختيار فردي",
+      "DATE": "تاريخ",
+      "FILE": "رفع ملف"
+    },
+    "fieldLabel": "التسمية",
+    "required": "إلزامي",
+    "options": "الخيارات (مفصولة بفاصلة)",
+    "moveUp": "نقل الحقل لأعلى",
+    "moveDown": "نقل الحقل لأسفل"
+  },
+  "registrants": {
+    "title": "المسجّلون",
+    "columns": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "status": "الحالة"
+    },
+    "status": {
+      "REGISTERED": "مسجَّل",
+      "WAITLISTED": "قائمة انتظار",
+      "CANCELLED": "ملغى",
+      "ATTENDED": "حضر"
+    },
+    "total": "إجمالي المسجّلين",
+    "waitlisted": "قائمة الانتظار",
+    "empty": "لا يوجد مسجّلون بعد."
+  },
+  "media": {
+    "eyebrow": "الملفات",
+    "title": "مكتبة الوسائط",
+    "description": "الصور والفيديوهات المستخدمة في التحقّقات والمقالات والموارد.",
+    "empty": "لا توجد ملفات مرفوعة بعد.",
+    "dropHint": "اسحب الملفات وأفلتها هنا، أو تصفّح من جهازك.",
+    "upload": "رفع ملف",
+    "browse": "تصفّح الملفات",
+    "stats": {
+      "files": "إجمالي الملفات",
+      "images": "الصور",
+      "videos": "الفيديوهات"
+    }
+  },
+  "taxonomy": {
+    "eyebrow": "التصنيفات",
+    "nameAr": "الاسم بالعربية",
+    "nameEn": "الاسم بالإنجليزية",
+    "labelAr": "التسمية بالعربية",
+    "labelEn": "التسمية بالإنجليزية",
+    "slug": "المعرّف",
+    "order": "الترتيب",
+    "color": "اللون",
+    "dragHandle": "اسحب لإعادة الترتيب"
+  },
+  "topics": {
+    "title": "المواضيع",
+    "columns": {
+      "name": "الاسم",
+      "slug": "المعرّف",
+      "order": "الترتيب"
+    },
+    "empty": "لا توجد مواضيع بعد.",
+    "addTitle": "إضافة موضوع",
+    "editTitle": "تعديل موضوع",
+    "deleteTitle": "حذف الموضوع؟",
+    "deleteDescription": "سيتم حذف \"{{name}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "verdicts": {
+    "title": "تصنيفات الأحكام",
+    "columns": {
+      "label": "التسمية",
+      "color": "اللون",
+      "order": "الترتيب"
+    },
+    "empty": "لا توجد تصنيفات أحكام بعد.",
+    "addTitle": "إضافة تصنيف حكم",
+    "editTitle": "تعديل تصنيف حكم",
+    "deleteTitle": "حذف تصنيف الحكم؟",
+    "deleteDescription": "سيتم حذف \"{{name}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "tags": {
+    "title": "الوسوم",
+    "columns": {
+      "name": "الاسم",
+      "slug": "المعرّف"
+    },
+    "empty": "لا توجد وسوم بعد.",
+    "addTitle": "إضافة وسم",
+    "editTitle": "تعديل وسم",
+    "deleteTitle": "حذف الوسم؟",
+    "deleteDescription": "سيتم حذف \"{{name}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "commentModeration": {
+    "title": "إدارة التعليقات",
+    "description": "تعليقات على تحقّقات منشورة بانتظار قرار الإشراف.",
+    "columns": {
+      "body": "التعليق",
+      "author": "الكاتب",
+      "factCheck": "التحقّق",
+      "status": "الحالة"
+    },
+    "status": {
+      "PENDING": "قيد الانتظار",
+      "APPROVED": "مقبول",
+      "HIDDEN": "مخفي"
+    },
+    "pending": "تعليقات بانتظار المراجعة",
+    "approve": "موافقة",
+    "hide": "إخفاء",
+    "remove": "حذف التعليق",
+    "removeConfirmTitle": "حذف التعليق؟",
+    "removeConfirmDescription": "سيتم حذف هذا التعليق نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "empty": "لا توجد تعليقات بعد."
+  },
+  "errorReports": {
+    "title": "بلاغات الأخطاء",
+    "description": "تصحيحات ومشاكل أبلغ عنها القرّاء في تحقّقات منشورة.",
+    "columns": {
+      "message": "الرسالة",
+      "factCheck": "التحقّق",
+      "reporter": "المُبلِغ",
+      "status": "الحالة",
+      "date": "التاريخ"
+    },
+    "status": {
+      "NEW": "جديد",
+      "REVIEWED": "تمّت المراجعة",
+      "RESOLVED": "تم الحل",
+      "DISMISSED": "مرفوض"
+    },
+    "open": "بلاغات مفتوحة",
+    "markReviewed": "تعليم بأنه تمت مراجعته",
+    "markResolved": "تعليم بأنه تم حله",
+    "remove": "حذف بلاغ الخطأ",
+    "removeConfirmTitle": "حذف بلاغ الخطأ؟",
+    "removeConfirmDescription": "سيتم حذف هذا البلاغ نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "empty": "لا توجد بلاغات أخطاء بعد."
+  },
+  "contactMessages": {
+    "title": "رسائل التواصل",
+    "description": "رسائل مُرسَلة عبر نموذج التواصل في الموقع العام.",
+    "columns": {
+      "name": "الاسم",
+      "subject": "الموضوع",
+      "status": "الحالة",
+      "date": "التاريخ"
+    },
+    "status": {
+      "NEW": "جديدة",
+      "READ": "مقروءة",
+      "RESPONDED": "تم الرد"
+    },
+    "unread": "رسائل غير مقروءة",
+    "joinTeamBadge": "طلب انضمام",
+    "markRead": "تعليم كمقروءة",
+    "markResponded": "تعليم بأنه تم الرد",
+    "remove": "حذف رسالة من {{name}}",
+    "removeConfirmTitle": "حذف الرسالة؟",
+    "removeConfirmDescription": "سيتم حذف الرسالة من {{name}} نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "empty": "لا توجد رسائل تواصل بعد."
+  },
+  "newsletterSubscribers": {
+    "eyebrow": "النشرة البريدية",
+    "title": "المشتركون في النشرة",
+    "columns": {
+      "email": "البريد الإلكتروني",
+      "status": "الحالة",
+      "source": "المصدر"
+    },
+    "stats": {
+      "total": "إجمالي المشتركين",
+      "active": "نشط",
+      "unsubscribed": "ألغى الاشتراك"
+    },
+    "add": "إضافة مشترك",
+    "addTitle": "إضافة مشترك",
+    "addDescription": "إضافة مشترك مباشرة إلى قائمة النشرة البريدية.",
+    "unsubscribe": "إلغاء الاشتراك",
+    "resubscribe": "إعادة الاشتراك",
+    "remove": "إزالة {{email}}",
+    "removeConfirmTitle": "إزالة المشترك؟",
+    "removeConfirmDescription": "سيتم حذف {{email}} نهائيًا من قائمة المشتركين. لا يمكن التراجع عن هذا الإجراء.",
+    "empty": "لا يوجد مشتركون بعد."
+  },
+  "emailTemplates": {
+    "eyebrow": "البريد الإلكتروني",
+    "title": "قوالب البريد",
+    "add": "قالب جديد",
+    "addTitle": "قالب بريد جديد",
+    "editTitle": "تعديل القالب",
+    "formDescription": "التعديلات تُطبَّق في المرة القادمة التي يُرسَل فيها هذا القالب.",
+    "keyLabel": "معرّف القالب",
+    "keyPlaceholder": "مثال: workshop_reminder",
+    "keyHint": "معرّف فريد بصيغة برمجية — يستخدمه النظام لإيجاد هذا القالب، ولا يظهر للمستلمين.",
+    "columns": {
+      "key": "المعرّف",
+      "subject": "الموضوع",
+      "updatedAt": "آخر تعديل"
+    },
+    "editSubject": "الموضوع",
+    "editBody": "المحتوى",
+    "editDescription": "التعديلات تُطبَّق في المرة القادمة التي يُرسَل فيها هذا القالب.",
+    "lastEdited": "آخر تعديل {{time}}",
+    "deleteConfirmTitle": "حذف هذا القالب؟",
+    "deleteConfirmDescription": "سيُحذف \"{{subject}}\" نهائيًا. أي رسالة تلقائية تعتمد على هذا المعرّف لن تُرسَل حتى يوجد بديل عنه.",
+    "empty": "لا توجد قوالب بريد بعد."
+  },
+  "sendNewsletter": {
+    "eyebrow": "النشرة البريدية",
+    "title": "إرسال نشرة",
+    "description": "ستصل إلى {{count}} مشترك نشط.",
+    "formDescription": "اكتب الرسالة واختر الفئة التي ستستلمها.",
+    "template": "القالب أو محتوى مخصص",
+    "segment": "الفئة المستهدفة",
+    "allSubscribers": "كل المشتركين",
+    "recipientHint": "سيتم إرسال هذه النشرة إلى {{count}} مشترك نشط.",
+    "send": "إرسال",
+    "success": "تم إرسال النشرة.",
+    "successDetail": "تم التوصيل إلى {{count}} مشترك نشط.",
+    "sendAnother": "إرسال نشرة أخرى",
+    "subject": "الموضوع",
+    "content": "المحتوى"
+  },
+  "team": {
+    "title": "حسابات الفريق",
+    "columns": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "role": "الدور"
+    },
+    "invite": "دعوة عضو",
+    "addTitle": "إضافة عضو إلى الفريق",
+    "addDescription": "إنشاء حساب وتحديد دوره.",
+    "remove": "إزالة {{name}}",
+    "removeConfirmTitle": "إزالة عضو الفريق؟",
+    "removeConfirmDescription": "سيتم إزالة {{name}} من الفريق. لا يمكن التراجع عن هذا الإجراء.",
+    "cancel": "إلغاء"
+  },
+  "rolesPermissions": {
+    "title": "الأدوار والصلاحيات",
+    "createRole": "إنشاء دور جديد",
+    "systemDefault": "دور افتراضي",
+    "toggleCell": "{{permission}} — {{role}}"
+  },
+  "analytics": {
+    "title": "الإحصاءات",
+    "verdictDistribution": "توزيع الأحكام",
+    "verdictDistributionAlt": "رسم بياني شريطي للتحقّقات المنشورة موزّعة حسب الحكم",
+    "submissionsOverTime": "البلاغات عبر الوقت",
+    "submissionsOverTimeAlt": "رسم بياني خطي لعدد البلاغات في كل يوم",
+    "topFactChecks": "الأكثر قراءة",
+    "views": "مشاهدة",
+    "kpis": {
+      "published": "تحقّقات منشورة",
+      "totalViews": "إجمالي المشاهدات",
+      "pendingReview": "بانتظار المراجعة",
+      "newSubmissions": "بلاغات جديدة"
+    }
+  },
+  "activityLog": {
+    "title": "سجل النشاط",
+    "description": "كل عمليات الإنشاء والتعديل والنشر والحذف عبر المنصة.",
+    "columns": {
+      "category": "الفئة",
+      "action": "الإجراء",
+      "actor": "المستخدم",
+      "entity": "العنصر",
+      "date": "التاريخ"
+    },
+    "categories": {
+      "SUBMISSIONS": "البلاغات",
+      "CONTENT": "المحتوى",
+      "COMMENTS": "التعليقات",
+      "USERS_ROLES": "المستخدمون والأدوار",
+      "COMMUNICATIONS": "المراسلات",
+      "REGISTRATIONS": "التسجيلات",
+      "SETTINGS_BRANDING": "الإعدادات والهوية البصرية",
+      "AUTHENTICATION": "تسجيل الدخول"
+    },
+    "actions": {
+      "published": "نشر",
+      "assigned": "أسند",
+      "approved": "وافق على",
+      "role_assigned": "أسند دورًا إلى",
+      "login": "سجّل الدخول"
+    },
+    "systemActor": "النظام",
+    "allCategories": "كل الفئات",
+    "filterByCategory": "تصفية حسب الفئة",
+    "empty": "لا يوجد نشاط لهذه الفئة بعد."
+  },
+  "chatbot": {
+    "eyebrow": "المساعد الذكي",
+    "title": "المساعد الذكي",
+    "placeholder": "اسأل عن ادّعاء أو اطلب مساعدة في الصياغة...",
+    "send": "إرسال",
+    "disclaimer": "للاستخدام الداخلي فقط — لا يُنشر أي محتوى تلقائيًا."
+  },
+  "settings": {
+    "eyebrow": "الإعدادات العامة",
+    "title": "الإعدادات",
+    "description": "إدارة مظهر الهوية البصرية، وتفاصيل الموقع، وإعدادات الربط.",
+    "branding": "الهوية البصرية",
+    "brandingDescription": "الألوان والشعار المستخدمة في الموقع العام.",
+    "siteDetails": "تفاصيل الموقع",
+    "siteDetailsDescription": "المعلومات الأساسية عن موقع المؤسسة.",
+    "integrations": "إعدادات الربط",
+    "integrationsDescription": "الخدمات الخارجية المرتبطة بالمنصة.",
+    "primaryColor": "اللون الأساسي",
+    "secondaryColor": "اللون الثانوي",
+    "ctaColor": "لون الأزرار",
+    "logo": "الشعار",
+    "save": "حفظ الإعدادات",
+    "siteName": "اسم الموقع",
+    "smtpHost": "مضيف SMTP",
+    "geminiApiKey": "مفتاح Gemini API",
+    "logoAlt": "شعار VAR"
+  },
+  "myProfile": {
+    "eyebrow": "الحساب",
+    "title": "ملفي الشخصي",
+    "description": "بيانات حسابك، كما حدّدها المسؤول."
+  }
+}

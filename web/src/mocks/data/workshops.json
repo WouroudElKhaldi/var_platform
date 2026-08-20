@@ -1,0 +1,161 @@
+[
+  {
+    "id": "ev-1",
+    "slug": "osint-fundamentals",
+    "titleAr": "أساسيات OSINT للتحقق من المصادر المفتوحة",
+    "titleEn": "OSINT Fundamentals for Open-Source Verification",
+    "descriptionAr": "ورشة عملية تُعلّم أدوات التحقق مفتوحة المصدر المستخدمة في التحقيقات الصحفية اليومية.",
+    "descriptionEn": "A hands-on workshop teaching open-source verification tools used in day-to-day journalistic investigations.",
+    "format": "HYBRID",
+    "locationOrPlatformNote": "بيروت — مركز VAR للتدريب / بث مباشر عبر Zoom",
+    "capacity": 30,
+    "registeredCount": 22,
+    "registrationOpen": true,
+    "registrationDeadline": "2026-09-05T23:59:00.000Z",
+    "startsAt": "2026-09-10T16:00:00.000Z",
+    "endsAt": "2026-09-10T19:00:00.000Z",
+    "coverImageUrl": null,
+    "formFields": [
+      {
+        "id": "f1",
+        "fieldType": "TEXT",
+        "labelAr": "الاسم الكامل",
+        "labelEn": "Full name",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 1,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f2",
+        "fieldType": "EMAIL",
+        "labelAr": "البريد الإلكتروني",
+        "labelEn": "Email",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 2,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f3",
+        "fieldType": "SELECT",
+        "labelAr": "طريقة الحضور",
+        "labelEn": "Attendance mode",
+        "isRequired": true,
+        "options": [
+          "حضوري",
+          "عن بُعد"
+        ],
+        "displayOrder": 3,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f4",
+        "fieldType": "TEXTAREA",
+        "labelAr": "خبرة سابقة في الصحافة (اختياري)",
+        "labelEn": "Prior journalism experience (optional)",
+        "isRequired": false,
+        "options": null,
+        "displayOrder": 4,
+        "helpTextAr": null,
+        "helpTextEn": null
+      }
+    ]
+  },
+  {
+    "id": "ev-2",
+    "slug": "media-literacy-for-educators",
+    "titleAr": "محو الأمية الإعلامية للمعلمين",
+    "titleEn": "Media Literacy for Educators",
+    "descriptionAr": "تدريب موجّه للمعلمين حول كيفية تعليم الطلاب أساسيات التحقق من المعلومات.",
+    "descriptionEn": "Training for educators on teaching students the fundamentals of information verification.",
+    "format": "ONLINE",
+    "locationOrPlatformNote": "Google Meet",
+    "capacity": null,
+    "registeredCount": 58,
+    "registrationOpen": true,
+    "registrationDeadline": null,
+    "startsAt": "2026-09-22T15:00:00.000Z",
+    "endsAt": "2026-09-22T17:00:00.000Z",
+    "coverImageUrl": null,
+    "formFields": [
+      {
+        "id": "f5",
+        "fieldType": "TEXT",
+        "labelAr": "الاسم الكامل",
+        "labelEn": "Full name",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 1,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f6",
+        "fieldType": "EMAIL",
+        "labelAr": "البريد الإلكتروني",
+        "labelEn": "Email",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 2,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f7",
+        "fieldType": "TEXT",
+        "labelAr": "المدرسة أو المؤسسة",
+        "labelEn": "School or institution",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 3,
+        "helpTextAr": null,
+        "helpTextEn": null
+      }
+    ]
+  },
+  {
+    "id": "ev-3",
+    "slug": "past-verification-bootcamp",
+    "titleAr": "معسكر التحقق المكثّف — دورة سابقة",
+    "titleEn": "Intensive Verification Bootcamp — past session",
+    "descriptionAr": "برنامج تدريبي مكثّف من ثلاثة أيام غطّى أدوات التحقق من الصور والفيديو.",
+    "descriptionEn": "A three-day intensive program covering image and video verification tools.",
+    "format": "ONSITE",
+    "locationOrPlatformNote": "عمّان — الأردن",
+    "capacity": 25,
+    "registeredCount": 25,
+    "registrationOpen": false,
+    "registrationDeadline": "2026-05-01T23:59:00.000Z",
+    "startsAt": "2026-05-10T09:00:00.000Z",
+    "endsAt": "2026-05-12T17:00:00.000Z",
+    "coverImageUrl": null,
+    "formFields": [
+      {
+        "id": "f8",
+        "fieldType": "TEXT",
+        "labelAr": "الاسم الكامل",
+        "labelEn": "Full name",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 1,
+        "helpTextAr": null,
+        "helpTextEn": null
+      },
+      {
+        "id": "f9",
+        "fieldType": "EMAIL",
+        "labelAr": "البريد الإلكتروني",
+        "labelEn": "Email",
+        "isRequired": true,
+        "options": null,
+        "displayOrder": 2,
+        "helpTextAr": null,
+        "helpTextEn": null
+      }
+    ]
+  }
+]

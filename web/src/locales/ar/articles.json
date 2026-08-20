@@ -1,0 +1,17 @@
+{
+  "listing": {
+    "title": "مقالات",
+    "description": "تحليلات وآراء منفصلة عن التحقّقات.",
+    "empty": "لا توجد مقالات حاليًا."
+  },
+  "detail": {
+    "by": "بقلم",
+    "notFound": "لم يتم العثور على هذا المقال.",
+    "originalNewsTitle": "الخبر الأصلي",
+    "originalNewsIntro": "هذا المقال هو تحقّق فريق VAR وتوثيقه لما يلي:",
+    "originSubmission": "أرسله أحد القراء",
+    "originSubmissionBy": "أرسله {{name}}",
+    "originTeam": "رصده فريق VAR",
+    "originalNewsLink": "عرض المصدر الأصلي"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "listing": {
+    "title": "Articles",
+    "description": "Opinion and analysis pieces, distinct from fact-checks.",
+    "empty": "No articles yet."
+  },
+  "detail": {
+    "by": "By",
+    "notFound": "This article could not be found.",
+    "originalNewsTitle": "The original news",
+    "originalNewsIntro": "This article is VAR's team verifying and writing up the following:",
+    "originSubmission": "Submitted by a reader",
+    "originSubmissionBy": "Submitted by {{name}}",
+    "originTeam": "Found by the VAR team",
+    "originalNewsLink": "View the original source"
+  }
+}

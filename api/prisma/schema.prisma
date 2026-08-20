@@ -1,0 +1,768 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Phase 0 only: proves the api <-> Prisma <-> Postgres chain works end to end.
+// Real schema design (users, roles, fact_checks, ...) starts in Phase 1 — see
+// docs/architecture.md "Database schema" and docs/phases/phase-1-foundation.md.
+
+model HealthCheck {
+  id        String   @id @default(cuid())
+  checkedAt DateTime @default(now())
+}
+
+model User {
+  id               String    @id
+  name             String
+  email            String
+  emailVerified    Boolean   @default(false)
+  image            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  localePreference String?   @default("ar")
+  newsletterOptIn  Boolean?  @default(false)
+  themePreference  String?   @default("system")
+  sessions         Session[]
+  accounts         Account[]
+
+  // --- app-specific back-relations (added on top of Better Auth's generated fields) ---
+  userRoles                   UserRole[]
+  submissionsSubmitted        Submission[]         @relation("SubmissionSubmitter")
+  submissionsCreatedAsStaff   Submission[]         @relation("SubmissionCreatedByStaff")
+  submissionsAssigned         Submission[]         @relation("SubmissionAssignee")
+  submissionNotes             SubmissionNote[]
+  factChecksAuthored          FactCheck[]          @relation("FactCheckAuthor")
+  factChecksReviewed          FactCheck[]          @relation("FactCheckReviewer")
+  factChecksSupervised        FactCheck[]          @relation("FactCheckSupervisor")
+  mediaUploaded                Media[]
+  articlesAuthored            Article[]            @relation("ArticleAuthor")
+  articlesReviewed            Article[]            @relation("ArticleReviewer")
+  resourcesCreated            Resource[]
+  eventsCreated                Event[]
+  eventRegistrations          EventRegistration[]
+  comments                     Comment[]
+  emailTemplatesUpdated       EmailTemplate[]
+  newsletterCampaignsCreated  NewsletterCampaign[]
+  activityLogs                 ActivityLog[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// =============================================================================
+// Domain schema — docs/architecture.md "Database schema". Field/model names are
+// camelCase (idiomatic Prisma/TS) mapped to the spec's snake_case table names via
+// @@map, matching the convention Better Auth's own generated models above use.
+// Every content-bearing text field has _ar/_en variants per docs/tech-stack.md.
+// =============================================================================
+
+// ---------- Enums ----------
+
+enum SubmissionReportType {
+  CLAIM
+  LINK
+  PHOTO
+  VIDEO
+  AI_IMAGE
+}
+
+enum SubmissionStatus {
+  NEW
+  TRIAGED
+  IN_DRAFT
+  SUBMITTED_FOR_REVIEW
+  REVIEWED
+  APPROVED
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum SubmissionPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+// Shared by fact_checks and articles — see product.md's submission -> publish
+// state machine. is_publishable on FactCheck is the hard rule from phase-4, not
+// derived from this status.
+enum ContentStatus {
+  DRAFT
+  SUBMITTED_FOR_REVIEW
+  REVIEWED
+  APPROVED
+  PUBLISHED
+  UNPUBLISHED
+  ARCHIVED
+}
+
+enum MediaRole {
+  COVER
+  EVIDENCE
+  INLINE
+}
+
+enum EventFormat {
+  ONSITE
+  ONLINE
+  HYBRID
+}
+
+enum EventFieldType {
+  TEXT
+  TEXTAREA
+  EMAIL
+  PHONE
+  SELECT
+  MULTI_SELECT
+  RADIO
+  DATE
+  FILE
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  WAITLISTED
+  CANCELLED
+  ATTENDED
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  HIDDEN
+}
+
+enum ErrorReportStatus {
+  NEW
+  REVIEWED
+  RESOLVED
+  DISMISSED
+}
+
+enum ContactMessageStatus {
+  NEW
+  READ
+  RESPONDED
+}
+
+enum NewsletterSubscriberStatus {
+  SUBSCRIBED
+  UNSUBSCRIBED
+  PENDING
+}
+
+enum EmailLogStatus {
+  SENT
+  FAILED
+  PENDING
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  SENDING
+  SENT
+  FAILED
+}
+
+// Matches product.md's Activity Log category table exactly.
+enum ActivityLogCategory {
+  SUBMISSIONS
+  CONTENT
+  COMMENTS
+  USERS_ROLES
+  COMMUNICATIONS
+  REGISTRATIONS
+  SETTINGS_BRANDING
+  AUTHENTICATION
+}
+
+// ---------- Roles & permissions ----------
+
+model Role {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  descriptionAr   String?
+  descriptionEn   String?
+  // Marks the four starter roles (Trainee/Intern, Editor, Supervisor, Admin) so
+  // they're identifiable in code — they remain fully editable, not hardcoded logic.
+  isSystemDefault Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  rolePermissions         RolePermission[]
+  userRoles               UserRole[]
+  factChecksAuthoredUnder FactCheck[]       @relation("FactCheckAuthoredUnderRole")
+
+  @@map("roles")
+}
+
+model Permission {
+  id            String @id @default(cuid())
+  key           String @unique
+  descriptionAr String?
+  descriptionEn String?
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  userId     String
+  roleId     String
+  assignedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+// ---------- Taxonomy ----------
+
+model Category {
+  id        String   @id @default(cuid())
+  nameAr    String
+  nameEn    String
+  slug      String   @unique
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  factChecks FactCheck[]
+  articles   Article[]
+
+  @@map("categories")
+}
+
+model Verdict {
+  id        String   @id @default(cuid())
+  labelAr   String
+  labelEn   String
+  color     String   @default("#6b7280")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  factChecks FactCheck[]
+
+  @@map("verdicts")
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  nameAr    String
+  nameEn    String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  factChecks FactCheckTag[]
+
+  @@map("tags")
+}
+
+model FactCheckTag {
+  factCheckId String
+  tagId       String
+  factCheck   FactCheck @relation(fields: [factCheckId], references: [id], onDelete: Cascade)
+  tag         Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([factCheckId, tagId])
+  @@map("fact_check_tags")
+}
+
+// ---------- Submissions ----------
+
+model Submission {
+  id                String               @id @default(cuid())
+  reportType        SubmissionReportType
+  status            SubmissionStatus     @default(NEW)
+  priority          SubmissionPriority   @default(NORMAL)
+  claimText         String?
+  linkUrl           String?
+  // Required for public submissions; team-flagged items use createdByStaffId
+  // instead — see product.md "Where investigations come from."
+  submitterUserId   String?
+  createdByStaffId  String?
+  assigneeId        String?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  submitter      User? @relation("SubmissionSubmitter", fields: [submitterUserId], references: [id])
+  createdByStaff User? @relation("SubmissionCreatedByStaff", fields: [createdByStaffId], references: [id])
+  assignee       User? @relation("SubmissionAssignee", fields: [assigneeId], references: [id])
+
+  notes      SubmissionNote[]
+  factChecks FactCheck[]
+  media      Media[]
+
+  @@map("submissions")
+}
+
+model SubmissionNote {
+  id           String   @id @default(cuid())
+  submissionId String
+  authorId     String
+  body         String
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id])
+
+  @@map("submission_notes")
+}
+
+// ---------- Fact-checks ----------
+
+model FactCheck {
+  id     String @id @default(cuid())
+  titleAr String
+  titleEn String
+  summaryAr String?
+  summaryEn String?
+  // Claim / Response two-part structure — product.md "Fact-check content
+  // structure": two distinct fields, never one freeform body.
+  claimBodyAr    String
+  claimBodyEn    String
+  responseBodyAr String
+  responseBodyEn String
+
+  categoryId  String?
+  verdictId   String?
+  authorId    String
+  reviewerId  String?
+  supervisorId String?
+  status      ContentStatus @default(DRAFT)
+  submissionId String?
+
+  // The Trainee/Intern hard rule (product.md, enforced in Phase 4) — snapshotted
+  // at creation, never recalculated from the author's current role.
+  authoredUnderRoleId String?
+  isPublishable       Boolean @default(true)
+
+  publishedAt      DateTime?
+  viewCount        Int       @default(0)
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?
+  seoDescriptionEn String?
+  coverImageUrl    String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  category          Category?   @relation(fields: [categoryId], references: [id])
+  verdict           Verdict?    @relation(fields: [verdictId], references: [id])
+  author            User        @relation("FactCheckAuthor", fields: [authorId], references: [id])
+  reviewer          User?       @relation("FactCheckReviewer", fields: [reviewerId], references: [id])
+  supervisor        User?       @relation("FactCheckSupervisor", fields: [supervisorId], references: [id])
+  submission        Submission? @relation(fields: [submissionId], references: [id])
+  authoredUnderRole Role?       @relation("FactCheckAuthoredUnderRole", fields: [authoredUnderRoleId], references: [id])
+
+  sources      FactCheckSource[]
+  media        FactCheckMedia[]
+  tags         FactCheckTag[]
+  comments     Comment[]
+  errorReports ErrorReport[]
+
+  @@map("fact_checks")
+}
+
+model FactCheckSource {
+  id             String  @id @default(cuid())
+  factCheckId    String
+  labelAr        String
+  labelEn        String
+  url            String
+  type           String?
+  // Backup/archive link (Perma.cc/Ghost Archive-style) — product.md.
+  archivedUrl    String?
+  isRightOfReply Boolean @default(false)
+  order          Int     @default(0)
+
+  factCheck FactCheck @relation(fields: [factCheckId], references: [id], onDelete: Cascade)
+
+  @@map("fact_check_sources")
+}
+
+// ---------- Media ----------
+
+model Media {
+  id           String   @id @default(cuid())
+  // Public CDN URL (DigitalOcean Spaces) — never a proxied API URL, see
+  // architecture.md "Media delivery."
+  url          String
+  filename     String
+  mimeType     String
+  sizeBytes    Int
+  submissionId String?
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  submission     Submission?      @relation(fields: [submissionId], references: [id])
+  uploadedBy     User?            @relation(fields: [uploadedById], references: [id])
+  factCheckLinks FactCheckMedia[]
+
+  @@map("media")
+}
+
+model FactCheckMedia {
+  factCheckId String
+  mediaId     String
+  role        MediaRole @default(INLINE)
+  order       Int       @default(0)
+
+  factCheck FactCheck @relation(fields: [factCheckId], references: [id], onDelete: Cascade)
+  media     Media     @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([factCheckId, mediaId])
+  @@map("fact_check_media")
+}
+
+// ---------- Articles & Resources ----------
+
+model Article {
+  id               String        @id @default(cuid())
+  titleAr          String
+  titleEn          String
+  summaryAr        String?
+  summaryEn        String?
+  bodyAr           String
+  bodyEn           String
+  categoryId       String?
+  authorId         String
+  reviewerId       String?
+  status           ContentStatus @default(DRAFT)
+  publishedAt      DateTime?
+  viewCount        Int           @default(0)
+  coverImageUrl    String?
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?
+  seoDescriptionEn String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  category Category? @relation(fields: [categoryId], references: [id])
+  author   User      @relation("ArticleAuthor", fields: [authorId], references: [id])
+  reviewer User?     @relation("ArticleReviewer", fields: [reviewerId], references: [id])
+
+  @@map("articles")
+}
+
+model Resource {
+  id            String   @id @default(cuid())
+  titleAr       String
+  titleEn       String
+  descriptionAr String?
+  descriptionEn String?
+  fileUrl       String?
+  externalUrl   String?
+  category      String?
+  createdById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@map("resources")
+}
+
+// ---------- Workshops & Trainings ----------
+
+model Event {
+  id                     String    @id @default(cuid())
+  titleAr                String
+  titleEn                String
+  descriptionAr          String
+  descriptionEn          String
+  format                 EventFormat
+  locationOrPlatformNote String?
+  // Private — only exposed to confirmed registrants, never public.
+  onlineLink             String?
+  capacity               Int?
+  registrationOpen       Boolean   @default(true)
+  registrationDeadline   DateTime?
+  startsAt               DateTime
+  endsAt                 DateTime?
+  coverImageUrl          String?
+  createdById            String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  createdBy     User?                @relation(fields: [createdById], references: [id])
+  formFields    EventFormField[]
+  registrations EventRegistration[]
+
+  @@map("events")
+}
+
+model EventFormField {
+  id           String         @id @default(cuid())
+  eventId      String
+  fieldType    EventFieldType
+  labelAr      String
+  labelEn      String
+  isRequired   Boolean        @default(false)
+  // Options list for choice-based types (select/multi_select/radio).
+  options      Json?
+  displayOrder Int            @default(0)
+  helpTextAr   String?
+  helpTextEn   String?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("event_form_fields")
+}
+
+model EventRegistration {
+  id        String             @id @default(cuid())
+  eventId   String
+  // Nullable — guest registration allowed by default, see product.md.
+  userId    String?
+  fullName  String
+  email     String
+  // Answers keyed by EventFormField id.
+  answers   Json
+  status    RegistrationStatus @default(REGISTERED)
+  createdAt DateTime           @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id])
+
+  @@map("event_registrations")
+}
+
+// ---------- Comments ----------
+
+model Comment {
+  id          String        @id @default(cuid())
+  factCheckId String
+  userId      String
+  body        String
+  status      CommentStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  factCheck FactCheck @relation(fields: [factCheckId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@map("comments")
+}
+
+// ---------- Error reports & contact ----------
+
+model ErrorReport {
+  id            String            @id @default(cuid())
+  factCheckId   String?
+  reporterName  String?
+  reporterEmail String?
+  message       String
+  status        ErrorReportStatus @default(NEW)
+  createdAt     DateTime          @default(now())
+
+  factCheck FactCheck? @relation(fields: [factCheckId], references: [id])
+
+  @@map("error_reports")
+}
+
+model ContactMessage {
+  id                String               @id @default(cuid())
+  name              String
+  email             String
+  subject           String?
+  message           String
+  // "join the team" path from product.md's Contact page.
+  isJoinTeamRequest Boolean              @default(false)
+  status            ContactMessageStatus @default(NEW)
+  createdAt         DateTime             @default(now())
+
+  @@map("contact_messages")
+}
+
+// ---------- Newsletter & email ----------
+
+model NewsletterSubscriber {
+  id        String                     @id @default(cuid())
+  email     String                     @unique
+  status    NewsletterSubscriberStatus @default(PENDING)
+  source    String?
+  createdAt DateTime                   @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
+model EmailTemplate {
+  id          String   @id @default(cuid())
+  // e.g. "welcome_verify_email", "fact_check_published" — see product.md's
+  // starting template set.
+  key         String   @unique
+  subjectAr   String
+  subjectEn   String
+  bodyAr      String
+  bodyEn      String
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  updatedBy User?      @relation(fields: [updatedById], references: [id])
+  logs      EmailLog[]
+
+  @@map("email_templates")
+}
+
+model EmailLog {
+  id          String         @id @default(cuid())
+  templateKey String
+  recipient   String
+  status      EmailLogStatus @default(PENDING)
+  sentAt      DateTime?
+  error       String?
+  createdAt   DateTime       @default(now())
+
+  template EmailTemplate? @relation(fields: [templateKey], references: [key])
+
+  @@map("email_log")
+}
+
+model NewsletterCampaign {
+  id          String         @id @default(cuid())
+  subject     String
+  body        String
+  segment     String?
+  status      CampaignStatus @default(DRAFT)
+  scheduledAt DateTime?
+  sentAt      DateTime?
+  createdById String?
+  createdAt   DateTime       @default(now())
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@map("newsletter_campaigns")
+}
+
+// ---------- Activity log ----------
+
+model ActivityLog {
+  id          String              @id @default(cuid())
+  category    ActivityLogCategory
+  action      String
+  actorUserId String?
+  entityType  String
+  entityId    String
+  entityLabel String
+  beforeValue Json?
+  afterValue  Json?
+  createdAt   DateTime            @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([category])
+  @@index([actorUserId])
+  @@index([entityType, entityId])
+  @@map("activity_log")
+}
+
+// ---------- Site settings ----------
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// ---------- Live news ticker ----------
+// Cached, deduplicated items pulled periodically from Google News RSS (free,
+// unlimited, no API key — see NewsTickerService). Content isn't VAR's own
+// editorial work, just a real-news feed the public site surfaces; the detail
+// page always links back to the original publisher.
+
+model NewsTickerItem {
+  id          String   @id @default(cuid())
+  title       String
+  link        String   @unique
+  sourceName  String
+  language    String
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+  // Other real outlets covering the same story, parsed from Google News RSS's
+  // own <description> field (a real "story cluster" Google itself provides —
+  // not scraped, not generated). Array of { title, url, source }. See
+  // NewsTickerService.parseRelatedCoverage.
+  relatedCoverage Json?
+
+  @@index([publishedAt])
+  @@map("news_ticker_items")
+}

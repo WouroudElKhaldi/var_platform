@@ -1,0 +1,13 @@
+{
+  "ticker": {
+    "live": "Live",
+    "loading": "Loading headlines…"
+  },
+  "detail": {
+    "notFound": "This news item could not be found.",
+    "disclaimer": "This headline is pulled automatically from Google News and hasn't been verified by VAR — it's shown here only as raw source material our team monitors, not a VAR fact-check. Read the original report for the full story.",
+    "viewOriginal": "Read the original report",
+    "back": "Back to home",
+    "relatedCoverage": "Other outlets covering this story"
+  }
+}

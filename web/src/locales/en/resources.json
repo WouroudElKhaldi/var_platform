@@ -1,0 +1,5 @@
+{
+  "listing": { "title": "Resources", "description": "Downloadable guides and reports.", "empty": "No resources yet." },
+  "detail": { "download": "Download", "viewLink": "View link", "notFound": "This resource could not be found." },
+  "category": { "guide": "Guide", "report": "Report", "link": "External link", "other": "Resource" }
+}

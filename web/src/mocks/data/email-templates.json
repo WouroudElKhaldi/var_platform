@@ -1,0 +1,38 @@
+[
+  {
+    "id": "et-1",
+    "key": "welcome_verify_email",
+    "subjectAr": "أهلاً بك في VAR — فعّل حسابك",
+    "subjectEn": "Welcome to VAR — verify your account",
+    "bodyAr": "مرحبًا {{user_name}}، فعّل حسابك عبر الرابط التالي...",
+    "bodyEn": "Hi {{user_name}}, verify your account via the link below...",
+    "updatedAt": "2026-07-01T00:00:00.000Z"
+  },
+  {
+    "id": "et-2",
+    "key": "submission_received",
+    "subjectAr": "تم استلام بلاغك",
+    "subjectEn": "Your report was received",
+    "bodyAr": "شكرًا لبلاغك، سنراجعه قريبًا.",
+    "bodyEn": "Thanks for your report, we will review it shortly.",
+    "updatedAt": "2026-07-01T00:00:00.000Z"
+  },
+  {
+    "id": "et-3",
+    "key": "fact_check_published",
+    "subjectAr": "تم نشر التحقّق المتعلق ببلاغك",
+    "subjectEn": "The fact-check related to your report was published",
+    "bodyAr": "تحقّق {{fact_check_title}} متاح الآن.",
+    "bodyEn": "{{fact_check_title}} is now live.",
+    "updatedAt": "2026-07-05T00:00:00.000Z"
+  },
+  {
+    "id": "et-4",
+    "key": "workshop_registration_confirmed",
+    "subjectAr": "تأكيد التسجيل في الورشة",
+    "subjectEn": "Workshop registration confirmed",
+    "bodyAr": "تم تسجيلك في {{workshop_title}}.",
+    "bodyEn": "You're registered for {{workshop_title}}.",
+    "updatedAt": "2026-07-10T00:00:00.000Z"
+  }
+]

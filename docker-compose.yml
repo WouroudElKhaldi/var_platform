@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-var_platform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-var_platform}
+      POSTGRES_DB: ${POSTGRES_DB:-var_platform}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-var_platform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      # Host-side 5434, not 5432: this machine already runs a native Postgres
+      # on 5432. Containers still reach this one internally at db:5432.
+      - "5434:5432"
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-var_platform}:${POSTGRES_PASSWORD:-var_platform}@db:5432/${POSTGRES_DB:-var_platform}?schema=public
+      PORT: 3000
+      # Dev-only defaults — override via a real .env (or Coolify's env UI) before
+      # any non-local deploy. BETTER_AUTH_SECRET in particular must be a real
+      # secret in production (`openssl rand -base64 32`).
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-dev-only-not-for-production-Kx9mP2vQ8wZ4nR7tY1uJ6hL3sD5fA0bC}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      # Comma-separated list of origins allowed past Better Auth's CSRF origin
+      # check — set to the real domain(s) in production.
+      BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      # Not consumed by any code yet — pre-wired so Coolify's env UI can be
+      # filled in ahead of the phases that need them, without another
+      # docker-compose.yml edit. See docs/phases + OPERATIONS.md.
+      SPACES_ENDPOINT: ${SPACES_ENDPOINT:-}
+      SPACES_REGION: ${SPACES_REGION:-}
+      SPACES_BUCKET: ${SPACES_BUCKET:-}
+      SPACES_ACCESS_KEY_ID: ${SPACES_ACCESS_KEY_ID:-}
+      SPACES_SECRET_ACCESS_KEY: ${SPACES_SECRET_ACCESS_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    ports:
+      - "3000:3000"
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

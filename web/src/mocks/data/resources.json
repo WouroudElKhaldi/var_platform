@@ -1,0 +1,26 @@
+[
+  {
+    "id": "res-1",
+    "titleAr": "دليل التحقق من الصور: خطوة بخطوة",
+    "titleEn": "Image Verification Guide: Step by Step",
+    "descriptionAr": "دليل عملي بالأدوات المجانية للتحقق من مصدر أي صورة متداولة.",
+    "descriptionEn": "A practical guide using free tools to trace the source of any circulating image.",
+    "fileUrl": null,
+    "externalUrl": null,
+    "videoUrl": null,
+    "category": "guide",
+    "createdAt": "2026-06-01T09:00:00.000Z"
+  },
+  {
+    "id": "res-2",
+    "titleAr": "تقرير سنوي 2025: حالة المعلومات المضلّلة في المنطقة",
+    "titleEn": "Annual Report 2025: State of Misinformation in the Region",
+    "descriptionAr": "تحليل شامل لأنماط المعلومات المضلّلة التي رصدها فريق VAR خلال عام 2025.",
+    "descriptionEn": "A comprehensive analysis of misinformation patterns VAR's team tracked through 2025.",
+    "fileUrl": null,
+    "externalUrl": null,
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "category": "report",
+    "createdAt": "2026-01-15T09:00:00.000Z"
+  }
+]

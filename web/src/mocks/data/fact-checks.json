@@ -1,0 +1,494 @@
+[
+  {
+    "slug": "untitled",
+    "titleAr": "",
+    "titleEn": "",
+    "summaryAr": null,
+    "summaryEn": null,
+    "category": null,
+    "verdict": null,
+    "author": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": null,
+    "supervisor": null,
+    "status": "DRAFT",
+    "isPublishable": true,
+    "publishedAt": null,
+    "viewCount": 0,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [
+      {
+        "id": "src-1787075062522-0",
+        "labelAr": "",
+        "labelEn": "",
+        "url": "",
+        "type": null,
+        "archivedUrl": null,
+        "isRightOfReply": false,
+        "order": 1
+      }
+    ],
+    "tags": [],
+    "createdAt": "2026-08-18T17:44:22.522Z",
+    "updatedAt": "2026-08-18T17:44:22.525Z",
+    "id": "fact-che-msyycnb9sd8q"
+  },
+  {
+    "id": "fc-1",
+    "slug": "currency-collapse-video",
+    "titleAr": "فيديو متداول يزعم انهيارًا فوريًا لسعر الصرف مفبرك بالمونتاج",
+    "titleEn": "Viral video claiming instant currency collapse is edited footage",
+    "summaryAr": "انتشر مقطع فيديو يُظهر طوابير أمام الصرافات مع ادّعاء انهيار سعر الصرف خلال ساعة — التحقيق يُظهر أن الفيديو مأخوذ من واقعة سابقة غير مرتبطة.",
+    "summaryEn": "A viral clip showing queues outside exchange shops claims a currency collapse within an hour — the footage is from an earlier, unrelated event.",
+    "claimBodyAr": "تداول مستخدمون على وسائل التواصل الاجتماعي مقطع فيديو مدته 40 ثانية يُظهر ازدحامًا أمام محال الصرافة، مع تعليق صوتي يزعم أن سعر صرف العملة المحلية \"انهار بنسبة 30% خلال ساعة واحدة فقط اليوم\". حصد المقطع أكثر من 200 ألف مشاهدة خلال يومين وشارك فيه عدد من الحسابات ذات المتابعة الكبيرة دون تحقق.",
+    "claimBodyEn": "A 40-second clip circulated on social media showing crowds outside currency exchange shops, with voiceover claiming the local currency \"collapsed by 30% within a single hour today.\" The clip gathered over 200,000 views in two days and was shared by several large accounts without verification.",
+    "responseBodyAr": "بالرجوع إلى البيانات الرسمية للمصرف المركزي، لم يسجَّل أي تغيّر يُذكر في سعر الصرف خلال اليوم المذكور. كما تبيّن عبر البحث العكسي للصور أن المقطع مأخوذ من تغطية إخبارية سابقة لواقعة مختلفة تعود لأكثر من عام، ولا علاقة لها بالتاريخ المزعوم. تواصل فريق VAR مع مصدر الفيديو الأصلي الذي أكد أن المقطع نُزع من سياقه واستُخدم مع تعليق صوتي جديد.",
+    "responseBodyEn": "Checking the central bank's official published rates shows no notable change on the claimed date. Reverse image search traced the footage to a news report from an unrelated event over a year earlier. VAR contacted the original source, who confirmed the clip was taken out of context and paired with a new voiceover.",
+    "category": {
+      "id": "cat-economy",
+      "nameAr": "اقتصاد",
+      "nameEn": "Economy",
+      "slug": "economy",
+      "order": 2
+    },
+    "verdict": {
+      "id": "v-misleading",
+      "labelAr": "مضلل",
+      "labelEn": "Misleading",
+      "color": "#d3b26b",
+      "order": 6
+    },
+    "author": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "supervisor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "isPublishable": true,
+    "publishedAt": "2026-08-10T09:00:00.000Z",
+    "viewCount": 15420,
+    "coverImageUrl": null,
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "sources": [
+      {
+        "id": "s1",
+        "labelAr": "بيانات سعر الصرف الرسمية",
+        "labelEn": "Official exchange rate data",
+        "url": "https://example.org/central-bank",
+        "type": "official",
+        "archivedUrl": "https://archive.example/1",
+        "isRightOfReply": false,
+        "order": 1
+      },
+      {
+        "id": "s2",
+        "labelAr": "المصدر الأصلي للفيديو",
+        "labelEn": "Original video source",
+        "url": "https://example.org/original-clip",
+        "type": "social",
+        "archivedUrl": "https://archive.example/2",
+        "isRightOfReply": false,
+        "order": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-currency",
+        "nameAr": "العملة",
+        "nameEn": "Currency",
+        "slug": "currency"
+      },
+      {
+        "id": "tag-social-media",
+        "nameAr": "وسائل التواصل",
+        "nameEn": "Social media",
+        "slug": "social-media"
+      }
+    ],
+    "createdAt": "2026-08-08T12:00:00.000Z",
+    "updatedAt": "2026-08-10T09:00:00.000Z"
+  },
+  {
+    "id": "fc-2",
+    "slug": "ai-generated-official-photo",
+    "titleAr": "صورة \"رسمية\" متداولة لمسؤول حكومي من إنتاج الذكاء الاصطناعي",
+    "titleEn": "Widely-shared 'official' photo of a government figure is AI-generated",
+    "summaryAr": "صورة تُظهر مسؤولًا حكوميًا في اجتماع مغلق تبيّن أنها من إنتاج أدوات الذكاء الاصطناعي التوليدي.",
+    "summaryEn": "A photo depicting a government official in a closed-door meeting was found to be produced by generative AI tools.",
+    "claimBodyAr": "انتشرت صورة على منصات التواصل تُظهر مسؤولًا رفيع المستوى في اجتماع مع وفد أجنبي، مرفقة بادّعاء تسريب تفاصيل الاجتماع.",
+    "claimBodyEn": "A photo spread across platforms showing a senior official in a meeting with a foreign delegation, accompanied by claims of leaked meeting details.",
+    "responseBodyAr": "أظهر تحليل الصورة باستخدام أدوات كشف المحتوى المولّد بالذكاء الاصطناعي مؤشرات واضحة على التوليد الاصطناعي، من بينها تفاصيل غير متسقة في الأيدي والخلفية. كما لم يصدر أي تأكيد رسمي بحدوث هذا الاجتماع في التاريخ المزعوم.",
+    "responseBodyEn": "AI-content detection analysis showed clear indicators of synthetic generation, including inconsistent hand and background details. No official confirmation of the meeting taking place on the claimed date was found.",
+    "category": {
+      "id": "cat-politics",
+      "nameAr": "سياسة",
+      "nameEn": "Politics",
+      "slug": "politics",
+      "order": 1
+    },
+    "verdict": {
+      "id": "v-fake",
+      "labelAr": "زائف",
+      "labelEn": "Fake",
+      "color": "#b91c1c",
+      "order": 4
+    },
+    "author": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "supervisor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "isPublishable": true,
+    "publishedAt": "2026-08-05T14:30:00.000Z",
+    "viewCount": 28930,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [
+      {
+        "id": "s3",
+        "labelAr": "تحليل الصورة",
+        "labelEn": "Image analysis report",
+        "url": "https://example.org/analysis",
+        "type": "analysis",
+        "archivedUrl": null,
+        "isRightOfReply": false,
+        "order": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-ai",
+        "nameAr": "ذكاء اصطناعي",
+        "nameEn": "AI",
+        "slug": "ai"
+      },
+      {
+        "id": "tag-social-media",
+        "nameAr": "وسائل التواصل",
+        "nameEn": "Social media",
+        "slug": "social-media"
+      }
+    ],
+    "createdAt": "2026-08-03T10:00:00.000Z",
+    "updatedAt": "2026-08-05T14:30:00.000Z"
+  },
+  {
+    "id": "fc-3",
+    "slug": "vaccine-side-effect-claim",
+    "titleAr": "ادّعاء ربط لقاح موسمي بأعراض خطيرة غير مدعوم علميًا",
+    "titleEn": "Claim linking seasonal vaccine to severe side effects lacks scientific support",
+    "summaryAr": "منشور متداول يربط بين لقاح موسمي وأعراض خطيرة دون مصدر علمي موثوق.",
+    "summaryEn": "A widely shared post links a seasonal vaccine to severe side effects without a credible scientific source.",
+    "claimBodyAr": "تداول مستخدمون منشورًا يزعم أن اللقاح الموسمي الجديد يسبب أعراضًا خطيرة لدى نسبة كبيرة من المتلقين، استنادًا إلى \"شهادات\" فردية غير موثقة.",
+    "claimBodyEn": "Users shared a post claiming the new seasonal vaccine causes severe side effects in a large share of recipients, based on undocumented individual \"testimonials.\"",
+    "responseBodyAr": "راجع فريق VAR البيانات السريرية المنشورة والدراسات المرجعية الخاصة باللقاح المذكور، ولم يُعثر على أي دليل يدعم النسبة المزعومة. تواصلنا مع جهة صحية مختصة أكدت أن الأعراض الموصوفة أعلى بكثير من المعدلات المسجّلة في التجارب السريرية.",
+    "responseBodyEn": "VAR reviewed published clinical data and reference studies for the vaccine in question and found no evidence supporting the claimed rate. We contacted a relevant health authority, which confirmed the described symptom rate far exceeds what's recorded in clinical trials.",
+    "category": {
+      "id": "cat-health",
+      "nameAr": "صحة",
+      "nameEn": "Health",
+      "slug": "health",
+      "order": 9
+    },
+    "verdict": {
+      "id": "v-false",
+      "labelAr": "خاطئ",
+      "labelEn": "False",
+      "color": "#dc2626",
+      "order": 3
+    },
+    "author": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "supervisor": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "isPublishable": true,
+    "publishedAt": "2026-07-28T08:00:00.000Z",
+    "viewCount": 9820,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [
+      {
+        "id": "s4",
+        "labelAr": "دراسة سريرية مرجعية",
+        "labelEn": "Reference clinical study",
+        "url": "https://example.org/study",
+        "type": "study",
+        "archivedUrl": "https://archive.example/4",
+        "isRightOfReply": false,
+        "order": 1
+      },
+      {
+        "id": "s5",
+        "labelAr": "رد الجهة الصحية",
+        "labelEn": "Health authority's response",
+        "url": "https://example.org/response",
+        "type": "official",
+        "archivedUrl": null,
+        "isRightOfReply": true,
+        "order": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-vaccines",
+        "nameAr": "لقاحات",
+        "nameEn": "Vaccines",
+        "slug": "vaccines"
+      }
+    ],
+    "createdAt": "2026-07-25T09:00:00.000Z",
+    "updatedAt": "2026-07-28T08:00:00.000Z"
+  },
+  {
+    "id": "fc-4",
+    "slug": "election-results-screenshot",
+    "titleAr": "لقطة شاشة لنتائج انتخابية \"مسربة\" هي تصميم غير رسمي",
+    "titleEn": "Screenshot of 'leaked' election results is an unofficial mockup",
+    "summaryAr": "لقطة شاشة تُظهر نتائج انتخابية مسبقة تبيّن أنها تصميم غرافيكي غير صادر عن أي جهة رسمية.",
+    "summaryEn": "A screenshot showing early election results turned out to be a graphic mockup not issued by any official body.",
+    "claimBodyAr": "انتشرت لقطة شاشة تُظهر جدول نتائج بشعار يشبه شعار الهيئة المشرفة على الانتخابات، مع أرقام نهائية قبل إغلاق صناديق الاقتراع.",
+    "claimBodyEn": "A screenshot showing a results table with a logo resembling the electoral authority spread online, with final numbers before polls closed.",
+    "responseBodyAr": "أكدت الهيئة المشرفة على الانتخابات في بيان رسمي أنها لم تُصدر أي نتائج قبل إغلاق الصناديق، وأن الشعار المستخدم في الصورة مزوّر. كما أظهر فحص خط الطباعة والتنسيق فروقًا واضحة عن القوالب الرسمية المعتمدة.",
+    "responseBodyEn": "The electoral authority confirmed in an official statement that no results were issued before polls closed, and that the logo used was forged. Font and formatting analysis also showed clear differences from the authority's approved templates.",
+    "category": {
+      "id": "cat-politics",
+      "nameAr": "سياسة",
+      "nameEn": "Politics",
+      "slug": "politics",
+      "order": 1
+    },
+    "verdict": {
+      "id": "v-false",
+      "labelAr": "خاطئ",
+      "labelEn": "False",
+      "color": "#dc2626",
+      "order": 3
+    },
+    "author": {
+      "id": "u-karim",
+      "name": "كريم فارس",
+      "email": "karim@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "supervisor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "isPublishable": true,
+    "publishedAt": "2026-07-20T18:00:00.000Z",
+    "viewCount": 41200,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [
+      {
+        "id": "s6",
+        "labelAr": "بيان الهيئة الانتخابية",
+        "labelEn": "Electoral authority statement",
+        "url": "https://example.org/statement",
+        "type": "official",
+        "archivedUrl": "https://archive.example/6",
+        "isRightOfReply": true,
+        "order": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-elections",
+        "nameAr": "انتخابات",
+        "nameEn": "Elections",
+        "slug": "elections"
+      },
+      {
+        "id": "tag-social-media",
+        "nameAr": "وسائل التواصل",
+        "nameEn": "Social media",
+        "slug": "social-media"
+      }
+    ],
+    "createdAt": "2026-07-19T11:00:00.000Z",
+    "updatedAt": "2026-07-20T18:00:00.000Z"
+  },
+  {
+    "id": "fc-5",
+    "slug": "app-data-harvesting-claim",
+    "titleAr": "تطبيق شائع يجمع بيانات الموقع الجغرافي حتى مع إغلاقه — الادّعاء صحيح جزئيًا",
+    "titleEn": "Popular app collects location data even when closed — claim partly accurate",
+    "summaryAr": "ادّعاء متداول حول جمع تطبيق شائع لبيانات الموقع بشكل مستمر — التحقق يُظهر أن الأمر مرتبط بإعداد قابل للتعطيل.",
+    "summaryEn": "A claim about a popular app continuously collecting location data — verification shows this depends on a toggleable setting.",
+    "claimBodyAr": "زعم منشور متداول أن أحد التطبيقات الشائعة \"يتجسس\" على المستخدمين بجمع بيانات موقعهم الجغرافي على مدار الساعة بلا استثناء.",
+    "claimBodyEn": "A viral post claimed a popular app \"spies\" on users by collecting their location data around the clock without exception.",
+    "responseBodyAr": "أظهر فحص إعدادات الخصوصية في التطبيق أن جمع بيانات الموقع في الخلفية يعتمد على إذن يمنحه المستخدم صراحة، ويمكن تعطيله من الإعدادات. سياسة الخصوصية المعلنة للتطبيق تتوافق مع هذا السلوك ولا تُخفيه.",
+    "responseBodyEn": "Examining the app's privacy settings showed background location collection depends on a permission the user explicitly grants, and can be disabled in settings. The app's published privacy policy is consistent with this behavior and does not hide it.",
+    "category": {
+      "id": "cat-technology",
+      "nameAr": "تكنولوجيا",
+      "nameEn": "Technology",
+      "slug": "technology",
+      "order": 4
+    },
+    "verdict": {
+      "id": "v-misleading",
+      "labelAr": "مضلل",
+      "labelEn": "Misleading",
+      "color": "#d3b26b",
+      "order": 6
+    },
+    "author": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": {
+      "id": "u-karim",
+      "name": "كريم فارس",
+      "email": "karim@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "supervisor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "isPublishable": true,
+    "publishedAt": "2026-07-15T10:00:00.000Z",
+    "viewCount": 6710,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [
+      {
+        "id": "s7",
+        "labelAr": "سياسة الخصوصية المعلنة",
+        "labelEn": "Published privacy policy",
+        "url": "https://example.org/privacy",
+        "type": "official",
+        "archivedUrl": null,
+        "isRightOfReply": false,
+        "order": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-ai",
+        "nameAr": "ذكاء اصطناعي",
+        "nameEn": "AI",
+        "slug": "ai"
+      }
+    ],
+    "createdAt": "2026-07-13T09:00:00.000Z",
+    "updatedAt": "2026-07-15T10:00:00.000Z"
+  },
+  {
+    "id": "fc-6",
+    "slug": "draft-under-review-sample",
+    "titleAr": "مسودة قيد المراجعة — نموذج داخلي",
+    "titleEn": "Draft under review — internal sample",
+    "summaryAr": null,
+    "summaryEn": null,
+    "claimBodyAr": "ادّعاء قيد التحقق لم يُنشر بعد، معروض هنا فقط لتوضيح حالة سير العمل في لوحة التحكم.",
+    "claimBodyEn": "A claim currently under verification, not yet published — shown here only to illustrate the dashboard workflow state.",
+    "responseBodyAr": "قيد الكتابة.",
+    "responseBodyEn": "In progress.",
+    "category": {
+      "id": "cat-miscellaneous",
+      "nameAr": "منوعات",
+      "nameEn": "Miscellaneous",
+      "slug": "miscellaneous",
+      "order": 8
+    },
+    "verdict": null,
+    "author": {
+      "id": "u-karim",
+      "name": "كريم فارس",
+      "email": "karim@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "reviewer": null,
+    "supervisor": null,
+    "status": "SUBMITTED_FOR_REVIEW",
+    "isPublishable": true,
+    "publishedAt": null,
+    "viewCount": 0,
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "sources": [],
+    "tags": [],
+    "createdAt": "2026-08-14T09:00:00.000Z",
+    "updatedAt": "2026-08-15T09:00:00.000Z"
+  }
+]

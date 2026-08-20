@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "factChecks": "التحقّقات",
+    "verdictTypes": "تصنيفات",
+    "guide": "دليل VAR",
+    "correctionPolicy": "سياسة التصحيح",
+    "articles": "مقالات",
+    "workshops": "ورش وتدريبات",
+    "resources": "موارد",
+    "about": "من نحن",
+    "methodology": "منهجيتنا",
+    "funding": "الشفافية والتمويل",
+    "privacy": "سياسة الخصوصية",
+    "contact": "تواصل معنا",
+    "search": "بحث",
+    "submitClaim": "أبلغ عن ادّعاء",
+    "myAccount": "حسابي",
+    "myReports": "بلاغاتي",
+    "login": "تسجيل الدخول",
+    "dashboardHome": "لوحة التحكم",
+    "submissionInbox": "صندوق البلاغات",
+    "allFactChecks": "كل التحقّقات",
+    "reviewQueue": "قائمة المراجعة",
+    "articlesManager": "إدارة المقالات",
+    "resourcesManager": "إدارة الموارد",
+    "workshopsManager": "إدارة الورش",
+    "mediaLibrary": "مكتبة الوسائط",
+    "topics": "المواضيع",
+    "verdictLabels": "تصنيفات الأحكام",
+    "tags": "الوسوم",
+    "commentModeration": "إدارة التعليقات",
+    "errorReports": "بلاغات الأخطاء",
+    "contactMessages": "رسائل التواصل",
+    "newsletterSubscribers": "المشتركون في النشرة",
+    "emailTemplates": "قوالب البريد",
+    "sendNewsletter": "إرسال نشرة",
+    "teamAccounts": "حسابات الفريق",
+    "rolesPermissions": "الأدوار والصلاحيات",
+    "analytics": "الإحصاءات",
+    "activityLog": "سجل النشاط",
+    "aiChatbot": "المساعد الذكي",
+    "settings": "الإعدادات",
+    "myProfile": "ملفي الشخصي",
+    "openMenu": "فتح قائمة التنقل",
+    "mobileMenuTitle": "التنقل",
+    "accountMenu": "قائمة الحساب",
+    "primaryNavigation": "التنقل الرئيسي",
+    "groups": {
+      "overview": "نظرة عامة",
+      "editorial": "التحرير",
+      "workshops": "الورش والوسائط",
+      "taxonomy": "التصنيفات",
+      "community": "المجتمع",
+      "communications": "المراسلات",
+      "admin": "الإدارة"
+    }
+  },
+  "factChecksMenu": {
+    "tagline": "تصفّح حسب الموضوع",
+    "ctaTitle": "تبحث عن شيء محدد؟",
+    "ctaBody": "تصفّح كل التحقّقات التي نشرناها.",
+    "ctaLink": "عرض كل التحقّقات"
+  },
+  "verdictMenu": {
+    "tagline": "افهم تصنيفاتنا",
+    "ctaTitle": "لا تعرف معنى تصنيف ما؟",
+    "ctaBody": "اطّلع على القائمة الكاملة للتصنيفات وكيف نحدد كل واحد منها.",
+    "ctaLink": "تصفّح التحقّقات حسب التصنيف"
+  },
+  "aboutMenu": {
+    "tagline": "تعرّف على VAR",
+    "items": {
+      "about": { "title": "من نحن", "description": "رسالتنا ورؤيتنا وفريقنا" },
+      "methodology": { "title": "منهجيتنا", "description": "كيف نتحقق من كل ادّعاء" },
+      "guide": { "title": "دليل VAR", "description": "كيف تقرأ عملنا وتصنيفاتنا" },
+      "funding": { "title": "الشفافية والتمويل", "description": "من يموّلنا، ومن لا يموّلنا" },
+      "privacy": { "title": "سياسة الخصوصية", "description": "كيف نتعامل مع بياناتك" },
+      "correctionPolicy": { "title": "سياسة التصحيح", "description": "كيف نصحّح أخطاءنا بشفافية" },
+      "terms": { "title": "الشروط والأحكام", "description": "قواعد استخدام هذا الموقع" }
+    },
+    "ctaTitle": "لديك سؤال؟",
+    "ctaBody": "فريقنا هنا للمساعدة.",
+    "ctaLink": "تواصل معنا"
+  },
+  "footer": {
+    "rights": "© {{year}} VAR — تقارير عربية موثقة",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية",
+    "newsletterTitle": "اشترك في نشرتنا البريدية",
+    "newsletterCta": "اشتراك"
+  }
+}

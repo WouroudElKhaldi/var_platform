@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sub-1",
+    "reportType": "VIDEO",
+    "status": "IN_DRAFT",
+    "priority": "HIGH",
+    "claimText": "فيديو يزعم وقوع انفجار في منطقة سكنية اليوم صباحًا.",
+    "linkUrl": null,
+    "additionalLinks": ["https://example.com/social-post-1", "https://example.com/social-post-2"],
+    "reasoning": "الفيديو منتشر على عدة حسابات بنفس التعليق الصوتي بالضبط، والصوت لا يتطابق مع حركة الشفاه بشكل طبيعي.",
+    "submitter": {
+      "id": "u-public-1",
+      "name": "مستخدم عام",
+      "email": "visitor1@example.com",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "createdByStaff": null,
+    "assignee": {
+      "id": "u-karim",
+      "name": "كريم فارس",
+      "email": "karim@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "createdAt": "2026-08-16T08:00:00.000Z",
+    "updatedAt": "2026-08-16T10:00:00.000Z"
+  },
+  {
+    "id": "sub-2",
+    "reportType": "CLAIM",
+    "status": "NEW",
+    "priority": "NORMAL",
+    "claimText": "منشور يزعم رفع أسعار الوقود بنسبة 50% بدءًا من الأسبوع القادم.",
+    "linkUrl": null,
+    "additionalLinks": [],
+    "reasoning": "لم أجد أي بيان رسمي يؤكد هذا الرقم رغم انتشار المنشور بسرعة كبيرة.",
+    "submitter": {
+      "id": "u-public-2",
+      "name": "زائر مسجّل",
+      "email": "visitor2@example.com",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "createdByStaff": null,
+    "assignee": null,
+    "createdAt": "2026-08-17T14:00:00.000Z",
+    "updatedAt": "2026-08-17T14:00:00.000Z"
+  },
+  {
+    "id": "sub-3",
+    "reportType": "AI_IMAGE",
+    "status": "TRIAGED",
+    "priority": "URGENT",
+    "claimText": "صورة متداولة يُشتبه أنها منتجة بالذكاء الاصطناعي لمسؤول حكومي.",
+    "linkUrl": null,
+    "additionalLinks": ["https://example.com/original-context-report"],
+    "reasoning": "الإضاءة على الوجه لا تتطابق مع مصدر الضوء في الخلفية، وأصابع اليد في الصورة تبدو غير طبيعية.",
+    "submitter": null,
+    "createdByStaff": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "assignee": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "createdAt": "2026-08-15T09:00:00.000Z",
+    "updatedAt": "2026-08-16T09:00:00.000Z"
+  },
+  {
+    "id": "sub-4",
+    "reportType": "LINK",
+    "status": "SUBMITTED_FOR_REVIEW",
+    "priority": "NORMAL",
+    "claimText": null,
+    "linkUrl": "https://example.com/suspicious-article",
+    "additionalLinks": [],
+    "reasoning": null,
+    "submitter": {
+      "id": "u-public-3",
+      "name": "مستخدم ثالث",
+      "email": "visitor3@example.com",
+      "image": null,
+      "localePreference": "en"
+    },
+    "createdByStaff": null,
+    "assignee": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "createdAt": "2026-08-12T11:00:00.000Z",
+    "updatedAt": "2026-08-14T11:00:00.000Z"
+  }
+]

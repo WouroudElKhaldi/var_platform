@@ -1,0 +1,7 @@
+{
+  "title": "نتائج البحث",
+  "placeholder": "ابحث في كل المحتوى...",
+  "resultsFor": "نتائج البحث عن \"{{query}}\"",
+  "empty": "لا توجد نتائج.",
+  "type": { "factCheck": "تحقّق", "article": "مقال", "resource": "مورد" }
+}

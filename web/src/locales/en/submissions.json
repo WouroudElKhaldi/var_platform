@@ -1,0 +1,50 @@
+{
+  "myReports": {
+    "title": "My Reports",
+    "description": "Everything you’ve reported, and where it stands.",
+    "all": "All",
+    "empty": "You haven’t submitted any reports yet."
+  },
+  "reportType": {
+    "CLAIM": "Claim",
+    "LINK": "Link",
+    "PHOTO": "Photo",
+    "VIDEO": "Video",
+    "AI_IMAGE": "AI-generated image"
+  },
+  "status": {
+    "NEW": "New",
+    "TRIAGED": "Triaged",
+    "IN_DRAFT": "In Draft",
+    "SUBMITTED_FOR_REVIEW": "In Review",
+    "REVIEWED": "Reviewed",
+    "APPROVED": "Approved",
+    "PUBLISHED": "Published",
+    "REJECTED": "Rejected",
+    "ARCHIVED": "Archived"
+  },
+  "priority": { "LOW": "Low", "NORMAL": "Normal", "HIGH": "High", "URGENT": "Urgent" },
+  "submitClaim": {
+    "title": "Submit a Claim",
+    "description": "Share a claim, link, photo, or video you suspect is false or misleading — the more detail you give us, the faster we can check it.",
+    "claimSection": "What are you reporting?",
+    "type": "Report type",
+    "claimText": "Claim text",
+    "linkUrl": "Link",
+    "attachFile": "Attach a file (optional)",
+    "detailsSection": "Help us verify it",
+    "reasoning": "Why do you think this might be false or AI-generated?",
+    "reasoningPlaceholder": "What made you suspicious — the source, the way it was edited, something that doesn't add up?",
+    "additionalLinks": "Other links or sources (optional)",
+    "additionalLinksHint": "Other places you've seen this claim, or anything else that helps us trace it.",
+    "addLink": "Add another link",
+    "removeLink": "Remove link",
+    "linkPlaceholder": "https://",
+    "submit": "Submit report",
+    "submitting": "Sending…",
+    "success": "Report received",
+    "successBody": "Our team will review it — track its status from My Reports.",
+    "loginRequired": "You must be logged in to submit a report.",
+    "error": "Something went wrong sending your report. Please try again."
+  }
+}

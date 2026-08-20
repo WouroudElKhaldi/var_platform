@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "home": "Home",
+    "factChecks": "Fact-checks",
+    "verdictTypes": "Verdict Types",
+    "guide": "VAR Guide",
+    "correctionPolicy": "Correction Policy",
+    "articles": "Articles",
+    "workshops": "Workshops & Trainings",
+    "resources": "Resources",
+    "about": "About",
+    "methodology": "Methodology",
+    "funding": "Funding & Transparency",
+    "privacy": "Privacy Policy",
+    "contact": "Contact",
+    "search": "Search",
+    "submitClaim": "Submit a claim",
+    "myAccount": "My Account",
+    "myReports": "My Reports",
+    "login": "Log in",
+    "dashboardHome": "Dashboard",
+    "submissionInbox": "Submission Inbox",
+    "allFactChecks": "All Fact-checks",
+    "reviewQueue": "Review Queue",
+    "articlesManager": "Articles Manager",
+    "resourcesManager": "Resources Manager",
+    "workshopsManager": "Workshops Manager",
+    "mediaLibrary": "Media Library",
+    "topics": "Topics",
+    "verdictLabels": "Verdict Labels",
+    "tags": "Tags",
+    "commentModeration": "Comment Moderation",
+    "errorReports": "Error Reports",
+    "contactMessages": "Contact Messages",
+    "newsletterSubscribers": "Newsletter Subscribers",
+    "emailTemplates": "Email Templates",
+    "sendNewsletter": "Send Newsletter",
+    "teamAccounts": "Team Accounts & Roles",
+    "rolesPermissions": "Roles & Permissions",
+    "analytics": "Analytics",
+    "activityLog": "Activity Log",
+    "aiChatbot": "AI Chatbot",
+    "settings": "Settings",
+    "myProfile": "My Profile",
+    "openMenu": "Open navigation menu",
+    "mobileMenuTitle": "Navigation",
+    "accountMenu": "Account menu",
+    "primaryNavigation": "Primary navigation",
+    "groups": {
+      "overview": "Overview",
+      "editorial": "Editorial",
+      "workshops": "Workshops & Media",
+      "taxonomy": "Taxonomy",
+      "community": "Community",
+      "communications": "Communications",
+      "admin": "Admin"
+    }
+  },
+  "factChecksMenu": {
+    "tagline": "Browse by topic",
+    "ctaTitle": "Looking for something specific?",
+    "ctaBody": "Browse every fact-check we’ve published.",
+    "ctaLink": "View all fact-checks"
+  },
+  "verdictMenu": {
+    "tagline": "Understand our labels",
+    "ctaTitle": "Not sure what a verdict means?",
+    "ctaBody": "See the full list of verdicts and how each one is decided.",
+    "ctaLink": "Browse fact-checks by verdict"
+  },
+  "aboutMenu": {
+    "tagline": "Get to know VAR",
+    "items": {
+      "about": { "title": "About Us", "description": "Our mission, vision, and team" },
+      "methodology": { "title": "Methodology", "description": "How we verify every claim" },
+      "guide": { "title": "VAR Guide", "description": "How to read our work and verdicts" },
+      "funding": { "title": "Funding & Transparency", "description": "Who funds us, and who doesn’t" },
+      "privacy": { "title": "Privacy Policy", "description": "How we handle your data" },
+      "correctionPolicy": { "title": "Correction Policy", "description": "How we correct mistakes, transparently" },
+      "terms": { "title": "Terms & Conditions", "description": "Rules for using this site" }
+    },
+    "ctaTitle": "Have a question?",
+    "ctaBody": "Our team is here to help.",
+    "ctaLink": "Contact us"
+  },
+  "footer": {
+    "rights": "© {{year}} VAR — Validated Arab Reports",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "newsletterTitle": "Subscribe to our newsletter",
+    "newsletterCta": "Subscribe"
+  }
+}

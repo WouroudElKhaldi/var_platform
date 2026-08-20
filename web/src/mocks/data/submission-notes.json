@@ -1,0 +1,28 @@
+[
+  {
+    "id": "note-1",
+    "submissionId": "sub-1",
+    "author": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "body": "تحققنا من التاريخ عبر بيانات EXIF، يبدو الفيديو أقدم من تاريخ النشر.",
+    "createdAt": "2026-08-16T10:30:00.000Z"
+  },
+  {
+    "id": "note-2",
+    "submissionId": "sub-3",
+    "author": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "body": "أرسلت الصورة لأداة كشف المحتوى المولّد، بانتظار النتيجة.",
+    "createdAt": "2026-08-16T09:30:00.000Z"
+  }
+]

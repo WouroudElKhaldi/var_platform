@@ -1,0 +1,82 @@
+[
+  {
+    "id": "log-1",
+    "category": "CONTENT",
+    "action": "published",
+    "actor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "entityType": "FactCheck",
+    "entityId": "fc-1",
+    "entityLabel": "فيديو متداول يزعم انهيارًا فوريًا لسعر الصرف مفبرك بالمونتاج",
+    "createdAt": "2026-08-10T09:00:00.000Z"
+  },
+  {
+    "id": "log-2",
+    "category": "SUBMISSIONS",
+    "action": "assigned",
+    "actor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "entityType": "Submission",
+    "entityId": "sub-1",
+    "entityLabel": "فيديو انفجار مزعوم",
+    "createdAt": "2026-08-16T09:00:00.000Z"
+  },
+  {
+    "id": "log-3",
+    "category": "COMMENTS",
+    "action": "approved",
+    "actor": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "entityType": "Comment",
+    "entityId": "c-2",
+    "entityLabel": "تعليق على تحقيق الصورة",
+    "createdAt": "2026-08-06T09:30:00.000Z"
+  },
+  {
+    "id": "log-4",
+    "category": "USERS_ROLES",
+    "action": "role_assigned",
+    "actor": {
+      "id": "u-dina",
+      "name": "دينا مراد",
+      "email": "dina@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "entityType": "User",
+    "entityId": "u-karim",
+    "entityLabel": "كريم فارس → Trainee",
+    "createdAt": "2026-07-01T09:00:00.000Z"
+  },
+  {
+    "id": "log-5",
+    "category": "AUTHENTICATION",
+    "action": "login",
+    "actor": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "entityType": "Session",
+    "entityId": "sess-1",
+    "entityLabel": "رنا خليل",
+    "createdAt": "2026-08-17T07:00:00.000Z"
+  }
+]

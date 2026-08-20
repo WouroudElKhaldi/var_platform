@@ -1,0 +1,99 @@
+{
+  "about": {
+    "title": "About Us",
+    "mission": "Our Mission",
+    "missionBody": "VAR is an independent, non-profit fact-checking organization working to protect Arabic-language media in Lebanon and the wider region from rumors, fabricated news, and manipulated content. We monitor claims spreading across social media, messaging apps, and news outlets, and verify them using open, credible evidence — publishing our findings, and our sources, in full.",
+    "vision": "Our Vision",
+    "visionBody": "We envision an Arabic information space where readers habitually question, verify, and think critically before believing or sharing what they see — not because they distrust every headline, but because they’ve learned to tell the difference between a fact and a claim dressed up as one.",
+    "team": "Our Team",
+    "teamBody": "Our team brings together journalists and digital verification researchers who track claims as they spread, gather evidence from primary and open sources, and put every fact-check through a two-stage review before it’s published — nothing goes live on the strength of one person’s judgment alone.",
+    "statFactChecks": "Fact-checks published",
+    "statCategories": "Topics covered",
+    "statTeam": "Team members",
+    "roles": { "trainee": "Trainee", "editor": "Editor", "supervisor": "Supervisor", "admin": "Admin" }
+  },
+  "methodology": {
+    "title": "Our Methodology",
+    "intro": "We follow a clear, defined process at every step of verification, from intake to publish.",
+    "step1Title": "1. Intake & Triage",
+    "step1Body": "We track claims continuously — through reports submitted on the site, messages sent to our team, and active monitoring of content spreading across social media and Arabic-language news. Each one is logged and classified by topic and urgency before work begins.",
+    "step2Title": "2. Investigation",
+    "step2Body": "The assigned researcher traces the claim back to its origin — the first version of the story, the original image or video, the primary source — rather than treating a later repost as ground truth. Every fact and piece of evidence is checked against the source, the medium that carried it, and the claim itself.",
+    "step3Title": "3. Two-Stage Review",
+    "step3Body": "A qualified supervisor reviews the investigation independently before anything is approved — checking the evidence, the reasoning, and the wording of the verdict. No fact-check reaches readers on one person’s judgment alone.",
+    "step4Title": "4. Publish & Update",
+    "step4Body": "The fact-check is published with every source it relied on listed openly, so readers can retrace our steps themselves. If new evidence emerges afterward, we update the piece and note what changed and when."
+  },
+  "funding": {
+    "title": "Funding & Transparency",
+    "intro": "We believe transparency about our funding sources is core to our credibility.",
+    "sourcesTitle": "Funding Sources",
+    "sourcesBody": "VAR is funded by grants from non-profit media and development organizations, and does not accept funding from government or partisan bodies.",
+    "exclusionsTitle": "What We Don’t Accept",
+    "exclusionsBody": "VAR does not accept funding conditioned on specific content or a predetermined verification outcome.",
+    "evidenceTitle": "Our Commitment to Transparency",
+    "evidenceBody": "Every fact-check we publish includes the full evidence behind it — sources, documents, and material we relied on to reach a verdict, whether that verdict confirms a claim or refutes it. We don’t withhold evidence because it’s inconvenient, and if we get something wrong, our Correction Policy explains exactly how we fix it in public."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Have a question or feedback? Send us a message and the team will get back to you.",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "joinTeam": "I’d like to join the team",
+    "submit": "Send",
+    "success": "Your message was sent successfully — we’ll be in touch soon."
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "body": "By using this site, you agree to our general terms of use. Any outlet may quote or cite VAR’s fact-checks provided the source is credited and directly linked to the original content."
+  },
+  "guide": {
+    "title": "VAR Guide",
+    "intro": "Everything you need to know to understand how VAR works and read our fact-checks correctly.",
+    "section1Title": "How to read a fact-check",
+    "section1Body": "Every fact-check is built from two parts: the Claim exactly as it circulated, and the Response, which lays out the evidence, the sources we checked, and the final verdict — read both before judging whether something is true.",
+    "section2Title": "What our verdicts mean",
+    "section2Body": "Every fact-check carries exactly one verdict from a clear, published list — True, False, Misleading, and more — see the Verdict Types page for the full list and what each one actually means before you draw a conclusion from a headline alone.",
+    "section3Title": "How to report a claim",
+    "section3Body": "Create a free account, then use the “Submit a Claim” page to share anything you suspect is false — text, a link, a photo, or a video.",
+    "section4Title": "Protect yourself from misinformation",
+    "section4Body": "Slow down before sharing — most false claims rely on speed, not accuracy. Separate the fact from the interpretation attached to it: a meeting taking place is a fact, what it “really means” is often someone’s guess dressed up as certainty. And check context before trusting a photo or video — many aren’t fake, just old, from another place, or from a different event entirely."
+  },
+  "correctionPolicy": {
+    "title": "Correction Policy",
+    "intro": "We commit to correcting any error as soon as it’s confirmed, with full transparency toward our readers — a correction isn’t a failure we hide, it’s how we keep our work trustworthy.",
+    "howTitle": "How we correct",
+    "howBody": "When an error is confirmed in a published fact-check, we update the content immediately, add a clear, dated note explaining exactly what changed and why, and keep the original version accessible in the record rather than quietly editing it away.",
+    "reportTitle": "Reporting an error",
+    "reportBody": "If you notice an error in any fact-check, report it directly from that fact-check’s page. Our team reviews every correction request and responds within a week at the latest — sooner whenever we can.",
+    "whyTitle": "Why we correct openly",
+    "whyBody": "Every correction is a chance to sharpen our own methodology, not just fix a single fact-check. We’d rather be publicly accountable for a mistake than quietly right — that’s what makes a correction worth trusting."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "This policy explains what information we collect when you use VAR, how we use it, and what control you have over it.",
+    "dataTitle": "What we collect",
+    "dataBody": "When you create an account, we collect your name, email address, and password. If you submit a claim for us to check, we keep whatever you share with it — text, links, images, or video. We also automatically record basic technical information, like your browser and general location, to keep the site secure and understand how it’s used.",
+    "useTitle": "How we use it",
+    "useBody": "We use your information to run your account, respond to claims you submit, send the newsletter if you’ve opted in, and improve the site. We never sell personal data, and we don’t share it with third parties except where the law requires it.",
+    "cookiesTitle": "Cookies and sessions",
+    "cookiesBody": "We use a small number of cookies to keep you signed in and remember your language and theme preference. We don’t use third-party advertising or tracking cookies.",
+    "rightsTitle": "Your rights",
+    "rightsBody": "You can review or update your information from My Account at any time, unsubscribe from the newsletter with one click, and request that we delete your account and its associated data by contacting us.",
+    "contactTitle": "Questions about your data",
+    "contactBody": "If you have any question about how we handle your information, reach out through the Contact page and we’ll respond directly."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The link you followed is unavailable or has moved.",
+    "backHome": "Back to home"
+  },
+  "newsletter": {
+    "confirmTitle": "Subscription confirmed",
+    "confirmBody": "Thanks for subscribing to VAR’s newsletter.",
+    "unsubscribeTitle": "Unsubscribed",
+    "unsubscribeBody": "You will no longer receive newsletter emails."
+  }
+}

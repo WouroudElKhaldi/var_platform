@@ -1,0 +1,30 @@
+[
+  {
+    "id": "u-rana",
+    "name": "رنا خليل",
+    "email": "rana@var.org",
+    "image": null,
+    "localePreference": "ar"
+  },
+  {
+    "id": "u-samer",
+    "name": "سامر عيسى",
+    "email": "samer@var.org",
+    "image": null,
+    "localePreference": "ar"
+  },
+  {
+    "id": "u-dina",
+    "name": "دينا مراد",
+    "email": "dina@var.org",
+    "image": null,
+    "localePreference": "ar"
+  },
+  {
+    "id": "u-karim",
+    "name": "كريم فارس",
+    "email": "karim@var.org",
+    "image": null,
+    "localePreference": "ar"
+  }
+]

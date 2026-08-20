@@ -1,0 +1,28 @@
+{
+  "listing": {
+    "title": "Workshops & Trainings",
+    "description": "Every upcoming and past workshop or training.",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "empty": "No workshops right now."
+  },
+  "format": { "ONSITE": "Onsite", "ONLINE": "Online", "HYBRID": "Hybrid" },
+  "status": { "open": "Registration open", "full": "Full", "closed": "Registration closed" },
+  "detail": {
+    "date": "Date",
+    "location": "Location",
+    "capacity": "Capacity",
+    "seatsLeft_one": "{{count}} seat left",
+    "seatsLeft_other": "{{count}} seats left",
+    "register": "Register",
+    "notFound": "This workshop could not be found."
+  },
+  "registration": {
+    "title": "Register",
+    "submit": "Confirm registration",
+    "success": "You’re registered!",
+    "successBody": "We’ll email you further details.",
+    "waitlisted": "You’re on the waitlist",
+    "waitlistedBody": "This workshop is currently full — we’ll let you know if a spot opens up."
+  }
+}

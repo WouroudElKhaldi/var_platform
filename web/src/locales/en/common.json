@@ -1,0 +1,24 @@
+{
+  "tagline": "Validated Arab Reports",
+  "placeholder": {
+    "public": {
+      "title": "Under construction",
+      "body": "The VAR public site will live here."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "body": "The VAR staff dashboard will live here."
+    }
+  },
+  "health": {
+    "checking": "Checking connection to the server…",
+    "ok": "Server connection OK",
+    "error": "Could not reach the server"
+  },
+  "language": {
+    "switchTo": "العربية"
+  },
+  "media": {
+    "video": "Video"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tag-elections",
+    "nameAr": "انتخابات",
+    "nameEn": "Elections",
+    "slug": "elections"
+  },
+  {
+    "id": "tag-vaccines",
+    "nameAr": "لقاحات",
+    "nameEn": "Vaccines",
+    "slug": "vaccines"
+  },
+  {
+    "id": "tag-ai",
+    "nameAr": "ذكاء اصطناعي",
+    "nameEn": "AI",
+    "slug": "ai"
+  },
+  {
+    "id": "tag-social-media",
+    "nameAr": "وسائل التواصل",
+    "nameEn": "Social media",
+    "slug": "social-media"
+  },
+  {
+    "id": "tag-currency",
+    "nameAr": "العملة",
+    "nameEn": "Currency",
+    "slug": "currency"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cat-politics",
+    "nameAr": "سياسة",
+    "nameEn": "Politics",
+    "slug": "politics",
+    "order": 2
+  },
+  {
+    "id": "cat-religion",
+    "nameAr": "ديني",
+    "nameEn": "Religious",
+    "slug": "religion",
+    "order": 2
+  },
+  {
+    "id": "cat-economy",
+    "nameAr": "اقتصاد",
+    "nameEn": "Economy",
+    "slug": "economy",
+    "order": 3
+  },
+  {
+    "id": "cat-technology",
+    "nameAr": "تكنولوجيا",
+    "nameEn": "Technology",
+    "slug": "technology",
+    "order": 4
+  },
+  {
+    "id": "cat-science",
+    "nameAr": "علوم",
+    "nameEn": "Science",
+    "slug": "science",
+    "order": 5
+  },
+  {
+    "id": "cat-sports",
+    "nameAr": "رياضة",
+    "nameEn": "Sports",
+    "slug": "sports",
+    "order": 6
+  },
+  {
+    "id": "cat-arts",
+    "nameAr": "فن",
+    "nameEn": "Arts",
+    "slug": "arts",
+    "order": 7
+  },
+  {
+    "id": "cat-miscellaneous",
+    "nameAr": "منوعات",
+    "nameEn": "Miscellaneous",
+    "slug": "miscellaneous",
+    "order": 8
+  },
+  {
+    "id": "cat-health",
+    "nameAr": "صحة",
+    "nameEn": "Health",
+    "slug": "health",
+    "order": 9
+  },
+  {
+    "id": "cat-environment",
+    "nameAr": "بيئة ومناخ",
+    "nameEn": "Environment & Climate",
+    "slug": "environment",
+    "order": 10
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sub-nl-1",
+    "email": "reader1@example.com",
+    "status": "SUBSCRIBED",
+    "source": "website",
+    "createdAt": "2026-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "sub-nl-2",
+    "email": "reader2@example.com",
+    "status": "SUBSCRIBED",
+    "source": "website",
+    "createdAt": "2026-06-15T00:00:00.000Z"
+  },
+  {
+    "id": "sub-nl-3",
+    "email": "reader3@example.com",
+    "status": "UNSUBSCRIBED",
+    "source": "workshop",
+    "createdAt": "2026-05-20T00:00:00.000Z"
+  }
+]

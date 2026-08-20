@@ -1,0 +1,93 @@
+[
+  {
+    "id": "v-true",
+    "labelAr": "صحيح",
+    "labelEn": "True",
+    "color": "#16a34a",
+    "order": 1
+  },
+  {
+    "id": "v-partially-true",
+    "labelAr": "صحيح جزئي",
+    "labelEn": "Partially True",
+    "color": "#65a30d",
+    "order": 2
+  },
+  {
+    "id": "v-false",
+    "labelAr": "خاطئ",
+    "labelEn": "False",
+    "color": "#dc2626",
+    "order": 3
+  },
+  {
+    "id": "v-fake",
+    "labelAr": "زائف",
+    "labelEn": "Fake",
+    "color": "#b91c1c",
+    "order": 4
+  },
+  {
+    "id": "v-partially-fake",
+    "labelAr": "زائف جزئي",
+    "labelEn": "Partially Fake",
+    "color": "#ea580c",
+    "order": 5
+  },
+  {
+    "id": "v-misleading",
+    "labelAr": "مضلل",
+    "labelEn": "Misleading",
+    "color": "#d3b26b",
+    "order": 6
+  },
+  {
+    "id": "v-misleading-headline",
+    "labelAr": "عنوان مضلل",
+    "labelEn": "Misleading Headline",
+    "color": "#c9a15a",
+    "order": 7
+  },
+  {
+    "id": "v-hate-speech",
+    "labelAr": "خطاب كراهية",
+    "labelEn": "Hate Speech",
+    "color": "#7c2d12",
+    "order": 8
+  },
+  {
+    "id": "v-satire",
+    "labelAr": "ساخر",
+    "labelEn": "Satire",
+    "color": "#0891b2",
+    "order": 9
+  },
+  {
+    "id": "v-myth",
+    "labelAr": "خرافة",
+    "labelEn": "Myth",
+    "color": "#6d28d9",
+    "order": 10
+  },
+  {
+    "id": "v-incorrect",
+    "labelAr": "غير صحيح",
+    "labelEn": "Incorrect",
+    "color": "#e11d48",
+    "order": 11
+  },
+  {
+    "id": "v-human-rights",
+    "labelAr": "حقوق إنسان",
+    "labelEn": "Human Rights",
+    "color": "#7c3aed",
+    "order": 12
+  },
+  {
+    "id": "v-unproven",
+    "labelAr": "غير مثبت",
+    "labelEn": "Unproven",
+    "color": "#6b7280",
+    "order": 13
+  }
+]

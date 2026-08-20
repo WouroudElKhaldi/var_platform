@@ -1,0 +1,72 @@
+[
+  {
+    "id": "art-1",
+    "slug": "why-fact-checking-matters-2026",
+    "titleAr": "لماذا يزداد التحقق من الأخبار أهمية في 2026؟",
+    "titleEn": "Why fact-checking matters more in 2026",
+    "summaryAr": "قراءة في تصاعد المحتوى المفبرك بالذكاء الاصطناعي وأثره على المشهد الإعلامي العربي.",
+    "summaryEn": "A look at the rise of AI-generated content and its impact on the Arabic media landscape.",
+    "bodyAr": "مع تطور أدوات الذكاء الاصطناعي التوليدي، أصبح إنتاج محتوى مزيّف يبدو حقيقيًا أسهل وأرخص من أي وقت مضى...",
+    "bodyEn": "With the advance of generative AI tools, producing convincing fake content has become easier and cheaper than ever...",
+    "category": {
+      "id": "cat-technology",
+      "nameAr": "تكنولوجيا",
+      "nameEn": "Technology",
+      "slug": "technology",
+      "order": 4
+    },
+    "author": {
+      "id": "u-rana",
+      "name": "رنا خليل",
+      "email": "rana@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "publishedAt": "2026-08-01T09:00:00.000Z",
+    "coverImageUrl": null,
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "originalNewsSummaryAr": "رصد فريق VAR موجة من المقاطع المولّدة بالذكاء الاصطناعي تنتحل صفة نشرات إخبارية حقيقية، منتشرة عبر منصات التواصل الاجتماعي.",
+    "originalNewsSummaryEn": "VAR's team spotted a wave of AI-generated clips impersonating real news broadcasts, circulating widely across social platforms.",
+    "originalNewsUrl": null,
+    "originalNewsOrigin": "TEAM",
+    "originalNewsSubmittedByAr": null,
+    "originalNewsSubmittedByEn": null,
+    "createdAt": "2026-07-28T09:00:00.000Z"
+  },
+  {
+    "id": "art-2",
+    "slug": "reading-official-statements-critically",
+    "titleAr": "كيف نقرأ البيانات الرسمية بعين ناقدة؟",
+    "titleEn": "How to read official statements critically",
+    "summaryAr": "دليل عملي لتقييم مصداقية البيانات الرسمية دون الوقوع في فخ التشكيك المطلق.",
+    "summaryEn": "A practical guide to assessing the credibility of official statements without falling into blanket skepticism.",
+    "bodyAr": "التحقق من الأخبار لا يعني معاملة كل مصدر رسمي بريبة دائمة، بل بناء منهجية تقييم واضحة...",
+    "bodyEn": "Fact-checking does not mean treating every official source with permanent suspicion — it means building a clear evaluation method...",
+    "category": {
+      "id": "cat-politics",
+      "nameAr": "سياسة",
+      "nameEn": "Politics",
+      "slug": "politics",
+      "order": 1
+    },
+    "author": {
+      "id": "u-samer",
+      "name": "سامر عيسى",
+      "email": "samer@var.org",
+      "image": null,
+      "localePreference": "ar"
+    },
+    "status": "PUBLISHED",
+    "publishedAt": "2026-07-18T09:00:00.000Z",
+    "coverImageUrl": null,
+    "videoUrl": null,
+    "originalNewsSummaryAr": "أرسل أحد القراء بيانًا رسميًا متداولًا يتضمن أرقامًا متضاربة مع مصادر أخرى، طالبًا التحقق من دقته.",
+    "originalNewsSummaryEn": "A reader submitted a widely circulated official statement whose figures conflicted with other sources, asking us to verify it.",
+    "originalNewsUrl": null,
+    "originalNewsOrigin": "SUBMISSION",
+    "originalNewsSubmittedByAr": "قارئ من بيروت",
+    "originalNewsSubmittedByEn": "A reader from Beirut",
+    "createdAt": "2026-07-15T09:00:00.000Z"
+  }
+]

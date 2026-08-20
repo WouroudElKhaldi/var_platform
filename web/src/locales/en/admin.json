@@ -1,0 +1,427 @@
+{
+  "common": {
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "export": "Export CSV",
+    "name": "Name",
+    "actions": "Actions"
+  },
+  "articlesManager": {
+    "title": "Articles Manager",
+    "description": "News and claims the team has written up as full articles.",
+    "columns": {
+      "title": "Title",
+      "status": "Status",
+      "category": "Category",
+      "author": "Author",
+      "origin": "Origin"
+    },
+    "originSubmission": "Public submission",
+    "originTeam": "Team-flagged",
+    "empty": "No articles yet.",
+    "deleteConfirmTitle": "Delete article?",
+    "deleteConfirmDescription": "This will permanently delete \"{{title}}\". This can't be undone."
+  },
+  "resourcesManager": {
+    "title": "Resources Manager",
+    "description": "Guides, reports, and reference material published for the public.",
+    "columns": {
+      "title": "Title",
+      "type": "Type",
+      "category": "Category"
+    },
+    "kind": {
+      "file": "File",
+      "link": "Link",
+      "video": "Video",
+      "article": "Article"
+    },
+    "empty": "No resources yet.",
+    "addTitle": "Add resource",
+    "editTitle": "Edit resource",
+    "formDescription": "A resource has exactly one of a file, a link, or a video.",
+    "titleAr": "Title (Arabic)",
+    "titleEn": "Title (English)",
+    "descriptionAr": "Description (Arabic)",
+    "descriptionEn": "Description (English)",
+    "category": "Category",
+    "categoryPlaceholder": "e.g. guide, report",
+    "linkType": "Type",
+    "urlValue": "URL",
+    "deleteConfirmTitle": "Delete resource?",
+    "deleteConfirmDescription": "This will permanently delete \"{{title}}\". This can't be undone."
+  },
+  "workshopsManager": {
+    "title": "Workshops Manager",
+    "description": "Trainings and events, open or closed to registration.",
+    "columns": {
+      "title": "Title",
+      "format": "Format",
+      "date": "Date",
+      "registrations": "Registrations",
+      "status": "Status"
+    },
+    "format": {
+      "ONSITE": "On-site",
+      "ONLINE": "Online",
+      "HYBRID": "Hybrid"
+    },
+    "registrationOpen": "Open",
+    "registrationClosed": "Closed",
+    "empty": "No workshops yet.",
+    "addTitle": "Add workshop",
+    "editTitle": "Edit workshop",
+    "formDescription": "Core workshop details. Use the form builder to manage registration fields.",
+    "titleAr": "Title (Arabic)",
+    "titleEn": "Title (English)",
+    "descriptionAr": "Description (Arabic)",
+    "descriptionEn": "Description (English)",
+    "locationOrPlatformNote": "Location or platform note",
+    "capacity": "Capacity",
+    "startsAt": "Starts at",
+    "endsAt": "Ends at",
+    "registrationDeadline": "Registration deadline",
+    "formBuilderLink": "Registration form fields",
+    "deleteConfirmTitle": "Delete workshop?",
+    "deleteConfirmDescription": "This will permanently delete \"{{title}}\". This can't be undone."
+  },
+  "formBuilder": {
+    "title": "Workshop Form Builder",
+    "description": "Add exactly the fields you want for this specific workshop.",
+    "baseline": "The two baseline fields (name, email) always exist and can’t be removed.",
+    "baselineBadge": "Baseline",
+    "fieldNumber": "Field {{number}}",
+    "addField": "Add field",
+    "fieldType": "Field type",
+    "fieldTypes": {
+      "TEXT": "Short text",
+      "TEXTAREA": "Long text",
+      "EMAIL": "Email",
+      "PHONE": "Phone",
+      "SELECT": "Dropdown",
+      "MULTI_SELECT": "Multi-select",
+      "RADIO": "Radio choice",
+      "DATE": "Date",
+      "FILE": "File upload"
+    },
+    "fieldLabel": "Label",
+    "required": "Required",
+    "options": "Options (comma-separated)",
+    "moveUp": "Move field up",
+    "moveDown": "Move field down"
+  },
+  "registrants": {
+    "title": "Registrants",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "status": "Status"
+    },
+    "status": {
+      "REGISTERED": "Registered",
+      "WAITLISTED": "Waitlisted",
+      "CANCELLED": "Cancelled",
+      "ATTENDED": "Attended"
+    },
+    "total": "Total registrants",
+    "waitlisted": "Waitlisted",
+    "empty": "No registrants yet."
+  },
+  "media": {
+    "eyebrow": "Assets",
+    "title": "Media Library",
+    "description": "Images and video used across fact-checks, articles, and resources.",
+    "empty": "No files uploaded yet.",
+    "dropHint": "Drag and drop files here, or browse from your device.",
+    "upload": "Upload file",
+    "browse": "Browse files",
+    "stats": {
+      "files": "Total files",
+      "images": "Images",
+      "videos": "Videos"
+    }
+  },
+  "taxonomy": {
+    "eyebrow": "Taxonomy",
+    "nameAr": "Arabic name",
+    "nameEn": "English name",
+    "labelAr": "Arabic label",
+    "labelEn": "English label",
+    "slug": "Slug",
+    "order": "Order",
+    "color": "Color",
+    "dragHandle": "Drag to reorder"
+  },
+  "topics": {
+    "title": "Topics",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "order": "Order"
+    },
+    "empty": "No topics yet.",
+    "addTitle": "Add topic",
+    "editTitle": "Edit topic",
+    "deleteTitle": "Delete topic?",
+    "deleteDescription": "\"{{name}}\" will be permanently removed. This can't be undone."
+  },
+  "verdicts": {
+    "title": "Verdict Labels",
+    "columns": {
+      "label": "Label",
+      "color": "Color",
+      "order": "Order"
+    },
+    "empty": "No verdict labels yet.",
+    "addTitle": "Add verdict label",
+    "editTitle": "Edit verdict label",
+    "deleteTitle": "Delete verdict label?",
+    "deleteDescription": "\"{{name}}\" will be permanently removed. This can't be undone."
+  },
+  "tags": {
+    "title": "Tags",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug"
+    },
+    "empty": "No tags yet.",
+    "addTitle": "Add tag",
+    "editTitle": "Edit tag",
+    "deleteTitle": "Delete tag?",
+    "deleteDescription": "\"{{name}}\" will be permanently removed. This can't be undone."
+  },
+  "commentModeration": {
+    "title": "Comment Moderation",
+    "description": "Comments on published fact-checks waiting on a moderation decision.",
+    "columns": {
+      "body": "Comment",
+      "author": "Author",
+      "factCheck": "Fact-check",
+      "status": "Status"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "HIDDEN": "Hidden"
+    },
+    "pending": "Pending comments",
+    "approve": "Approve",
+    "hide": "Hide",
+    "remove": "Delete comment",
+    "removeConfirmTitle": "Delete comment?",
+    "removeConfirmDescription": "This will permanently delete this comment. This can't be undone.",
+    "empty": "No comments yet."
+  },
+  "errorReports": {
+    "title": "Error Reports",
+    "description": "Corrections and issues readers flagged on published fact-checks.",
+    "columns": {
+      "message": "Message",
+      "factCheck": "Fact-check",
+      "reporter": "Reporter",
+      "status": "Status",
+      "date": "Date"
+    },
+    "status": {
+      "NEW": "New",
+      "REVIEWED": "Reviewed",
+      "RESOLVED": "Resolved",
+      "DISMISSED": "Dismissed"
+    },
+    "open": "Open reports",
+    "markReviewed": "Mark as reviewed",
+    "markResolved": "Mark as resolved",
+    "remove": "Delete error report",
+    "removeConfirmTitle": "Delete error report?",
+    "removeConfirmDescription": "This will permanently delete this error report. This can't be undone.",
+    "empty": "No error reports yet."
+  },
+  "contactMessages": {
+    "title": "Contact Messages",
+    "description": "Messages submitted through the public contact form.",
+    "columns": {
+      "name": "Name",
+      "subject": "Subject",
+      "status": "Status",
+      "date": "Date"
+    },
+    "status": {
+      "NEW": "New",
+      "READ": "Read",
+      "RESPONDED": "Responded"
+    },
+    "unread": "Unread messages",
+    "joinTeamBadge": "Join request",
+    "markRead": "Mark as read",
+    "markResponded": "Mark as responded",
+    "remove": "Delete message from {{name}}",
+    "removeConfirmTitle": "Delete message?",
+    "removeConfirmDescription": "This will permanently delete the message from {{name}}. This can't be undone.",
+    "empty": "No contact messages yet."
+  },
+  "newsletterSubscribers": {
+    "eyebrow": "Newsletter",
+    "title": "Newsletter Subscribers",
+    "columns": {
+      "email": "Email",
+      "status": "Status",
+      "source": "Source"
+    },
+    "stats": {
+      "total": "Total subscribers",
+      "active": "Active",
+      "unsubscribed": "Unsubscribed"
+    },
+    "add": "Add subscriber",
+    "addTitle": "Add subscriber",
+    "addDescription": "Add a subscriber directly to the newsletter list.",
+    "unsubscribe": "Unsubscribe",
+    "resubscribe": "Resubscribe",
+    "remove": "Remove {{email}}",
+    "removeConfirmTitle": "Remove subscriber?",
+    "removeConfirmDescription": "This will permanently delete {{email}} from the subscriber list. This can't be undone.",
+    "empty": "No subscribers yet."
+  },
+  "emailTemplates": {
+    "eyebrow": "Email",
+    "title": "Email Templates",
+    "add": "New template",
+    "addTitle": "New email template",
+    "editTitle": "Edit template",
+    "formDescription": "Changes apply the next time this template is sent.",
+    "keyLabel": "Template key",
+    "keyPlaceholder": "e.g. workshop_reminder",
+    "keyHint": "A unique, code-friendly identifier — used by the system to look this template up, not shown to recipients.",
+    "columns": {
+      "key": "Key",
+      "subject": "Subject",
+      "updatedAt": "Last edited"
+    },
+    "editSubject": "Subject",
+    "editBody": "Body",
+    "editDescription": "Changes apply the next time this template is sent.",
+    "lastEdited": "Edited {{time}}",
+    "deleteConfirmTitle": "Delete this template?",
+    "deleteConfirmDescription": "\"{{subject}}\" will be permanently removed. Any automated email that relies on this key will fail to send until a replacement exists.",
+    "empty": "No email templates yet."
+  },
+  "sendNewsletter": {
+    "eyebrow": "Newsletter",
+    "title": "Send Newsletter",
+    "description": "Reaches {{count}} active subscribers.",
+    "formDescription": "Compose the message and choose who receives it.",
+    "template": "Template or custom content",
+    "segment": "Segment",
+    "allSubscribers": "All subscribers",
+    "recipientHint": "This will be sent to {{count}} active subscribers.",
+    "send": "Send",
+    "success": "Newsletter sent.",
+    "successDetail": "Delivered to {{count}} active subscribers.",
+    "sendAnother": "Send another",
+    "subject": "Subject",
+    "content": "Content"
+  },
+  "team": {
+    "title": "Team Accounts and Roles",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role"
+    },
+    "invite": "Invite member",
+    "addTitle": "Add team member",
+    "addDescription": "Create an account and assign a role.",
+    "remove": "Remove {{name}}",
+    "removeConfirmTitle": "Remove team member?",
+    "removeConfirmDescription": "This will remove {{name}} from the team. This can't be undone.",
+    "cancel": "Cancel"
+  },
+  "rolesPermissions": {
+    "title": "Roles and Permissions",
+    "createRole": "Create new role",
+    "systemDefault": "System default",
+    "toggleCell": "{{permission}} — {{role}}"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "verdictDistribution": "Verdict distribution",
+    "verdictDistributionAlt": "Bar chart of published fact-checks grouped by verdict",
+    "submissionsOverTime": "Submissions over time",
+    "submissionsOverTimeAlt": "Line chart of submission counts by day",
+    "topFactChecks": "Most-read fact-checks",
+    "views": "views",
+    "kpis": {
+      "published": "Published fact-checks",
+      "totalViews": "Total views",
+      "pendingReview": "Pending review",
+      "newSubmissions": "New submissions"
+    }
+  },
+  "activityLog": {
+    "title": "Activity Log",
+    "description": "Every create, edit, publish, and delete action across the platform.",
+    "columns": {
+      "category": "Category",
+      "action": "Action",
+      "actor": "User",
+      "entity": "Item",
+      "date": "Date"
+    },
+    "categories": {
+      "SUBMISSIONS": "Submissions",
+      "CONTENT": "Content",
+      "COMMENTS": "Comments",
+      "USERS_ROLES": "Users & roles",
+      "COMMUNICATIONS": "Communications",
+      "REGISTRATIONS": "Registrations",
+      "SETTINGS_BRANDING": "Settings & branding",
+      "AUTHENTICATION": "Authentication"
+    },
+    "actions": {
+      "published": "published",
+      "assigned": "assigned",
+      "approved": "approved",
+      "role_assigned": "assigned a role to",
+      "login": "logged in"
+    },
+    "systemActor": "System",
+    "allCategories": "All categories",
+    "filterByCategory": "Filter by category",
+    "empty": "No activity for this category yet."
+  },
+  "chatbot": {
+    "eyebrow": "AI Assistant",
+    "title": "AI Chatbot",
+    "placeholder": "Ask about a claim or request drafting help…",
+    "send": "Send",
+    "disclaimer": "Internal use only — nothing is published automatically."
+  },
+  "settings": {
+    "eyebrow": "Configuration",
+    "title": "Settings",
+    "description": "Manage brand appearance, site details, and integrations.",
+    "branding": "Branding",
+    "brandingDescription": "Colors and logo used across the public site.",
+    "siteDetails": "Site Details",
+    "siteDetailsDescription": "Basic information about the organization's site.",
+    "integrations": "Integrations",
+    "integrationsDescription": "External services connected to the platform.",
+    "primaryColor": "Primary color",
+    "secondaryColor": "Secondary color",
+    "ctaColor": "CTA color",
+    "logo": "Logo",
+    "save": "Save settings",
+    "siteName": "Site name",
+    "smtpHost": "SMTP host",
+    "geminiApiKey": "Gemini API key",
+    "logoAlt": "VAR logo"
+  },
+  "myProfile": {
+    "eyebrow": "Account",
+    "title": "My Profile",
+    "description": "Your account details, as set by an administrator."
+  }
+}
