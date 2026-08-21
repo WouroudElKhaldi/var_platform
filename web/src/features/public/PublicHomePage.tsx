@@ -19,7 +19,7 @@ export function PublicHomePage() {
       <HealthStatus />
       <div className="flex items-center gap-4 pt-4">
         <LanguageToggle />
-        <Link to="/dashboard" className="text-sm text-accent underline underline-offset-4">
+        <Link to="/dashboard" className="text-sm text-accent-text underline underline-offset-4">
           /dashboard →
         </Link>
       </div>

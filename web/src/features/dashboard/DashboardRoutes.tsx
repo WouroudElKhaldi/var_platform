@@ -29,6 +29,7 @@ import { AnalyticsPage } from '@/features/analytics/pages/AnalyticsPage'
 import { ActivityLogPage } from '@/features/activity-log/pages/ActivityLogPage'
 import { AiChatbotPage } from '@/features/ai-chatbot/pages/AiChatbotPage'
 import { SettingsPage } from '@/features/settings/pages/SettingsPage'
+import { StaticPagesManagerPage } from '@/features/static-pages/pages/StaticPagesManagerPage'
 
 export function DashboardRoutes() {
   return (
@@ -70,6 +71,7 @@ export function DashboardRoutes() {
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="activity-log" element={<ActivityLogPage />} />
         <Route path="chatbot" element={<AiChatbotPage />} />
+        <Route path="pages" element={<StaticPagesManagerPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
     </Routes>

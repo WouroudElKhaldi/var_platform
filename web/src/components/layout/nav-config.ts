@@ -87,6 +87,10 @@ export const dashboardNavGroups: { titleKey: string; items: NavItem[] }[] = [
       { to: '/dashboard/review-queue', labelKey: 'nav.reviewQueue', icon: ListChecks, roles: ['Supervisor', 'Admin'] },
       { to: '/dashboard/articles', labelKey: 'nav.articlesManager', icon: Newspaper },
       { to: '/dashboard/resources', labelKey: 'nav.resourcesManager', icon: BookOpen },
+      // Site pages (About, Methodology, Guide, policies) are editorial content,
+      // not configuration — grouped with the other content managers rather than
+      // buried under Admin/Settings.
+      { to: '/dashboard/pages', labelKey: 'nav.sitePages', icon: FileText },
     ],
   },
   {

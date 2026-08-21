@@ -423,5 +423,53 @@
     "eyebrow": "Account",
     "title": "My Profile",
     "description": "Your account details, as set by an administrator."
+  },
+  "pages": {
+    "eyebrow": "Content",
+    "title": "Site pages",
+    "description": "Edit the About, Methodology, Guide and policy pages. Changes go live immediately.",
+    "viewLive": "View live",
+    "empty": "No pages found",
+    "unsavedChanges": "You have unsaved changes.",
+    "heroTitle": "Page header",
+    "heroDescription": "The title, kicker and opening paragraph shown at the top of the page.",
+    "sectionsTitle": "Sections",
+    "sectionsDescription": "Drag to reorder. Order here is the order readers see.",
+    "addSection": "Add section",
+    "editSection": "Edit section",
+    "noSections": "No sections yet",
+    "dragHandle": "Reorder section",
+    "deleteSectionTitle": "Delete this section?",
+    "deleteSectionDescription": "“{{name}}” will be removed from the page when you save.",
+    "fields": {
+      "titleAr": "Title (Arabic)",
+      "titleEn": "Title (English)",
+      "eyebrowAr": "Kicker (Arabic)",
+      "eyebrowEn": "Kicker (English)",
+      "introAr": "Intro (Arabic)",
+      "introEn": "Intro (English)",
+      "bodyAr": "Body (Arabic)",
+      "bodyEn": "Body (English)",
+      "layout": "Layout",
+      "icon": "Icon",
+      "variant": "Emphasis"
+    },
+    "layouts": {
+      "about": "About",
+      "steps": "Numbered steps",
+      "cards": "Cards",
+      "document": "Document"
+    },
+    "layoutHints": {
+      "about": "Document sections plus the live stats and team grid.",
+      "steps": "A scroll-animated numbered sequence. Best for a process.",
+      "cards": "A grid of icon cards. Best for short, independent points.",
+      "document": "Long-form sections with a contents sidebar. Best for policies."
+    },
+    "variants": {
+      "default": "Normal",
+      "highlight": "Highlighted",
+      "quote": "Pull quote"
+    }
   }
 }

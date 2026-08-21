@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Inbox, ClipboardCheck, UserCheck, TrendingUp } from 'lucide-react'
+import { motion } from 'motion/react'
+import { Inbox, ClipboardCheck, UserCheck, TrendingUp, ArrowUpRight } from 'lucide-react'
 import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
 import { mockSubmissions, mockFactChecks } from '@/mocks'
 import { StatCard } from '@/components/composite/StatCard'
@@ -10,6 +11,7 @@ import { EmptyState } from '@/components/composite/EmptyState'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { getInitials } from '@/lib/utils'
+import { useMotionPreset } from '@/lib/motion-utils'
 
 function greetingKey(hour: number) {
   if (hour < 12) return 'home.greetingMorning'
@@ -31,6 +33,7 @@ export function DashboardHomePage() {
   const { user } = useCurrentUser()
   const navigate = useNavigate()
   const isAr = i18n.language === 'ar'
+  const { stagger, staggerChild } = useMotionPreset()
 
   const newCount = mockSubmissions.filter((s) => s.status === 'NEW').length
   const assignedCount = mockSubmissions.filter((s) => s.assignee?.id === 'u-karim').length
@@ -71,7 +74,7 @@ export function DashboardHomePage() {
   const columns: DataTableColumn<AttentionItem>[] = [
     {
       header: t('home.attentionColumns.title'),
-      accessor: (item) => <span className="line-clamp-1 max-w-xs">{item.title}</span>,
+      accessor: (item) => <span className="line-clamp-1 max-w-xs font-medium">{item.title}</span>,
     },
     {
       header: t('home.attentionColumns.kind'),
@@ -80,7 +83,11 @@ export function DashboardHomePage() {
     { header: t('home.attentionColumns.status'), accessor: (item) => <Badge>{item.statusLabel}</Badge> },
     {
       header: t('home.attentionColumns.date'),
-      accessor: (item) => new Date(item.date).toLocaleDateString(isAr ? 'ar' : 'en', { month: 'short', day: 'numeric' }),
+      accessor: (item) => (
+        <span className="tabular-nums">
+          {new Date(item.date).toLocaleDateString(isAr ? 'ar' : 'en', { month: 'short', day: 'numeric' })}
+        </span>
+      ),
     },
   ]
 
@@ -90,47 +97,68 @@ export function DashboardHomePage() {
   return (
     <div className="space-y-6">
       {/* The one page every staff member sees first, every day — a real
-          "front door" moment (matches the public hero/footer's navy +
-          dot-grid + gold-blur brand treatment) instead of the plain
-          PageHeader used everywhere else in the dashboard. Still zero
-          motion: the personality comes from static color/texture/layout,
-          not animation. */}
-      <section className="relative overflow-hidden rounded-2xl bg-sidebar p-6 text-sidebar-foreground sm:p-8">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }}
-          aria-hidden
-        />
-        <div className="pointer-events-none absolute -inset-e-16 -top-16 size-72 rounded-full bg-accent/20 blur-3xl" aria-hidden />
+          "front door" moment (matching the public hero's navy + dot-grid +
+          gold-bloom brand treatment) instead of the plain PageHeader used
+          everywhere else in the dashboard. The bloom drifts slowly; nothing
+          else here moves, so the page feels inhabited without becoming
+          distracting during actual editorial work. */}
+      <section className="surface-dots surface-dots-sm relative overflow-hidden rounded-2xl bg-brand p-6 text-brand-foreground sm:p-8">
+        <div aria-hidden className="bloom bloom-drift -top-24 size-80 -inset-e-16" style={{ opacity: 0.18 }} />
 
-        <div className="relative flex flex-wrap items-center gap-4">
+        <div className="relative z-10 flex flex-wrap items-center gap-4">
           {user && (
-            <Avatar size="lg" className="ring-2 ring-white/15">
+            <Avatar size="lg" className="ring-2 ring-accent/30">
               {user.image && <AvatarImage src={user.image} alt="" />}
               <AvatarFallback className="bg-accent/20 font-heading text-accent">{getInitials(user.name)}</AvatarFallback>
             </Avatar>
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-sidebar-foreground/70">{t(greetingKey(new Date().getHours()))}</p>
-            <h1 className="font-heading text-2xl text-sidebar-foreground sm:text-3xl">
+            <p className="text-sm text-brand-foreground/70">{t(greetingKey(new Date().getHours()))}</p>
+            <h1 className="font-heading text-2xl text-brand-foreground sm:text-3xl">
               {user ? t('home.welcome', { name: user.name }) : t('home.title')}
             </h1>
-            <p className="mt-1.5 text-sm text-sidebar-foreground/70">{t(summaryKey, { count: attentionCount })}</p>
+            <p className="mt-1.5 text-sm text-brand-foreground/70">{t(summaryKey, { count: attentionCount })}</p>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t('home.newSubmissions')} value={newCount} icon={Inbox} />
-        <StatCard label={t('home.assignedToMe')} value={assignedCount} icon={UserCheck} />
-        <StatCard
-          label={t('home.pendingReview')}
-          value={pendingReview}
-          icon={ClipboardCheck}
-          tone={pendingReview > 0 ? 'attention' : 'neutral'}
-        />
-        <StatCard label={t('home.publishedThisMonth')} value={publishedThisMonth} icon={TrendingUp} />
-      </div>
+      {/* Stat tiles are now shortcuts into the queue each one counts — the
+          number and the way to act on it are the same control. */}
+      <motion.div {...stagger(0.06)} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div {...staggerChild}>
+          <StatCard
+            label={t('home.newSubmissions')}
+            value={newCount}
+            icon={Inbox}
+            onClick={() => navigate('/dashboard/submissions')}
+          />
+        </motion.div>
+        <motion.div {...staggerChild}>
+          <StatCard
+            label={t('home.assignedToMe')}
+            value={assignedCount}
+            icon={UserCheck}
+            onClick={() => navigate('/dashboard/submissions')}
+          />
+        </motion.div>
+        <motion.div {...staggerChild}>
+          <StatCard
+            label={t('home.pendingReview')}
+            value={pendingReview}
+            icon={ClipboardCheck}
+            tone={pendingReview > 0 ? 'attention' : 'neutral'}
+            onClick={() => navigate('/dashboard/review-queue')}
+          />
+        </motion.div>
+        <motion.div {...staggerChild}>
+          <StatCard
+            label={t('home.publishedThisMonth')}
+            value={publishedThisMonth}
+            icon={TrendingUp}
+            onClick={() => navigate('/dashboard/fact-checks')}
+          />
+        </motion.div>
+      </motion.div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
@@ -152,12 +180,29 @@ export function DashboardHomePage() {
           ) : (
             <ul>
               {recentlyPublished.map((fc) => (
-                <li key={fc.id} className="border-b border-border py-3 first:pt-0 last:border-0 last:pb-0">
-                  <p className="line-clamp-1 text-sm font-medium text-foreground">{isAr ? fc.titleAr : fc.titleEn}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {fc.publishedAt &&
-                      new Date(fc.publishedAt).toLocaleDateString(isAr ? 'ar' : 'en', { month: 'short', day: 'numeric' })}
-                  </p>
+                <li key={fc.id} className="border-b border-border last:border-0">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/dashboard/fact-checks/${fc.id}`)}
+                    className="group flex w-full items-start gap-2 py-3 text-start transition-colors hover:text-accent-text focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-1 block text-sm font-medium text-foreground transition-colors group-hover:text-accent-text">
+                        {isAr ? fc.titleAr : fc.titleEn}
+                      </span>
+                      <span className="block text-xs text-muted-foreground tabular-nums">
+                        {fc.publishedAt &&
+                          new Date(fc.publishedAt).toLocaleDateString(isAr ? 'ar' : 'en', {
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="mt-0.5 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100"
+                    />
+                  </button>
                 </li>
               ))}
             </ul>

@@ -18,10 +18,15 @@ interface NewsTickerItemDto {
 // (no motion/react), so the site-wide prefers-reduced-motion rule in
 // index.css already covers it automatically.
 export function NewsTicker() {
-  const { t, i18n } = useTranslation('news')
+  const { t, i18n } = useTranslation(['news', 'common'])
   const isAr = i18n.language === 'ar'
   const language = isAr ? 'ar' : 'en'
   const [items, setItems] = useState<NewsTickerItemDto[]>([])
+  // 'unavailable' = the news service isn't reachable (the usual case until the
+  // NestJS API ships). Tracked explicitly so the bar can say so instead of
+  // sitting on "loading…" forever, and so the socket below never opens against
+  // a backend that already proved to be down.
+  const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
 
   useEffect(() => {
     let cancelled = false
@@ -30,19 +35,40 @@ export function NewsTicker() {
     // direction) until the new-language fetch resolves, which briefly
     // showed the old language after switching.
     setItems([])
+    setStatus('loading')
     fetch(`/api/v1/news-ticker?language=${language}`)
-      .then((res) => res.json())
-      .then((data: NewsTickerItemDto[]) => {
-        if (!cancelled) setItems(data)
+      .then((res) => {
+        // A 502/404 still resolves the promise — without this check the
+        // error-page body reached .json() and threw somewhere less obvious.
+        if (!res.ok) throw new Error(`news-ticker ${res.status}`)
+        return res.json()
       })
-      .catch(() => {})
+      .then((data: NewsTickerItemDto[]) => {
+        if (cancelled) return
+        setItems(data)
+        setStatus(data.length > 0 ? 'ready' : 'unavailable')
+      })
+      .catch(() => {
+        if (!cancelled) setStatus('unavailable')
+      })
     return () => {
       cancelled = true
     }
   }, [language])
 
   useEffect(() => {
-    const socket: Socket = io('/news-ticker')
+    // Only open the live socket once the REST call proved the service is up.
+    // Previously this connected unconditionally, so with the API down
+    // socket.io retried forever — an endless 502 loop that spammed the console
+    // and kept the connection churning on every public page.
+    if (status !== 'ready') return
+
+    const socket: Socket = io('/news-ticker', {
+      // Bounded retries: a live ticker is a nice-to-have, and a backend that
+      // dropped mid-session shouldn't turn into an infinite reconnect storm.
+      reconnectionAttempts: 3,
+      reconnectionDelay: 2000,
+    })
     socket.on('news:new', (newItems: NewsTickerItemDto[]) => {
       const matching = newItems.filter((item) => item.language === language)
       if (matching.length === 0) return
@@ -51,7 +77,7 @@ export function NewsTicker() {
     return () => {
       socket.disconnect()
     }
-  }, [language])
+  }, [language, status])
 
   // Duplicated once so the marquee loop is seamless (the track scrolls
   // exactly one copy's width, then the transform resets invisibly).
@@ -119,7 +145,14 @@ export function NewsTicker() {
           </div>
         </div>
       ) : (
-        <div className="ps-8 text-xs text-sidebar-foreground/40">{t('ticker.loading')}</div>
+        // Two distinct empty states. 'loading' is genuinely transient. When the
+        // service is unreachable the bar shows the brand tagline instead of a
+        // "loading…" that would never resolve — deliberately not placeholder
+        // headlines, since inventing plausible ones attributed to real outlets
+        // is exactly the thing this organisation exists to fight.
+        <div dir="auto" className="ps-8 text-xs text-sidebar-foreground/45">
+          {status === 'loading' ? t('ticker.loading') : t('tagline', { ns: 'common' })}
+        </div>
       )}
     </div>
   )

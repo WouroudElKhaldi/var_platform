@@ -89,11 +89,7 @@ export function AboutMegaMenu() {
             {/* bg-sidebar, not bg-primary — see NavDropdown.tsx for why
                 (--primary flips to gold in dark mode, colliding with the
                 gold text-accent CTA link below). */}
-            <div className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-5 text-sidebar-foreground sm:flex">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-10"
-                style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '18px 18px' }}
-              />
+            <div className="surface-dots surface-dots-sm surface-dots-strong relative hidden flex-col justify-between overflow-hidden bg-sidebar p-5 text-sidebar-foreground sm:flex">
               <p className="relative font-heading text-sm text-sidebar-foreground/70">{t('aboutMenu.tagline')}</p>
               <div className="relative space-y-1">
                 <p className="font-semibold">{t('aboutMenu.ctaTitle')}</p>

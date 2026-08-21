@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronRight, Menu } from 'lucide-react'
+import { ChevronRight, Menu, Search } from 'lucide-react'
+import { SearchCommand } from '@/components/SearchCommand'
 import { signOut } from '@/lib/auth-client'
 import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
 import { Button } from '@/components/ui/button'
@@ -24,8 +25,22 @@ export function DashboardTopbar() {
   const location = useLocation()
   const { user, primaryRoleName } = useCurrentUser()
   const [mobileOpen, setMobileOpen] = useState(false)
+  // The command palette existed only on the public header, where it matters
+  // least. Staff navigating 34 dashboard routes get it here too, same Cmd/Ctrl+K.
+  const [searchOpen, setSearchOpen] = useState(false)
 
   const initials = user?.name?.slice(0, 2)?.toUpperCase() ?? '?'
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   const sectionLabelKey = useMemo(() => {
     if (routeLabelKeys.has(location.pathname)) return routeLabelKeys.get(location.pathname)
@@ -68,7 +83,29 @@ export function DashboardTopbar() {
         {primaryRoleName && <Badge variant="secondary">{primaryRoleName}</Badge>}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Reads as a search field rather than an icon button, so the shortcut
+            is discoverable without having to already know it exists. */}
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="group hidden items-center gap-2 rounded-lg border border-border bg-muted/40 py-1.5 ps-2.5 pe-2 text-sm text-muted-foreground transition-colors hover:border-accent/40 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex"
+        >
+          <Search aria-hidden className="size-3.5 transition-colors group-hover:text-accent-text" />
+          <span className="pe-6">{t('nav.search')}</span>
+          <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground">
+            ⌘K
+          </kbd>
+        </button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="sm:hidden"
+          onClick={() => setSearchOpen(true)}
+          aria-label={t('nav.search')}
+        >
+          <Search className="size-4" />
+        </Button>
         <ThemeToggle />
         <LanguageToggle />
         <DropdownMenu>
@@ -87,6 +124,8 @@ export function DashboardTopbar() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <SearchCommand open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   )
 }

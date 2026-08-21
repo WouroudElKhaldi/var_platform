@@ -21,17 +21,25 @@ export function ArticleListingPage() {
         </div>
       ) : articles && articles.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((a) => (
-            <ContentCard
-              key={a.id}
-              to={`/articles/${a.slug}`}
-              coverImageUrl={a.coverImageUrl}
-              videoUrl={a.videoUrl}
-              videoLabel={t('media.video', { ns: 'common' })}
-              title={isAr ? a.titleAr : a.titleEn}
-              excerpt={isAr ? a.summaryAr : a.summaryEn}
-            />
-          ))}
+          {/* Same editorial rhythm as the fact-check listing: a lead item, then
+              the standard grid. */}
+          {articles.map((a, i) => {
+            const isLead = i === 0 && articles.length >= 3
+            return (
+              <div key={a.id} className={isLead ? 'sm:col-span-2 lg:row-span-2' : undefined}>
+                <ContentCard
+                  to={`/articles/${a.slug}`}
+                  coverImageUrl={a.coverImageUrl}
+                  videoUrl={a.videoUrl}
+                  videoLabel={t('media.video', { ns: 'common' })}
+                  artSeed={a.slug}
+                  variant={isLead ? 'lead' : 'default'}
+                  title={isAr ? a.titleAr : a.titleEn}
+                  excerpt={isAr ? a.summaryAr : a.summaryEn}
+                />
+              </div>
+            )
+          })}
         </div>
       ) : (
         <EmptyState title={t('listing.empty')} />

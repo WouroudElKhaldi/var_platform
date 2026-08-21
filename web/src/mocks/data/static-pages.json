@@ -1,0 +1,323 @@
+[
+  {
+    "id": "page-about",
+    "slug": "about",
+    "layout": "about",
+    "icon": "Building2",
+    "eyebrowAr": "من نحن",
+    "eyebrowEn": "Who we are",
+    "titleAr": "من نحن",
+    "titleEn": "About Us",
+    "introAr": "منظمة إعلامية مستقلة غير ربحية تعمل على حماية المحتوى العربي من الشائعات والأخبار الملفّقة.",
+    "introEn": "An independent, non-profit newsroom protecting Arabic-language media from rumors and fabricated news.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "about-mission",
+        "icon": "Target",
+        "variant": "quote",
+        "titleAr": "رسالتنا",
+        "titleEn": "Our Mission",
+        "bodyAr": "VAR منظمة إعلامية مستقلة غير ربحية تعمل على حماية المحتوى العربي في لبنان والمنطقة من الشائعات والأخبار الملفّقة والمحتوى المفبرك. نراقب الادّعاءات المتداولة عبر منصات التواصل الاجتماعي وتطبيقات المراسلة ووسائل الإعلام، ونتحقق منها استنادًا إلى أدلة مفتوحة وموثوقة، وننشر نتائجنا كاملة مع كل مصادرها.",
+        "bodyEn": "VAR is an independent, non-profit fact-checking organization working to protect Arabic-language media in Lebanon and the wider region from rumors, fabricated news, and manipulated content. We monitor claims spreading across social media, messaging apps, and news outlets, and verify them using open, credible evidence — publishing our findings, and our sources, in full."
+      },
+      {
+        "id": "about-vision",
+        "icon": "Eye",
+        "variant": "default",
+        "titleAr": "رؤيتنا",
+        "titleEn": "Our Vision",
+        "bodyAr": "نطمح إلى بيئة معلوماتية عربية يعتاد فيها القارئ التساؤل والتحقق والتفكير النقدي قبل تصديق ما يراه أو مشاركته — لا لأنه يشكّك بكل خبر، بل لأنه تعلّم كيف يميّز بين حقيقة وادّعاء يتقمّص شكل الحقيقة.",
+        "bodyEn": "We envision an Arabic information space where readers habitually question, verify, and think critically before believing or sharing what they see — not because they distrust every headline, but because they’ve learned to tell the difference between a fact and a claim dressed up as one."
+      },
+      {
+        "id": "about-team",
+        "icon": "Users",
+        "variant": "default",
+        "titleAr": "فريقنا",
+        "titleEn": "Our Team",
+        "bodyAr": "يضم فريقنا صحفيين وباحثين متخصصين في التحقق الرقمي، يتابعون الادّعاءات فور انتشارها، ويجمعون الأدلة من مصادر أولية ومفتوحة، ويُخضعون كل تحقّق لمراجعة من مرحلتين قبل نشره — فلا يُنشر شيء بناءً على تقدير شخص واحد فقط.",
+        "bodyEn": "Our team brings together journalists and digital verification researchers who track claims as they spread, gather evidence from primary and open sources, and put every fact-check through a two-stage review before it’s published — nothing goes live on the strength of one person’s judgment alone."
+      }
+    ]
+  },
+  {
+    "id": "page-methodology",
+    "slug": "methodology",
+    "layout": "steps",
+    "icon": "ListChecks",
+    "eyebrowAr": "كيف نعمل",
+    "eyebrowEn": "How we work",
+    "titleAr": "منهجيتنا",
+    "titleEn": "Our Methodology",
+    "introAr": "نتبع منهجية واضحة ومحددة في كل خطوة من خطوات التحقق، من استلام البلاغ وحتى النشر.",
+    "introEn": "We follow a clear, defined process at every step of verification, from intake to publish.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "method-intake",
+        "icon": "Inbox",
+        "variant": "default",
+        "titleAr": "الاستلام والفرز",
+        "titleEn": "Intake & Triage",
+        "bodyAr": "نتابع الادّعاءات باستمرار — عبر البلاغات المرسلة من الموقع، والرسائل التي تصل فريقنا، والرصد النشط للمحتوى المتداول على منصات التواصل والإعلام العربي. يُسجَّل كل بلاغ ويُصنَّف حسب الموضوع والأولوية قبل بدء العمل عليه.",
+        "bodyEn": "We track claims continuously — through reports submitted on the site, messages sent to our team, and active monitoring of content spreading across social media and Arabic-language news. Each one is logged and classified by topic and urgency before work begins."
+      },
+      {
+        "id": "method-investigation",
+        "icon": "Search",
+        "variant": "default",
+        "titleAr": "التحقيق",
+        "titleEn": "Investigation",
+        "bodyAr": "يعود الباحث المكلّف إلى أصل الادّعاء — النسخة الأولى من الخبر، أو الصورة أو الفيديو الأصلي، أو المصدر الأساسي — بدل الاكتفاء بمنشور متداول لاحقًا. تُراجَع كل معلومة ودليل من ثلاث زوايا: المصدر، والوسيلة التي نقلته، والادّعاء نفسه.",
+        "bodyEn": "The assigned researcher traces the claim back to its origin — the first version of the story, the original image or video, the primary source — rather than treating a later repost as ground truth. Every fact and piece of evidence is checked against the source, the medium that carried it, and the claim itself."
+      },
+      {
+        "id": "method-review",
+        "icon": "ShieldCheck",
+        "variant": "highlight",
+        "titleAr": "المراجعة المزدوجة",
+        "titleEn": "Two-Stage Review",
+        "bodyAr": "يراجع مشرف مختص التحقيق بشكل مستقل قبل اعتماد أي نتيجة — يدقق في الأدلة والمنطق وصياغة الحكم النهائي. لا يصل أي تحقّق إلى القرّاء بناءً على تقدير شخص واحد.",
+        "bodyEn": "A qualified supervisor reviews the investigation independently before anything is approved — checking the evidence, the reasoning, and the wording of the verdict. No fact-check reaches readers on one person’s judgment alone."
+      },
+      {
+        "id": "method-publish",
+        "icon": "Send",
+        "variant": "default",
+        "titleAr": "النشر والتحديث",
+        "titleEn": "Publish & Update",
+        "bodyAr": "يُنشر التحقّق مع جميع مصادره كاملة وظاهرة، ليتمكّن القارئ من تتبّع خطواتنا بنفسه. وإذا ظهرت أدلة جديدة لاحقًا، نحدّث التحقّق ونوضح ما تغيّر ومتى.",
+        "bodyEn": "The fact-check is published with every source it relied on listed openly, so readers can retrace our steps themselves. If new evidence emerges afterward, we update the piece and note what changed and when."
+      }
+    ]
+  },
+  {
+    "id": "page-guide",
+    "slug": "guide",
+    "layout": "cards",
+    "icon": "BookOpen",
+    "eyebrowAr": "للقرّاء",
+    "eyebrowEn": "For readers",
+    "titleAr": "دليل VAR",
+    "titleEn": "VAR Guide",
+    "introAr": "كل ما تحتاج معرفته لفهم كيفية عمل VAR وقراءة تحقّقاتنا بشكل صحيح.",
+    "introEn": "Everything you need to know to understand how VAR works and read our fact-checks correctly.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "guide-read",
+        "icon": "BookOpen",
+        "variant": "default",
+        "titleAr": "كيف تقرأ تحقّقًا",
+        "titleEn": "How to read a fact-check",
+        "bodyAr": "يتكوّن كل تحقّق من قسمين: الادّعاء كما تداول تمامًا، والتحقّق الذي يعرض الأدلة والمصادر التي راجعناها والحكم النهائي — اقرأ القسمين معًا قبل أن تحكم إن كان الخبر صحيحًا أم لا.",
+        "bodyEn": "Every fact-check is built from two parts: the Claim exactly as it circulated, and the Response, which lays out the evidence, the sources we checked, and the final verdict — read both before judging whether something is true."
+      },
+      {
+        "id": "guide-verdicts",
+        "icon": "Tags",
+        "variant": "default",
+        "titleAr": "ماذا تعني تصنيفاتنا",
+        "titleEn": "What our verdicts mean",
+        "bodyAr": "لكل تحقّق حكم واحد فقط من قائمة تصنيفات واضحة ومنشورة — صحيح، خاطئ، مضلل، وغيرها — راجع صفحة التصنيفات لمعرفة القائمة الكاملة ومعنى كل تصنيف قبل أن تبني استنتاجك على العنوان وحده.",
+        "bodyEn": "Every fact-check carries exactly one verdict from a clear, published list — True, False, Misleading, and more — see the Verdict Types page for the full list and what each one actually means before you draw a conclusion from a headline alone."
+      },
+      {
+        "id": "guide-report",
+        "icon": "Flag",
+        "variant": "default",
+        "titleAr": "كيف تُبلغ عن ادّعاء",
+        "titleEn": "How to report a claim",
+        "bodyAr": "أنشئ حسابًا مجانيًا، ثم استخدم صفحة \"أبلغ عن ادّعاء\" لمشاركة أي محتوى تشك في صحته — نصًا أو رابطًا أو صورة أو فيديو.",
+        "bodyEn": "Create a free account, then use the “Submit a Claim” page to share anything you suspect is false — text, a link, a photo, or a video."
+      },
+      {
+        "id": "guide-protect",
+        "icon": "ShieldAlert",
+        "variant": "highlight",
+        "titleAr": "احمِ نفسك من المعلومات المضلّلة",
+        "titleEn": "Protect yourself from misinformation",
+        "bodyAr": "تمهّل قبل المشاركة — معظم الادّعاءات الكاذبة تعتمد على السرعة لا الدقة. افصل الحقيقة عن التفسير الملحق بها: انعقاد اجتماع ما حقيقة، أما ما \"يعنيه\" هذا الاجتماع فغالبًا تخمين يُقدَّم وكأنه يقين. وتحقّق من سياق أي صورة أو فيديو قبل تصديقه — كثير منها ليس مزيّفًا، بل قديم أو من مكان آخر أو من حدث مختلف تمامًا.",
+        "bodyEn": "Slow down before sharing — most false claims rely on speed, not accuracy. Separate the fact from the interpretation attached to it: a meeting taking place is a fact, what it “really means” is often someone’s guess dressed up as certainty. And check context before trusting a photo or video — many aren’t fake, just old, from another place, or from a different event entirely."
+      }
+    ]
+  },
+  {
+    "id": "page-funding",
+    "slug": "funding",
+    "layout": "document",
+    "icon": "Landmark",
+    "eyebrowAr": "الشفافية",
+    "eyebrowEn": "Transparency",
+    "titleAr": "الشفافية والتمويل",
+    "titleEn": "Funding & Transparency",
+    "introAr": "نؤمن أن الشفافية حول مصادر تمويلنا جزء أساسي من مصداقيتنا.",
+    "introEn": "We believe transparency about our funding sources is core to our credibility.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "funding-sources",
+        "icon": "Landmark",
+        "variant": "default",
+        "titleAr": "مصادر التمويل",
+        "titleEn": "Funding Sources",
+        "bodyAr": "تُموَّل VAR من منح مؤسسات إعلامية وتنموية غير ربحية، ولا تقبل تمويلًا من جهات حكومية أو حزبية.",
+        "bodyEn": "VAR is funded by grants from non-profit media and development organizations, and does not accept funding from government or partisan bodies."
+      },
+      {
+        "id": "funding-exclusions",
+        "icon": "Ban",
+        "variant": "default",
+        "titleAr": "ما لا نقبله",
+        "titleEn": "What We Don’t Accept",
+        "bodyAr": "لا تقبل VAR تمويلًا مشروطًا بمحتوى معيّن أو نتيجة تحقّق محددة مسبقًا.",
+        "bodyEn": "VAR does not accept funding conditioned on specific content or a predetermined verification outcome."
+      },
+      {
+        "id": "funding-evidence",
+        "icon": "FileCheck2",
+        "variant": "highlight",
+        "titleAr": "التزامنا بالشفافية",
+        "titleEn": "Our Commitment to Transparency",
+        "bodyAr": "يتضمّن كل تحقّق ننشره الأدلة كاملة التي استندنا إليها — المصادر والوثائق والمواد التي بُني عليها الحكم، سواء أكّد الادّعاء أم نفاه. لا نُخفي دليلاً لأنه غير مريح، وإن أخطأنا، توضح سياسة التصحيح لدينا كيف نصحّح ذلك علنًا.",
+        "bodyEn": "Every fact-check we publish includes the full evidence behind it — sources, documents, and material we relied on to reach a verdict, whether that verdict confirms a claim or refutes it. We don’t withhold evidence because it’s inconvenient, and if we get something wrong, our Correction Policy explains exactly how we fix it in public."
+      }
+    ]
+  },
+  {
+    "id": "page-correction-policy",
+    "slug": "correction-policy",
+    "layout": "document",
+    "icon": "RefreshCw",
+    "eyebrowAr": "المساءلة",
+    "eyebrowEn": "Accountability",
+    "titleAr": "سياسة التصحيح",
+    "titleEn": "Correction Policy",
+    "introAr": "نلتزم بتصحيح أي خطأ فور تأكّده، بشفافية كاملة تجاه قرّائنا — فالتصحيح ليس فشلاً نخفيه، بل هو ما يحافظ على مصداقية عملنا.",
+    "introEn": "We commit to correcting any error as soon as it’s confirmed, with full transparency toward our readers — a correction isn’t a failure we hide, it’s how we keep our work trustworthy.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "correction-how",
+        "icon": "RefreshCw",
+        "variant": "default",
+        "titleAr": "كيف نصحّح",
+        "titleEn": "How we correct",
+        "bodyAr": "عند تأكّد وجود خطأ في تحقّق منشور، نحدّث المحتوى فورًا، ونضيف ملاحظة واضحة ومؤرّخة توضح ما الذي تغيّر ولماذا، مع إبقاء النسخة الأصلية متاحة ضمن السجلّ بدل حذفها بصمت.",
+        "bodyEn": "When an error is confirmed in a published fact-check, we update the content immediately, add a clear, dated note explaining exactly what changed and why, and keep the original version accessible in the record rather than quietly editing it away."
+      },
+      {
+        "id": "correction-report",
+        "icon": "Flag",
+        "variant": "default",
+        "titleAr": "الإبلاغ عن خطأ",
+        "titleEn": "Reporting an error",
+        "bodyAr": "إذا لاحظت خطأ في أي تحقّق، أبلغ عنه مباشرة من صفحة ذلك التحقّق. يراجع فريقنا كل بلاغ تصحيح ويردّ خلال أسبوع كحدّ أقصى — وغالبًا أسرع من ذلك.",
+        "bodyEn": "If you notice an error in any fact-check, report it directly from that fact-check’s page. Our team reviews every correction request and responds within a week at the latest — sooner whenever we can."
+      },
+      {
+        "id": "correction-why",
+        "icon": "Scale",
+        "variant": "highlight",
+        "titleAr": "لماذا نصحّح علنًا",
+        "titleEn": "Why we correct openly",
+        "bodyAr": "كل تصحيح فرصة لتطوير منهجيتنا، لا مجرّد إصلاح لتحقّق واحد. نفضّل أن نكون مسؤولين علنًا عن خطأ على أن نكون على صواب بصمت — فهذا ما يجعل التصحيح جديرًا بالثقة.",
+        "bodyEn": "Every correction is a chance to sharpen our own methodology, not just fix a single fact-check. We’d rather be publicly accountable for a mistake than quietly right — that’s what makes a correction worth trusting."
+      }
+    ]
+  },
+  {
+    "id": "page-privacy",
+    "slug": "privacy",
+    "layout": "document",
+    "icon": "Lock",
+    "eyebrowAr": "قانوني",
+    "eyebrowEn": "Legal",
+    "titleAr": "سياسة الخصوصية",
+    "titleEn": "Privacy Policy",
+    "introAr": "توضح هذه السياسة ما هي المعلومات التي نجمعها عند استخدامك لموقع VAR، وكيف نستخدمها، وما هي الخيارات المتاحة لك للتحكم بها.",
+    "introEn": "This policy explains what information we collect when you use VAR, how we use it, and what control you have over it.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "privacy-data",
+        "icon": "Database",
+        "variant": "default",
+        "titleAr": "ما الذي نجمعه",
+        "titleEn": "What we collect",
+        "bodyAr": "عند إنشاء حساب، نجمع اسمك وبريدك الإلكتروني وكلمة المرور. وإذا أرسلت ادّعاءً لنتحقق منه، نحتفظ بكل ما ترفقه معه — نصًا أو روابط أو صورًا أو فيديو. كما نسجّل تلقائيًا معلومات تقنية أساسية، مثل نوع المتصفح والموقع الجغرافي العام، للحفاظ على أمان الموقع وفهم كيفية استخدامه.",
+        "bodyEn": "When you create an account, we collect your name, email address, and password. If you submit a claim for us to check, we keep whatever you share with it — text, links, images, or video. We also automatically record basic technical information, like your browser and general location, to keep the site secure and understand how it’s used."
+      },
+      {
+        "id": "privacy-use",
+        "icon": "Settings2",
+        "variant": "default",
+        "titleAr": "كيف نستخدمها",
+        "titleEn": "How we use it",
+        "bodyAr": "نستخدم معلوماتك لتشغيل حسابك، والرد على الادّعاءات التي ترسلها، وإرسال النشرة البريدية إذا اشتركت بها، وتحسين الموقع. لا نبيع البيانات الشخصية أبدًا، ولا نشاركها مع أي جهة خارجية إلا حين يقتضي القانون ذلك.",
+        "bodyEn": "We use your information to run your account, respond to claims you submit, send the newsletter if you’ve opted in, and improve the site. We never sell personal data, and we don’t share it with third parties except where the law requires it."
+      },
+      {
+        "id": "privacy-cookies",
+        "icon": "Cookie",
+        "variant": "default",
+        "titleAr": "ملفات تعريف الارتباط والجلسات",
+        "titleEn": "Cookies and sessions",
+        "bodyAr": "نستخدم عددًا محدودًا من ملفات تعريف الارتباط لإبقائك مسجّلاً للدخول وتذكّر لغتك والمظهر الذي تفضّله. لا نستخدم ملفات تعريف ارتباط إعلانية أو تتبّعية من جهات خارجية.",
+        "bodyEn": "We use a small number of cookies to keep you signed in and remember your language and theme preference. We don’t use third-party advertising or tracking cookies."
+      },
+      {
+        "id": "privacy-rights",
+        "icon": "UserCheck",
+        "variant": "highlight",
+        "titleAr": "حقوقك",
+        "titleEn": "Your rights",
+        "bodyAr": "يمكنك مراجعة معلوماتك أو تعديلها من صفحة حسابي في أي وقت، وإلغاء اشتراكك بالنشرة البريدية بضغطة واحدة، وطلب حذف حسابك وبياناته المرتبطة به بالتواصل معنا.",
+        "bodyEn": "You can review or update your information from My Account at any time, unsubscribe from the newsletter with one click, and request that we delete your account and its associated data by contacting us."
+      },
+      {
+        "id": "privacy-contact",
+        "icon": "Mail",
+        "variant": "default",
+        "titleAr": "أسئلة حول بياناتك",
+        "titleEn": "Questions about your data",
+        "bodyAr": "إن كان لديك أي سؤال حول كيفية تعاملنا مع معلوماتك، تواصل معنا عبر صفحة \"تواصل معنا\" وسنجيبك مباشرة.",
+        "bodyEn": "If you have any question about how we handle your information, reach out through the Contact page and we’ll respond directly."
+      }
+    ]
+  },
+  {
+    "id": "page-terms",
+    "slug": "terms",
+    "layout": "document",
+    "icon": "Scale",
+    "eyebrowAr": "قانوني",
+    "eyebrowEn": "Legal",
+    "titleAr": "الشروط والأحكام",
+    "titleEn": "Terms & Conditions",
+    "introAr": "باستخدامك هذا الموقع، فإنك توافق على شروط الاستخدام العامة الموضحة أدناه.",
+    "introEn": "By using this site, you agree to the general terms of use set out below.",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "sections": [
+      {
+        "id": "terms-use",
+        "icon": "Scale",
+        "variant": "default",
+        "titleAr": "شروط الاستخدام",
+        "titleEn": "Terms of use",
+        "bodyAr": "باستخدامك هذا الموقع، فإنك توافق على شروط الاستخدام العامة. يجوز لأي جهة الاقتباس من تحقّقات VAR أو الإشارة إليها بشرط ذكر المصدر والربط المباشر بالمحتوى الأصلي.",
+        "bodyEn": "By using this site, you agree to our general terms of use. Any outlet may quote or cite VAR’s fact-checks provided the source is credited and directly linked to the original content."
+      },
+      {
+        "id": "terms-attribution",
+        "icon": "Quote",
+        "variant": "highlight",
+        "titleAr": "إعادة النشر والإسناد",
+        "titleEn": "Republishing & attribution",
+        "bodyAr": "عند إعادة نشر أي تحقّق أو الاقتباس منه، يجب ذكر VAR كمصدر بوضوح، مع رابط مباشر إلى التحقّق الأصلي على موقعنا. لا يجوز تعديل الحكم أو اجتزاء الأدلة بما يغيّر معنى التحقّق.",
+        "bodyEn": "When republishing or quoting a fact-check, VAR must be clearly credited as the source, with a direct link to the original fact-check on our site. The verdict may not be altered, and evidence may not be excerpted in a way that changes the meaning of the fact-check."
+      }
+    ]
+  }
+]

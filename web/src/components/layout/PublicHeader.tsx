@@ -52,6 +52,10 @@ export function PublicHeader() {
   const { data: session } = useSession()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  // Condenses the masthead once the reader has committed to scrolling, so the
+  // brand lockup gets full height at the top of the page and gets out of the
+  // way afterwards.
+  const [condensed, setCondensed] = useState(false)
   const isAr = i18n.language === 'ar'
   const logo = isAr ? logoNavyAr : logoNavy
 
@@ -66,6 +70,17 @@ export function PublicHeader() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  useEffect(() => {
+    // Threshold well clear of 0 so a one-pixel scroll can't flip it back and
+    // forth; passive listener keeps it off the scroll critical path.
+    function onScroll() {
+      setCondensed(window.scrollY > 64)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   const categoryItems = mockCategories.map((c) => ({
     to: `/fact-checks?category=${c.slug}`,
     label: isAr ? c.nameAr : c.nameEn,
@@ -74,11 +89,35 @@ export function PublicHeader() {
   const verdictItems = mockVerdicts.map((v) => ({ to: `/fact-checks?verdict=${v.id}`, label: isAr ? v.labelAr : v.labelEn, colorDot: v.color }))
 
   return (
-    <header className="sticky top-0 z-40 animate-in fade-in slide-in-from-top-2 border-b border-border bg-background/90 backdrop-blur-md duration-500 supports-backdrop-filter:bg-background/75">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex flex-col items-start transition-transform hover:scale-105">
-          <img src={logo} alt="VAR" className="h-9 w-auto sm:h-10" />
-          <span className="mt-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
+    <header
+      className={`sticky top-0 z-40 animate-in fade-in slide-in-from-top-2 border-b bg-background/90 backdrop-blur-md duration-500 supports-backdrop-filter:bg-background/75 ${
+        condensed ? 'border-border elevate-2' : 'border-transparent'
+      }`}
+    >
+      {/* Gold hairline that fills in as the header settles into its condensed
+          state — a small signal that the page has been scrolled. */}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-px origin-center scale-x-0 bg-linear-to-r from-transparent via-accent to-transparent transition-transform duration-700 ${
+          condensed ? 'scale-x-100' : ''
+        }`}
+      />
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-[height] duration-300 ${
+          condensed ? 'h-16' : 'h-20'
+        }`}
+      >
+        <Link to="/" className="group flex flex-col items-start">
+          <img
+            src={logo}
+            alt="VAR"
+            className={`w-auto transition-all duration-300 group-hover:scale-105 ${condensed ? 'h-8' : 'h-9 sm:h-10'}`}
+          />
+          <span
+            className={`overflow-hidden text-[10px] font-medium tracking-wide text-muted-foreground uppercase transition-all duration-300 sm:text-xs ${
+              condensed ? 'mt-0 max-h-0 opacity-0' : 'mt-0.5 max-h-4 opacity-100'
+            }`}
+          >
             {t('tagline', { ns: 'common' })}
           </span>
         </Link>
@@ -124,10 +163,25 @@ export function PublicHeader() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors hover:text-primary ${isActive ? 'text-primary' : 'text-muted-foreground'}`
+                  `group relative py-1 text-sm font-medium transition-colors hover:text-foreground ${
+                    isActive ? 'text-foreground' : 'text-muted-foreground'
+                  }`
                 }
               >
-                {t(item.labelKey)}
+                {({ isActive }) => (
+                  <>
+                    {t(item.labelKey)}
+                    {/* Active state is a persistent gold rule; hover grows the
+                        same rule in from the reading edge, so the two states
+                        read as one system rather than two separate effects. */}
+                    <span
+                      aria-hidden
+                      className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent ${
+                        isActive ? '' : 'underline-grow'
+                      }`}
+                    />
+                  </>
+                )}
               </NavLink>
             )
           })}

@@ -93,11 +93,7 @@ export function NavDropdown({ label, items, icon: Icon, tagline, ctaTitle, ctaBo
                 mode, which would make the text-accent CTA link below (gold
                 in both themes) disappear against it. --sidebar stays navy
                 in both themes. */}
-            <div className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-5 text-sidebar-foreground sm:flex">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-10"
-                style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '18px 18px' }}
-              />
+            <div className="surface-dots surface-dots-sm surface-dots-strong relative hidden flex-col justify-between overflow-hidden bg-sidebar p-5 text-sidebar-foreground sm:flex">
               <p className="relative font-heading text-sm text-sidebar-foreground/70">{tagline}</p>
               <div className="relative space-y-1">
                 <p className="font-semibold">{ctaTitle}</p>

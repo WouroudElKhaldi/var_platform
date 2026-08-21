@@ -45,7 +45,7 @@ export function ForgotPasswordPage() {
 
         {sent ? (
           <div className="flex flex-col items-center gap-2 rounded-lg border border-s-4 border-s-accent bg-muted/40 p-6 text-center">
-            <MailCheck className="size-6 text-accent" />
+            <MailCheck className="size-6 text-accent-text" />
             <p className="text-sm text-muted-foreground">{t('forgotPassword.success')}</p>
           </div>
         ) : (
@@ -61,7 +61,7 @@ export function ForgotPasswordPage() {
         )}
 
         <p className="text-center text-sm">
-          <Link to="/login" className="text-accent hover:underline">
+          <Link to="/login" className="text-accent-text hover:underline">
             {t('forgotPassword.backToLogin')}
           </Link>
         </p>

@@ -54,7 +54,8 @@
       "community": "Community",
       "communications": "Communications",
       "admin": "Admin"
-    }
+    },
+    "sitePages": "Site pages"
   },
   "factChecksMenu": {
     "tagline": "Browse by topic",
@@ -71,13 +72,34 @@
   "aboutMenu": {
     "tagline": "Get to know VAR",
     "items": {
-      "about": { "title": "About Us", "description": "Our mission, vision, and team" },
-      "methodology": { "title": "Methodology", "description": "How we verify every claim" },
-      "guide": { "title": "VAR Guide", "description": "How to read our work and verdicts" },
-      "funding": { "title": "Funding & Transparency", "description": "Who funds us, and who doesn’t" },
-      "privacy": { "title": "Privacy Policy", "description": "How we handle your data" },
-      "correctionPolicy": { "title": "Correction Policy", "description": "How we correct mistakes, transparently" },
-      "terms": { "title": "Terms & Conditions", "description": "Rules for using this site" }
+      "about": {
+        "title": "About Us",
+        "description": "Our mission, vision, and team"
+      },
+      "methodology": {
+        "title": "Methodology",
+        "description": "How we verify every claim"
+      },
+      "guide": {
+        "title": "VAR Guide",
+        "description": "How to read our work and verdicts"
+      },
+      "funding": {
+        "title": "Funding & Transparency",
+        "description": "Who funds us, and who doesn’t"
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "description": "How we handle your data"
+      },
+      "correctionPolicy": {
+        "title": "Correction Policy",
+        "description": "How we correct mistakes, transparently"
+      },
+      "terms": {
+        "title": "Terms & Conditions",
+        "description": "Rules for using this site"
+      }
     },
     "ctaTitle": "Have a question?",
     "ctaBody": "Our team is here to help.",

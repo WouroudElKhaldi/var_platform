@@ -370,3 +370,47 @@ export interface SiteSettings {
   logoLightUrl: string | null
   logoDarkUrl: string | null
 }
+
+// ---------- Editable static pages ----------
+
+/**
+ * The About-menu pages (About, Methodology, Guide, Funding, Correction Policy,
+ * Privacy, Terms). Their copy used to be hardcoded in the `static` locale
+ * namespace, which meant VAR staff couldn't change a word without a deploy. It now
+ * lives in mocks/data/static-pages.json and is edited from the dashboard, the
+ * same dev-data-api write path every other collection uses.
+ *
+ * `layout` picks the public renderer, so one content shape serves very
+ * different-looking pages and staff can restyle a page without a code change.
+ */
+export type StaticPageLayout = 'about' | 'steps' | 'cards' | 'document'
+
+/** Emphasis for one section within a page. */
+export type StaticPageSectionVariant = 'default' | 'highlight' | 'quote'
+
+export interface StaticPageSection {
+  id: string
+  /** lucide-react icon name, resolved through components/composite/iconMap.ts. */
+  icon: string
+  variant: StaticPageSectionVariant
+  titleAr: string
+  titleEn: string
+  bodyAr: string
+  bodyEn: string
+}
+
+export interface StaticPage {
+  id: string
+  /** Matches the public route segment, e.g. 'correction-policy' -> /correction-policy */
+  slug: string
+  layout: StaticPageLayout
+  icon: string
+  eyebrowAr: string
+  eyebrowEn: string
+  titleAr: string
+  titleEn: string
+  introAr: string
+  introEn: string
+  updatedAt: string
+  sections: StaticPageSection[]
+}

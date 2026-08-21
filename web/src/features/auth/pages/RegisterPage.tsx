@@ -77,7 +77,7 @@ export function RegisterPage() {
 
         <p className="text-center text-sm text-muted-foreground">
           {t('register.hasAccount')}{' '}
-          <Link to="/login" className="text-accent hover:underline">
+          <Link to="/login" className="text-accent-text hover:underline">
             {t('register.login')}
           </Link>
         </p>

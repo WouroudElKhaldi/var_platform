@@ -1,16 +1,27 @@
 import { useTranslation } from 'react-i18next'
-import { FileCheck2, Layers, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { ArrowLeft, ArrowRight, FileCheck2, Layers, Users } from 'lucide-react'
 import { mockCategories, mockFactChecks, mockTeamMembers } from '@/mocks'
+import { StaticPageView } from '../components/StaticPageView'
+import { AnimatedCounter } from '@/features/fact-checks/components/AnimatedCounter'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import { getInitials } from '@/lib/utils'
+import { useMotionPreset } from '@/lib/motion-utils'
 
+// Mission/vision/team copy comes from the editable page content; the stats and
+// the team grid are derived from live data, so they stay correct on their own
+// and aren't things staff should have to retype in a content editor.
 export function AboutPage() {
-  const { t } = useTranslation('static')
+  const { t, i18n } = useTranslation('static')
+  const isAr = i18n.language === 'ar'
+  const ArrowIcon = isAr ? ArrowLeft : ArrowRight
+  const { reveal, stagger, staggerChild, lift } = useMotionPreset()
 
-  // Real counts derived from the app's own mock data — not invented figures.
-  // There's no "founded year" anywhere in mocks/config, so that stat is
-  // intentionally omitted rather than fabricated.
+  // Real counts derived from the app's own data — not invented figures. There's
+  // no "founded year" anywhere in the data, so that stat is intentionally
+  // omitted rather than fabricated.
   const stats = [
     { icon: FileCheck2, value: mockFactChecks.filter((fc) => fc.publishedAt).length, label: t('about.statFactChecks') },
     { icon: Layers, value: mockCategories.length, label: t('about.statCategories') },
@@ -18,67 +29,80 @@ export function AboutPage() {
   ]
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-linear-to-br from-primary to-primary/80 text-primary-foreground">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '22px 22px' }}
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-3xl px-4 py-16 sm:py-20">
-          <h1 className="font-heading text-3xl text-primary-foreground sm:text-4xl">{t('about.title')}</h1>
-          <p className="mt-6 text-xs font-semibold tracking-wide text-secondary uppercase">{t('about.mission')}</p>
-          <blockquote className="mt-2 border-s-4 border-s-accent ps-6 text-lg leading-relaxed text-primary-foreground/90 sm:text-xl">
-            {t('about.missionBody')}
-          </blockquote>
-        </div>
+    <StaticPageView slug="about">
+      {/* Stat band — sits between the mission copy and the team, the same
+          "hero > proof > people" order the homepage uses. */}
+      <section className="border-y border-border bg-muted/40 py-12">
+        <motion.div {...stagger(0.07)} className="mx-auto grid max-w-5xl gap-4 px-4 sm:grid-cols-3">
+          {stats.map((s) => (
+            <motion.div
+              key={s.label}
+              {...staggerChild}
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5"
+            >
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand/8 text-accent-text ring-1 ring-accent/15">
+                <s.icon aria-hidden className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-heading text-3xl text-foreground tabular-nums">
+                  <AnimatedCounter value={s.value} />
+                </p>
+                <p className="truncate text-sm text-muted-foreground">{s.label}</p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </section>
 
-      <div className="mx-auto max-w-3xl space-y-12 px-4 py-12">
-        {/* Stat highlights */}
-        <section className="grid gap-4 sm:grid-cols-3">
-          {stats.map((s) => (
-            <Card key={s.label}>
-              <CardContent className="flex items-center gap-3 p-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <s.icon className="size-5" />
+      {/* Team */}
+      <section className="mx-auto max-w-5xl px-4 py-16">
+        <motion.div {...reveal(0)} className="mb-8">
+          <p className="text-xs font-semibold tracking-[0.14em] text-accent-text uppercase">{t('about.teamEyebrow')}</p>
+          <h2 className="mt-2.5 text-balance font-heading text-2xl text-foreground sm:text-3xl">{t('about.team')}</h2>
+          <div aria-hidden className="mt-3 h-0.5 w-16 rounded-full bg-linear-to-r from-accent to-accent/0 rtl:bg-linear-to-l" />
+        </motion.div>
+
+        <motion.div {...stagger(0.06)} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {mockTeamMembers.map((m) => (
+            <motion.div key={m.user.id} {...staggerChild}>
+              <motion.div
+                {...lift(4)}
+                className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40"
+              >
+                <Avatar size="lg" className="ring-2 ring-accent/15 transition-all group-hover:ring-accent/40">
+                  {m.user.image && <AvatarImage src={m.user.image} alt="" />}
+                  <AvatarFallback className="bg-brand/8 font-heading text-accent-text">
+                    {getInitials(m.user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-foreground">{m.user.name}</p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {t(`about.roles.${m.roleName.toLowerCase()}`, m.roleName)}
+                  </p>
                 </div>
-                <div>
-                  <p className="text-2xl font-semibold text-foreground">{s.value}</p>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
-                </div>
-              </CardContent>
-            </Card>
+              </motion.div>
+            </motion.div>
           ))}
-        </section>
+        </motion.div>
+      </section>
 
-        <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-primary">{t('about.vision')}</h2>
-          <p className="leading-relaxed text-muted-foreground">{t('about.visionBody')}</p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-primary">{t('about.team')}</h2>
-          <p className="leading-relaxed text-muted-foreground">{t('about.teamBody')}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {mockTeamMembers.map((m) => (
-              <Card key={m.user.id}>
-                <CardContent className="flex items-center gap-3 p-4">
-                  <Avatar size="lg">
-                    {m.user.image && <AvatarImage src={m.user.image} alt="" />}
-                    <AvatarFallback className="bg-primary/10 font-heading text-primary">{getInitials(m.user.name)}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-medium text-foreground">{m.user.name}</p>
-                    <p className="text-sm text-muted-foreground">{t(`about.roles.${m.roleName.toLowerCase()}`, m.roleName)}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-      </div>
-    </div>
+      {/* Closing CTA — the About page is where a reader decides whether to
+          trust the methodology, so it hands them straight to it. */}
+      <section className="surface-dots-ink relative overflow-hidden bg-accent py-14 text-accent-foreground">
+        <motion.div {...reveal(0)} className="relative z-10 mx-auto max-w-2xl px-4 text-center">
+          <h2 className="text-balance font-heading text-2xl text-accent-foreground sm:text-3xl">
+            {t('about.ctaTitle')}
+          </h2>
+          <p className="mt-3 text-accent-foreground/80">{t('about.ctaBody')}</p>
+          <Button asChild size="lg" className="mt-6 bg-brand text-brand-foreground hover:bg-brand/92">
+            <Link to="/methodology" className="gap-2">
+              {t('about.ctaButton')}
+              <ArrowIcon className="size-4" />
+            </Link>
+          </Button>
+        </motion.div>
+      </section>
+    </StaticPageView>
   )
 }

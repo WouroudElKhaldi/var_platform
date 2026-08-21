@@ -59,12 +59,12 @@ export function NewsDetailPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
-      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text hover:underline">
         <ArrowIcon className="size-4" />
         {t('detail.back')}
       </Link>
 
-      <p className="text-xs font-semibold tracking-wide text-accent uppercase">{item.sourceName}</p>
+      <p className="text-xs font-semibold tracking-wide text-accent-text uppercase">{item.sourceName}</p>
       <h1 className="mt-2 text-balance font-heading text-2xl text-foreground sm:text-3xl">{item.title}</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         {new Date(item.publishedAt).toLocaleString(isAr ? 'ar' : 'en', {
@@ -79,7 +79,7 @@ export function NewsDetailPage() {
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text hover:underline"
         >
           {t('detail.viewOriginal')}
           <ExternalLink className="size-4" aria-hidden />
@@ -100,7 +100,7 @@ export function NewsDetailPage() {
                   rel="noopener noreferrer"
                   className="group flex items-start gap-2 rounded-lg border border-border p-3 transition-colors hover:border-accent hover:bg-muted/40"
                 >
-                  <ExternalLink aria-hidden className="mt-0.5 size-3.5 shrink-0 text-muted-foreground group-hover:text-accent" />
+                  <ExternalLink aria-hidden className="mt-0.5 size-3.5 shrink-0 text-muted-foreground group-hover:text-accent-text" />
                   <span>
                     <span className="block text-sm font-medium text-foreground">{entry.title}</span>
                     <span className="text-xs text-muted-foreground">{entry.source}</span>

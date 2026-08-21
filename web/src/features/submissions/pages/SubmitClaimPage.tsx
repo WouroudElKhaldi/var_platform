@@ -62,7 +62,7 @@ export function SubmitClaimPage() {
   if (createSubmission.isSuccess) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-4 py-20 text-center">
-        <CheckCircle2 className="size-10 text-accent" />
+        <CheckCircle2 className="size-10 text-accent-text" />
         <h1 className="text-xl font-semibold text-foreground">{t('submitClaim.success')}</h1>
         <p className="text-muted-foreground">{t('submitClaim.successBody')}</p>
       </div>

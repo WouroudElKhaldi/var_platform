@@ -90,7 +90,7 @@ export function SearchCommand({ open, onOpenChange }: SearchCommandProps) {
 
         {query.trim() && (
           <CommandGroup>
-            <CommandItem value="__see-all" onSelect={goToFullResults} className="text-accent">
+            <CommandItem value="__see-all" onSelect={goToFullResults} className="text-accent-text">
               <Search className="me-2 size-4" />
               {t('resultsFor', { query })}
             </CommandItem>

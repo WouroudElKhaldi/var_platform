@@ -64,7 +64,7 @@ export function ArticleDetailPage() {
 
       {hasOriginalNews && (
         <section className="space-y-2 rounded-lg border border-s-4 border-s-accent bg-muted/40 p-5">
-          <p className="text-xs font-semibold tracking-wide text-accent uppercase">{t('detail.originalNewsTitle')}</p>
+          <p className="text-xs font-semibold tracking-wide text-accent-text uppercase">{t('detail.originalNewsTitle')}</p>
           <p className="text-sm text-muted-foreground">{t('detail.originalNewsIntro')}</p>
           {originalNewsSummary && <p className="leading-relaxed text-foreground">{originalNewsSummary}</p>}
           <p className="text-sm text-muted-foreground">
@@ -79,7 +79,7 @@ export function ArticleDetailPage() {
               href={article.originalNewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-medium text-accent hover:underline"
+              className="inline-flex items-center text-sm font-medium text-accent-text hover:underline"
             >
               {t('detail.originalNewsLink')}
             </a>

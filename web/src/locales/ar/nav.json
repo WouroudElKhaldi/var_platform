@@ -54,7 +54,8 @@
       "community": "المجتمع",
       "communications": "المراسلات",
       "admin": "الإدارة"
-    }
+    },
+    "sitePages": "صفحات الموقع"
   },
   "factChecksMenu": {
     "tagline": "تصفّح حسب الموضوع",
@@ -71,13 +72,34 @@
   "aboutMenu": {
     "tagline": "تعرّف على VAR",
     "items": {
-      "about": { "title": "من نحن", "description": "رسالتنا ورؤيتنا وفريقنا" },
-      "methodology": { "title": "منهجيتنا", "description": "كيف نتحقق من كل ادّعاء" },
-      "guide": { "title": "دليل VAR", "description": "كيف تقرأ عملنا وتصنيفاتنا" },
-      "funding": { "title": "الشفافية والتمويل", "description": "من يموّلنا، ومن لا يموّلنا" },
-      "privacy": { "title": "سياسة الخصوصية", "description": "كيف نتعامل مع بياناتك" },
-      "correctionPolicy": { "title": "سياسة التصحيح", "description": "كيف نصحّح أخطاءنا بشفافية" },
-      "terms": { "title": "الشروط والأحكام", "description": "قواعد استخدام هذا الموقع" }
+      "about": {
+        "title": "من نحن",
+        "description": "رسالتنا ورؤيتنا وفريقنا"
+      },
+      "methodology": {
+        "title": "منهجيتنا",
+        "description": "كيف نتحقق من كل ادّعاء"
+      },
+      "guide": {
+        "title": "دليل VAR",
+        "description": "كيف تقرأ عملنا وتصنيفاتنا"
+      },
+      "funding": {
+        "title": "الشفافية والتمويل",
+        "description": "من يموّلنا، ومن لا يموّلنا"
+      },
+      "privacy": {
+        "title": "سياسة الخصوصية",
+        "description": "كيف نتعامل مع بياناتك"
+      },
+      "correctionPolicy": {
+        "title": "سياسة التصحيح",
+        "description": "كيف نصحّح أخطاءنا بشفافية"
+      },
+      "terms": {
+        "title": "الشروط والأحكام",
+        "description": "قواعد استخدام هذا الموقع"
+      }
     },
     "ctaTitle": "لديك سؤال؟",
     "ctaBody": "فريقنا هنا للمساعدة.",

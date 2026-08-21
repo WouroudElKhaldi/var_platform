@@ -3,7 +3,7 @@ import type { FactCheck } from '@/types'
 import { ContentCard } from '@/components/composite/ContentCard'
 import { VerdictBadge } from '@/components/composite/VerdictBadge'
 
-export function FactCheckCard({ factCheck }: { factCheck: FactCheck }) {
+export function FactCheckCard({ factCheck, variant }: { factCheck: FactCheck; variant?: 'default' | 'lead' }) {
   const { t, i18n } = useTranslation('common')
   const isAr = i18n.language === 'ar'
 
@@ -13,6 +13,11 @@ export function FactCheckCard({ factCheck }: { factCheck: FactCheck }) {
       coverImageUrl={factCheck.coverImageUrl}
       videoUrl={factCheck.videoUrl}
       videoLabel={t('media.video')}
+      // Slug, not id — stable across seeds/environments, so a given fact-check
+      // keeps the same generated cover art everywhere.
+      artSeed={factCheck.slug}
+      edgeColor={factCheck.verdict?.color}
+      variant={variant}
       title={isAr ? factCheck.titleAr : factCheck.titleEn}
       excerpt={isAr ? factCheck.summaryAr : factCheck.summaryEn}
       badge={factCheck.verdict ? <VerdictBadge verdict={factCheck.verdict} /> : undefined}

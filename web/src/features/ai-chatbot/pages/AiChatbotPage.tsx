@@ -78,7 +78,7 @@ export function AiChatbotPage() {
         ))}
       </div>
       <form onSubmit={handleSend} className="mt-3 flex items-center gap-2 rounded-lg border border-border bg-card p-2">
-        <Sparkles aria-hidden className="ms-1 size-4 shrink-0 text-accent" />
+        <Sparkles aria-hidden className="ms-1 size-4 shrink-0 text-accent-text" />
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}

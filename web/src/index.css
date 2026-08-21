@@ -84,6 +84,18 @@
     --color-muted: var(--muted);
     --color-highlight-foreground: var(--highlight-foreground);
     --color-highlight: var(--highlight);
+    /* Text-safe variants of the two brand colors. --accent (#D3B26B) is ~2:1 on
+       white and --highlight (#FD5001) ~3.3:1 — both fine as fills or rules
+       (3:1 non-text threshold) but below the 4.5:1 body-text minimum. These
+       darken in light mode and brighten in dark mode, so `text-accent-text`
+       is always the correct choice for *text*, `text-accent` for fills/rules. */
+    --color-accent-text: var(--accent-text);
+    --color-highlight-text: var(--highlight-text);
+    /* --primary flips navy->gold between themes, so it can't be relied on to
+       mean "the brand navy". --brand is that stable navy in both themes, for
+       surfaces that must stay navy (hero bands, panels, footers). */
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
@@ -133,8 +145,12 @@
     --muted-foreground: #5c6470;
     --accent: #d3b26b;
     --accent-foreground: #112445;
+    --accent-text: #7a6430;
     --highlight: #fd5001;
     --highlight-foreground: #ffffff;
+    --highlight-text: #be3c01;
+    --brand: #112445;
+    --brand-foreground: #ffffff;
     --destructive: #dc2626;
     --border: #eeeeee;
     --input: #eeeeee;
@@ -170,8 +186,15 @@
     --muted-foreground: #9aa5b8;
     --accent: #d3b26b;
     --accent-foreground: #112445;
+    /* Brighter than the light-mode value: on the near-black dark ground the
+       full-strength gold already clears 4.5:1, and lifting it slightly keeps
+       eyebrows/links visibly gold rather than muddy. */
+    --accent-text: #e0c489;
     --highlight: #fd5001;
     --highlight-foreground: #ffffff;
+    --highlight-text: #ff8a5c;
+    --brand: #112445;
+    --brand-foreground: #ffffff;
     --destructive: #f87171;
     --border: rgba(238, 238, 238, 0.12);
     --input: rgba(238, 238, 238, 0.16);
@@ -202,6 +225,132 @@
     @apply font-heading;
     }
 }
+
+/*
+ * ---------------------------------------------------------------------------
+ * Brand surface textures
+ * ---------------------------------------------------------------------------
+ * The dot-grid was previously pasted inline in 9 places across 7 files, each
+ * with its own hand-tuned opacity (0.06/0.07/0.10) and grid size (18/20/22px).
+ * One definition here, three densities. Apply to a `relative` parent; the
+ * pseudo-element covers it and never intercepts pointer events.
+ *
+ * `.surface-dots` assumes a dark (navy) ground and paints white dots.
+ * `.surface-dots-ink` is the inverse, for gold/light grounds.
+ */
+.surface-dots,
+.surface-dots-ink {
+  position: relative;
+}
+.surface-dots::before,
+.surface-dots-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0);
+  background-size: var(--dots-size, 22px) var(--dots-size, 22px);
+  opacity: var(--dots-opacity, 0.07);
+  /* Keeps the texture behind content without needing z-index on every child. */
+  z-index: 0;
+}
+.surface-dots::before { color: #fff; }
+.surface-dots-ink::before { color: #000; }
+.surface-dots-sm { --dots-size: 16px; }
+.surface-dots-lg { --dots-size: 30px; }
+.surface-dots-faint { --dots-opacity: 0.04; }
+.surface-dots-strong { --dots-opacity: 0.12; }
+
+/*
+ * Ambient gold bloom used behind hero/panel content. Purely decorative, sits
+ * under the dot grid. Static by default — the drift only runs where a
+ * component opts in with `.bloom-drift`.
+ */
+.bloom {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--accent);
+  opacity: 0.2;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+@keyframes bloom-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(4%, -6%, 0) scale(1.12); }
+}
+.bloom-drift { animation: bloom-drift 18s ease-in-out infinite; }
+
+/*
+ * Gold sweep — a highlight that travels across an element once on hover.
+ * Used on primary CTAs and card media. Driven by background-position so it
+ * composites on the GPU and never triggers layout.
+ */
+@keyframes sweep {
+  from { background-position: 200% 0; }
+  to   { background-position: -100% 0; }
+}
+.sweep-on-hover {
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  background-repeat: no-repeat;
+}
+.sweep-on-hover:hover { animation: sweep 0.9s ease-out; }
+
+/*
+ * Underline that grows from the reading-start edge. transform-origin takes no
+ * logical keywords, so RTL needs its own rule — this is one of the few places
+ * a physical direction is unavoidable.
+ */
+.underline-grow {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[dir="rtl"] .underline-grow { transform-origin: right center; }
+:is(a, button, .group):hover .underline-grow,
+:is(a, button, .group):focus-visible .underline-grow { transform: scaleX(1); }
+
+/* Slow vertical float, for decorative marks that should feel alive at rest. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* Skeleton/placeholder shimmer, warmer than a plain opacity pulse. */
+@keyframes shimmer {
+  from { background-position: -180% 0; }
+  to   { background-position: 180% 0; }
+}
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 20%,
+    color-mix(in srgb, var(--foreground) 7%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 180% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/*
+ * Brand-tinted elevation. Neutral black shadows read grey and flat against
+ * the navy/gold palette; tinting toward the brand navy keeps depth in the
+ * same color family as everything else.
+ *
+ * Declared with @utility, not as plain classes, so Tailwind variants compose
+ * with them — `hover:elevate-2` and `dark:elevate-3` only work this way.
+ */
+@utility elevate-1 { box-shadow: 0 1px 2px color-mix(in srgb, var(--brand) 10%, transparent); }
+@utility elevate-2 { box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--brand) 22%, transparent); }
+@utility elevate-3 { box-shadow: 0 14px 36px -12px color-mix(in srgb, var(--brand) 32%, transparent); }
 
 /*
  * Global reduced-motion safety net — see docs/motion spec. Catches every

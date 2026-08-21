@@ -48,7 +48,7 @@ export function CommentSection({ factCheckId }: { factCheckId: string }) {
         </form>
       ) : (
         <p className="mb-6 text-sm text-muted-foreground">
-          <Link to="/login" className="text-accent hover:underline">
+          <Link to="/login" className="text-accent-text hover:underline">
             {t('detail.commentLoginPrompt')}
           </Link>
         </p>

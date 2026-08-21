@@ -12,6 +12,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useMotionPreset } from '@/lib/motion-utils'
+import { readableTextOn } from '@/lib/contrast'
 
 export function FactCheckListingPage() {
   const { t, i18n } = useTranslation(['factChecks', 'common'])
@@ -105,8 +106,16 @@ export function FactCheckListingPage() {
               type="button"
               onClick={() => updateParam('verdict', v.id)}
               aria-pressed={active}
-              className="inline-flex min-h-8 items-center rounded-full px-3 py-1.5 text-xs font-medium text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              style={{ backgroundColor: v.color, opacity: verdictId && !active ? 0.4 : 1 }}
+              className={`inline-flex min-h-8 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold outline-none transition-all duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                active ? 'elevate-2' : ''
+              }`}
+              style={{
+                backgroundColor: v.color,
+                // Same contrast problem as VerdictBadge: hardcoded white failed
+                // 4.5:1 on 7 of the 13 verdict colors. Computed per color.
+                color: readableTextOn(v.color),
+                opacity: verdictId && !active ? 0.4 : 1,
+              }}
             >
               {i18n.language === 'ar' ? v.labelAr : v.labelEn}
             </button>
@@ -131,9 +140,19 @@ export function FactCheckListingPage() {
               transition={{ duration: reduced ? 0.01 : 0.2 }}
               className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
-              {factChecks.map((fc) => (
-                <FactCheckCard key={fc.id} factCheck={fc} />
-              ))}
+              {/* Editorial rhythm: the first result gets the lead treatment
+                  (double width, taller, larger type) so the page has a clear
+                  top story instead of reading as an undifferentiated wall of
+                  equal-weight cards. Only when there are enough results for the
+                  span not to leave a hole in the grid. */}
+              {factChecks.map((fc, i) => {
+                const isLead = i === 0 && factChecks.length >= 3
+                return (
+                  <div key={fc.id} className={isLead ? 'sm:col-span-2 lg:row-span-2' : undefined}>
+                    <FactCheckCard factCheck={fc} variant={isLead ? 'lead' : 'default'} />
+                  </div>
+                )
+              })}
             </motion.div>
           ) : (
             <motion.div

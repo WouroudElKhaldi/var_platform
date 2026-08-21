@@ -21,6 +21,16 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  // `vite preview` has its own allowlist — server.allowedHosts does not apply to
+  // it. Same DEMO_TUNNEL gate, so a normal `vite preview` is unaffected. This
+  // serves the built bundle (fast, no HMR) alongside the dev server, for showing
+  // a client the site without waiting on the dev server's module streaming.
+  preview: {
+    ...(isTunnelDemo && {
+      host: true,
+      allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok-free.dev', '.ngrok.io'],
+    }),
+  },
   server: {
     ...(isTunnelDemo && {
       host: true,

@@ -27,11 +27,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-sidebar lg:flex lg:flex-col lg:p-10">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '22px 22px' }}
-        />
+      <div className="surface-dots relative hidden overflow-hidden bg-sidebar lg:flex lg:flex-col lg:p-10">
         <div className="pointer-events-none absolute -inset-e-20 top-1/3 size-80 rounded-full bg-accent/15 blur-3xl" aria-hidden />
 
         <Link to="/" className="relative z-10">

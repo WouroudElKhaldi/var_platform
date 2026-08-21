@@ -31,7 +31,7 @@ export const submissionPriorityColor: Record<SubmissionPriority, string> = {
   // --highlight text on its own 10%-tint background is ~3.3:1 — short of the
   // 4.5:1 badge text needs, so light mode uses a darkened shade of it; dark
   // mode keeps the brighter orange since it already clears 4.5:1 there.
-  HIGH: 'bg-highlight/10 text-[#be3c01] dark:text-highlight',
+  HIGH: 'bg-highlight/10 text-highlight-text',
   URGENT: 'bg-highlight text-highlight-foreground',
 }
 
@@ -59,7 +59,7 @@ export const contentStatusColor: Record<ContentStatus, string> = {
   REVIEWED: 'bg-accent/20 text-accent-foreground',
   APPROVED: 'bg-accent/20 text-accent-foreground',
   PUBLISHED: 'bg-primary/10 text-primary',
-  UNPUBLISHED: 'bg-highlight/10 text-[#be3c01] dark:text-highlight',
+  UNPUBLISHED: 'bg-highlight/10 text-highlight-text',
   ARCHIVED: 'bg-muted text-muted-foreground',
 }
 
@@ -87,7 +87,7 @@ export const contactMessageStatusColor: Record<ContactMessageStatus, string> = {
 export const commentStatusColor: Record<CommentStatus, string> = {
   PENDING: 'bg-primary/10 text-primary',
   APPROVED: 'bg-muted text-muted-foreground',
-  HIDDEN: 'bg-highlight/10 text-[#be3c01] dark:text-highlight',
+  HIDDEN: 'bg-highlight/10 text-highlight-text',
 }
 
 // Workshop registrants: REGISTERED/ATTENDED are the "good" outcomes (muted —

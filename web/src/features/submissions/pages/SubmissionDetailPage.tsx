@@ -91,7 +91,7 @@ export function SubmissionDetailPage() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm text-accent-text hover:underline"
                   >
                     <ExternalLink aria-hidden className="size-3.5 shrink-0" />
                     <span className="truncate">{url}</span>

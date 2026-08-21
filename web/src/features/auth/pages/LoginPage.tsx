@@ -60,7 +60,7 @@ export function LoginPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="password">{t('login.password')}</Label>
-              <Link to="/forgot-password" className="text-sm text-accent hover:underline">
+              <Link to="/forgot-password" className="text-sm text-accent-text hover:underline">
                 {t('login.forgotPassword')}
               </Link>
             </div>
@@ -76,7 +76,7 @@ export function LoginPage() {
 
         <p className="text-center text-sm text-muted-foreground">
           {t('login.noAccount')}{' '}
-          <Link to="/register" className="text-accent hover:underline">
+          <Link to="/register" className="text-accent-text hover:underline">
             {t('login.createAccount')}
           </Link>
         </p>
