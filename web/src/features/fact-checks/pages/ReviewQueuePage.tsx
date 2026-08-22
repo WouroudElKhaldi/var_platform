@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { mockFactChecks } from '@/mocks'
+import { useStaffFactChecks } from '../hooks/useFactChecks'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Card, CardContent } from '@/components/ui/card'
@@ -10,11 +10,15 @@ import { Button } from '@/components/ui/button'
 // not just disabled. Editor drafts get a real publish action. See
 // docs/phases/phase-4-roles-permissions.md / phase-5-dashboard-core.md.
 export function ReviewQueuePage() {
+  // Server-side filter: the review queue is exactly the SUBMITTED_FOR_REVIEW set.
+  const { data: page } = useStaffFactChecks({ status: 'SUBMITTED_FOR_REVIEW' })
+  const pending = page?.items ?? []
+
   const { t, i18n } = useTranslation('dashboard')
   const navigate = useNavigate()
   const isAr = i18n.language === 'ar'
 
-  const pending = mockFactChecks.filter((fc) => fc.status === 'SUBMITTED_FOR_REVIEW')
+
 
   return (
     <div className="space-y-8">

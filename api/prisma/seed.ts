@@ -2,67 +2,32 @@ import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { auth } from '../src/auth/auth.config';
+import { ACTIONS, AREAS, actionKey, areaKey } from '../src/common/access/catalog';
+import { BUILT_IN_ROLES, keysForBuiltInRole } from '../src/common/access/built-in-roles';
+
+/**
+ * Installs the access catalogue and the roles VAR ships with.
+ *
+ * Two things this deliberately does NOT do on re-run:
+ *
+ * - It never rewrites an existing role's permissions. Those are the admin's to
+ *   set, and re-seeding would silently undo their work — the starting grants in
+ *   built-in-roles.ts are a starting point, not a definition.
+ * - It never deletes a role. Custom roles an NGO created are theirs.
+ *
+ * Permissions, by contrast, are always resynced: they're code, not data, and a
+ * key that exists in a guard but not the table is a permission that can't be
+ * granted.
+ *
+ * Run: npm run seed
+ */
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
-// Permission catalog — product.md "Configurable permission system."
-const PERMISSIONS = [
-  { key: 'view_reports_all', descriptionAr: 'عرض جميع البلاغات', descriptionEn: 'View all reports' },
-  { key: 'view_reports_assigned', descriptionAr: 'عرض البلاغات المسندة فقط', descriptionEn: 'View assigned reports only' },
-  { key: 'create_draft', descriptionAr: 'إنشاء مسودة', descriptionEn: 'Create draft' },
-  { key: 'edit_own_draft', descriptionAr: 'تعديل المسودة الخاصة', descriptionEn: 'Edit own draft' },
-  { key: 'edit_others_draft', descriptionAr: 'تعديل مسودات الآخرين', descriptionEn: "Edit others' drafts" },
-  { key: 'review_content', descriptionAr: 'مراجعة المحتوى', descriptionEn: 'Review content' },
-  { key: 'publish_content', descriptionAr: 'نشر المحتوى', descriptionEn: 'Publish content' },
-  { key: 'assign_reports', descriptionAr: 'إسناد البلاغات', descriptionEn: 'Assign reports to others' },
-  { key: 'moderate_comments', descriptionAr: 'إدارة التعليقات', descriptionEn: 'Moderate comments' },
-  { key: 'manage_taxonomy', descriptionAr: 'إدارة التصنيفات', descriptionEn: 'Manage categories/verdicts/tags' },
-  { key: 'manage_users_roles', descriptionAr: 'إدارة المستخدمين والأدوار', descriptionEn: 'Manage users and roles' },
-  { key: 'manage_email', descriptionAr: 'إدارة البريد الإلكتروني', descriptionEn: 'Manage email templates / send newsletters' },
-  { key: 'manage_settings', descriptionAr: 'إدارة الإعدادات', descriptionEn: 'Manage site settings' },
-] as const;
-
-type PermissionKey = (typeof PERMISSIONS)[number]['key'];
-
-// Default role logic — product.md "Editorial workflow — roles & permissions."
-const ROLES: {
-  name: string;
-  descriptionAr: string;
-  descriptionEn: string;
-  permissions: PermissionKey[];
-}[] = [
-  {
-    name: 'Trainee',
-    descriptionAr: 'متدرب — يعمل فقط على البلاغات المسندة إليه، ولا يُنشر عمله أبدًا',
-    descriptionEn: 'Works only on assigned reports; content is never publishable',
-    permissions: ['view_reports_assigned', 'create_draft', 'edit_own_draft'],
-  },
-  {
-    name: 'Editor',
-    descriptionAr: 'محرر — يعمل على أي بلاغ ويكتب تقارير تحقق تتطلب موافقة المشرف',
-    descriptionEn: 'Works on any report; drafts require Supervisor approval to publish',
-    permissions: ['view_reports_all', 'create_draft', 'edit_own_draft'],
-  },
-  {
-    name: 'Supervisor',
-    descriptionAr: 'مشرف — يسند البلاغات، يراجع عمل المتدربين، وينشر عمل المحررين',
-    descriptionEn: "Assigns reports, reviews Trainee drafts, publishes Editors' work",
-    permissions: ['view_reports_all', 'assign_reports', 'review_content', 'publish_content', 'moderate_comments'],
-  },
-  {
-    name: 'Admin',
-    descriptionAr: 'مسؤول — صلاحية كاملة على المنصة',
-    descriptionEn: 'Full platform access',
-    permissions: PERMISSIONS.map((p) => p.key),
-  },
-];
-
-// Real seeded accounts, one per default role — see OPERATIONS.md for credentials.
 // Real Better Auth accounts (not hand-rolled password hashing) so login is
-// genuinely testable; the dashboard reads each account's real role from its
-// real session (see the plan: "UI-level differentiation, not yet server-enforced").
+// genuinely testable. See OPERATIONS.md for credentials.
 const DEMO_PASSWORD = 'VarDemo123!';
 const DEMO_ACCOUNTS: { name: string; email: string; role: string }[] = [
   { name: 'ليلى متدربة', email: 'trainee@var.org', role: 'Trainee' },
@@ -71,38 +36,166 @@ const DEMO_ACCOUNTS: { name: string; email: string; role: string }[] = [
   { name: 'أدمن', email: 'admin@var.org', role: 'Admin' },
 ];
 
-async function main() {
-  console.log('Seeding permissions...');
-  for (const p of PERMISSIONS) {
-    await prisma.permission.upsert({ where: { key: p.key }, create: p, update: p });
-  }
+const GROUP_ORDER = [
+  'overview', 'editorial', 'workshops', 'taxonomy', 'community', 'communications', 'admin',
+];
 
-  console.log('Seeding roles + role_permissions...');
-  for (const r of ROLES) {
-    const role = await prisma.role.upsert({
-      where: { name: r.name },
-      create: { name: r.name, descriptionAr: r.descriptionAr, descriptionEn: r.descriptionEn, isSystemDefault: true },
-      update: { descriptionAr: r.descriptionAr, descriptionEn: r.descriptionEn },
-    });
-    for (const key of r.permissions) {
-      const permission = await prisma.permission.findUniqueOrThrow({ where: { key } });
-      await prisma.rolePermission.upsert({
-        where: { roleId_permissionId: { roleId: role.id, permissionId: permission.id } },
-        create: { roleId: role.id, permissionId: permission.id },
-        update: {},
-      });
+async function seedPermissions() {
+  let order = 0;
+  const seenKeys = new Set<string>();
+
+  // Areas first, in sidebar order, so the matrix reads the way the nav does.
+  const sortedAreas = [...AREAS].sort(
+    (a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group),
+  );
+
+  for (const area of sortedAreas) {
+    const levels: ('view' | 'edit')[] = area.viewOnly ? ['view'] : ['view', 'edit'];
+    for (const level of levels) {
+      const key = areaKey(area.key, level);
+      seenKeys.add(key);
+      const data = {
+        descriptionAr: `${level === 'view' ? 'عرض' : 'تعديل'} — ${area.labelAr}`,
+        descriptionEn: `${level === 'view' ? 'View' : 'Edit'} — ${area.labelEn}`,
+        kind: 'AREA' as const,
+        area: area.key,
+        level,
+        group: area.group,
+        sensitive: false,
+        sortOrder: order++,
+      };
+      await prisma.permission.upsert({ where: { key }, create: { key, ...data }, update: data });
     }
   }
 
-  console.log('Seeding demo accounts...');
+  for (const action of ACTIONS) {
+    const key = actionKey(action.key);
+    seenKeys.add(key);
+    const data = {
+      descriptionAr: action.labelAr,
+      descriptionEn: action.labelEn,
+      kind: 'ACTION' as const,
+      area: action.area,
+      level: null,
+      group: action.group,
+      sensitive: action.sensitive ?? false,
+      sortOrder: order++,
+    };
+    await prisma.permission.upsert({ where: { key }, create: { key, ...data }, update: data });
+  }
+
+  // Anything in the table but no longer in the catalogue is a permission no
+  // guard checks — it would sit in the matrix looking grantable and do nothing.
+  // Removing it also drops its role grants, which is the correct outcome.
+  const stale = await prisma.permission.findMany({
+    where: { key: { notIn: [...seenKeys] } },
+    select: { id: true, key: true },
+  });
+  if (stale.length > 0) {
+    await prisma.rolePermission.deleteMany({ where: { permissionId: { in: stale.map((p) => p.id) } } });
+    await prisma.permission.deleteMany({ where: { id: { in: stale.map((p) => p.id) } } });
+    console.log(`  removed ${stale.length} stale permission(s): ${stale.map((p) => p.key).join(', ')}`);
+  }
+
+  console.log(`  permissions: ${seenKeys.size} (${AREAS.length} areas, ${ACTIONS.length} actions)`);
+}
+
+/**
+ * Opt-in: re-apply every built-in role's default grants, discarding whatever an
+ * admin has configured.
+ *
+ * Off by default and deliberately noisy, because it throws away real
+ * configuration. It exists for two honest cases: bringing an environment back to
+ * a known-good baseline, and picking up widened defaults after the catalogue
+ * changes. Custom roles are never touched either way.
+ */
+const RESET_ROLES = process.argv.includes('--reset-roles');
+
+/** Applies a built-in role's starting grants. */
+async function applyDefaultGrants(
+  roleId: string,
+  role: (typeof BUILT_IN_ROLES)[number],
+  { replace = false } = {},
+) {
+  if (replace) {
+    await prisma.rolePermission.deleteMany({ where: { roleId } });
+  }
+  const keys = keysForBuiltInRole(role);
+  const permissions = await prisma.permission.findMany({ where: { key: { in: keys } } });
+  await prisma.rolePermission.createMany({
+    data: permissions.map((p) => ({ roleId, permissionId: p.id })),
+    skipDuplicates: true,
+  });
+  return permissions.length;
+}
+
+async function seedRoles() {
+  let created = 0;
+  let preserved = 0;
+  let healed = 0;
+  let reset = 0;
+
+  if (RESET_ROLES) {
+    console.log('  --reset-roles: overwriting built-in roles with their defaults');
+  }
+
+  for (const role of BUILT_IN_ROLES) {
+    const existing = await prisma.role.findUnique({
+      where: { name: role.name },
+      include: { _count: { select: { rolePermissions: true } } },
+    });
+
+    const identity = {
+      descriptionAr: role.descriptionAr,
+      descriptionEn: role.descriptionEn,
+      isSystemDefault: true,
+      barsPublication: role.barsPublication ?? false,
+    };
+
+    if (existing) {
+      await prisma.role.update({ where: { id: existing.id }, data: identity });
+
+      if (RESET_ROLES) {
+        const applied = await applyDefaultGrants(existing.id, role, { replace: true });
+        console.log(`  reset '${role.name}' -> ${applied} grants`);
+        reset++;
+        continue;
+      }
+
+      // A built-in role with *zero* permissions is an uninitialised state, not
+      // a deliberate one — it's what a catalogue change leaves behind when the
+      // keys a role held stop existing. Re-apply the defaults so the role still
+      // works, and say so, rather than leaving a role that silently does
+      // nothing. Any role with even one grant is left completely alone: that's
+      // the admin's configuration and the seed has no business rewriting it.
+      if (existing._count.rolePermissions === 0) {
+        const applied = await applyDefaultGrants(existing.id, role);
+        console.log(`  restored defaults for '${role.name}' (had none) — ${applied} grants`);
+        healed++;
+      } else {
+        preserved++;
+      }
+      continue;
+    }
+
+    const record = await prisma.role.create({ data: { name: role.name, ...identity } });
+    await applyDefaultGrants(record.id, role);
+    created++;
+  }
+
+  console.log(
+    `  roles: ${created} created, ${reset} reset, ${healed} restored, ` +
+      `${preserved} left untouched (admin's grants preserved)`,
+  );
+}
+
+async function seedDemoAccounts() {
   for (const acc of DEMO_ACCOUNTS) {
     let user = await prisma.user.findUnique({ where: { email: acc.email } });
     if (!user) {
       await auth.api.signUpEmail({ body: { email: acc.email, password: DEMO_PASSWORD, name: acc.name } });
       user = await prisma.user.findUniqueOrThrow({ where: { email: acc.email } });
       console.log(`  created ${acc.email}`);
-    } else {
-      console.log(`  ${acc.email} already exists, skipping creation`);
     }
     const role = await prisma.role.findUniqueOrThrow({ where: { name: acc.role } });
     await prisma.userRole.upsert({
@@ -111,7 +204,15 @@ async function main() {
       update: {},
     });
   }
+}
 
+async function main() {
+  console.log('Seeding access catalogue...');
+  await seedPermissions();
+  console.log('Seeding roles...');
+  await seedRoles();
+  console.log('Seeding demo accounts...');
+  await seedDemoAccounts();
   console.log('Done.');
 }
 

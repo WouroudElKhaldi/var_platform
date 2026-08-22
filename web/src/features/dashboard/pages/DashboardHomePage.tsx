@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Inbox, ClipboardCheck, UserCheck, TrendingUp, ArrowUpRight } from 'lucide-react'
 import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
-import { mockSubmissions, mockFactChecks } from '@/mocks'
+import { useSubmissionCounts, useSubmissions } from '@/features/submissions/hooks/useSubmissions'
+import { useStaffFactChecks } from '@/features/fact-checks/hooks/useFactChecks'
 import { StatCard } from '@/components/composite/StatCard'
 import { FormSection } from '@/components/composite/FormSection'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
@@ -35,16 +36,29 @@ export function DashboardHomePage() {
   const isAr = i18n.language === 'ar'
   const { stagger, staggerChild } = useMotionPreset()
 
-  const newCount = mockSubmissions.filter((s) => s.status === 'NEW').length
-  const assignedCount = mockSubmissions.filter((s) => s.assignee?.id === 'u-karim').length
-  const pendingReview = mockFactChecks.filter((fc) => fc.status === 'SUBMITTED_FOR_REVIEW').length
-  const publishedThisMonth = mockFactChecks.filter((fc) => fc.status === 'PUBLISHED').length
+  // All server-scoped: a holder of `view_reports_assigned` gets only their own
+  // rows back, so these counts are already correct per-viewer without any
+  // client-side filtering by user id.
+  const { data: submissionCounts } = useSubmissionCounts()
+  const { data: submissions = [] } = useSubmissions()
+  const { data: reviewPage } = useStaffFactChecks({ status: 'SUBMITTED_FOR_REVIEW' })
+  const { data: publishedPage } = useStaffFactChecks({ status: 'PUBLISHED', pageSize: 5 })
+
+  const pendingReviewItems = reviewPage?.items ?? []
+  const recentlyPublished = publishedPage?.items ?? []
+
+  const newCount = submissionCounts?.NEW ?? 0
+  // "Assigned to me" now means exactly that: the list is already scoped to the
+  // caller, where the old version hardcoded a mock user id.
+  const assignedCount = submissions.filter((s) => s.assignee?.id === user?.id).length
+  const pendingReview = reviewPage?.total ?? 0
+  const publishedThisMonth = publishedPage?.total ?? 0
 
   // Everything that's new/pending and needs a human to act on it, merged
   // from both queues into one glanceable table — this is a daily-use home
   // screen, not just a stat wall.
   const attentionItems: AttentionItem[] = [
-    ...mockSubmissions
+    ...submissions
       .filter((s) => s.status === 'NEW' || s.status === 'TRIAGED' || s.status === 'SUBMITTED_FOR_REVIEW')
       .map((s) => ({
         id: s.id,
@@ -54,22 +68,15 @@ export function DashboardHomePage() {
         date: s.updatedAt,
         path: `/dashboard/submissions/${s.id}`,
       })),
-    ...mockFactChecks
-      .filter((fc) => fc.status === 'SUBMITTED_FOR_REVIEW')
-      .map((fc) => ({
-        id: fc.id,
-        kind: 'factCheck' as const,
-        title: isAr ? fc.titleAr : fc.titleEn,
-        statusLabel: t(`contentStatus.${fc.status}`),
-        date: fc.updatedAt,
-        path: `/dashboard/fact-checks/${fc.id}`,
-      })),
+    ...pendingReviewItems.map((fc) => ({
+      id: fc.id,
+      kind: 'factCheck' as const,
+      title: isAr ? fc.titleAr : fc.titleEn,
+      statusLabel: t(`contentStatus.${fc.status}`),
+      date: fc.updatedAt,
+      path: `/dashboard/fact-checks/${fc.id}`,
+    })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
-  const recentlyPublished = [...mockFactChecks]
-    .filter((fc) => fc.status === 'PUBLISHED')
-    .sort((a, b) => new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime())
-    .slice(0, 5)
 
   const columns: DataTableColumn<AttentionItem>[] = [
     {

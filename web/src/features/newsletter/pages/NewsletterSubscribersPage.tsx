@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, Users, UserCheck, UserX, Plus, Trash2 } from 'lucide-react'
-import { mockNewsletterSubscribers } from '@/mocks'
+import { useNewsletterSubscribers } from '@/features/community/hooks/useCommunity'
 import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
@@ -47,18 +47,22 @@ const { useCreate, useUpdate, useDelete } = createDevDataMutations<NewsletterSub
 )
 
 export function NewsletterSubscribersPage() {
+  const { data: page } = useNewsletterSubscribers()
+  const subscribers = page?.items ?? []
+
   const { t } = useTranslation('admin')
   const [addOpen, setAddOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [source, setSource] = useState('')
 
+
   const createSubscriber = useCreate()
   const updateSubscriber = useUpdate()
   const deleteSubscriber = useDelete()
 
-  const total = mockNewsletterSubscribers.length
-  const active = mockNewsletterSubscribers.filter((s) => s.status === 'SUBSCRIBED').length
-  const unsubscribed = mockNewsletterSubscribers.filter((s) => s.status === 'UNSUBSCRIBED').length
+  const total = subscribers.length
+  const active = subscribers.filter((s) => s.status === 'SUBSCRIBED').length
+  const unsubscribed = subscribers.filter((s) => s.status === 'UNSUBSCRIBED').length
 
   function handleAdd() {
     createSubscriber
@@ -166,7 +170,7 @@ export function NewsletterSubscribersPage() {
       <DataTable
         caption={t('newsletterSubscribers.title')}
         columns={columns}
-        data={mockNewsletterSubscribers}
+        data={subscribers}
         keyExtractor={(s) => s.id}
       />
     </div>

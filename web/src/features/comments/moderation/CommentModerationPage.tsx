@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { MessageSquare, Trash2 } from 'lucide-react'
-import { mockComments, mockFactChecks } from '@/mocks'
+import { useCommentModerationQueue } from '@/features/community/hooks/useCommunity'
 import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
@@ -25,22 +25,29 @@ import type { Comment } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<Comment>('comments', 'comments')
 
 export function CommentModerationPage() {
+  const { data: page } = useCommentModerationQueue()
+  const comments = page?.items ?? []
+
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
-  const pendingCount = mockComments.filter((c) => c.status === 'PENDING').length
+  const pendingCount = comments.filter((c) => c.status === 'PENDING').length
+
 
   const updateComment = useUpdate()
   const deleteComment = useDelete()
 
-  function factCheckTitle(id: string) {
-    const fc = mockFactChecks.find((f) => f.id === id)
+  // The moderation endpoint nests each comment's fact-check, so the title comes
+  // with the row — no second lookup, and no separate fetch of every fact-check
+  // just to resolve titles.
+  function factCheckTitle(comment: Comment & { factCheck?: { titleAr: string; titleEn: string } }) {
+    const fc = comment.factCheck
     return fc ? (isAr ? fc.titleAr : fc.titleEn) : '—'
   }
 
   const columns: DataTableColumn<Comment>[] = [
     { header: t('commentModeration.columns.body'), accessor: (c) => <span className="line-clamp-1 max-w-xs">{c.body}</span> },
     { header: t('commentModeration.columns.author'), accessor: (c) => c.user.name },
-    { header: t('commentModeration.columns.factCheck'), accessor: (c) => <span className="line-clamp-1 max-w-xs">{factCheckTitle(c.factCheckId)}</span> },
+    { header: t('commentModeration.columns.factCheck'), accessor: (c) => <span className="line-clamp-1 max-w-xs">{factCheckTitle(c)}</span> },
     {
       header: t('commentModeration.columns.status'),
       accessor: (c) => <Badge className={commentStatusColor[c.status]}>{t(`commentModeration.status.${c.status}`)}</Badge>,
@@ -107,7 +114,7 @@ export function CommentModerationPage() {
       <DataTable
         caption={t('commentModeration.title')}
         columns={columns}
-        data={mockComments}
+        data={comments}
         keyExtractor={(c) => c.id}
         emptyState={<EmptyState icon={MessageSquare} title={t('commentModeration.empty')} />}
       />

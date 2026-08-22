@@ -1,183 +1,100 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserPlus, Trash2 } from 'lucide-react'
-import { mockTeamMembers, mockRoles } from '@/mocks'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
-import type { AppUser } from '@/types'
+import { Users } from 'lucide-react'
+import { useAssignRoles, useRoles, useTeamAccounts, type TeamAccount } from '../hooks/useTeam'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { EmptyState } from '@/components/composite/EmptyState'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog'
 import { defaultRoleColor, roleColor } from '@/lib/badge-colors'
 import { getInitials } from '@/lib/utils'
 
-type TeamMember = (typeof mockTeamMembers)[number]
-
-const { useCreate, useUpdate, useDelete } = createDevDataMutations<TeamMember>('team-members', 'team-members')
-
+/**
+ * Team accounts and their role assignments.
+ *
+ * Note what this screen no longer does: invite or delete accounts.
+ *
+ * Better Auth owns signup, and the previous version faked an invite by creating
+ * a `team-members` record with a hand-made user id — producing an entry with no
+ * credentials behind it that could never actually sign in. Deleting was the same
+ * illusion in reverse. Staff are onboarded by signing up and then being granted
+ * a role here, which is the only flow that produces a working account.
+ *
+ * Building a real invite flow needs the Email module (out of current scope).
+ */
 export function TeamAccountsPage() {
   const { t } = useTranslation('admin')
-  const [addOpen, setAddOpen] = useState(false)
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [roleName, setRoleName] = useState(mockRoles[0]?.name ?? '')
 
-  const createMember = useCreate()
-  const updateMember = useUpdate()
-  const deleteMember = useDelete()
+  const { data: page } = useTeamAccounts()
+  const { data: roles = [] } = useRoles()
+  const assignRoles = useAssignRoles()
 
-  function resetForm() {
-    setName('')
-    setEmail('')
-    setRoleName(mockRoles[0]?.name ?? '')
+  const accounts = page?.items ?? []
+
+  /**
+   * The API models roles as a set, and a user may hold several. This screen
+   * edits the primary one, so assigning replaces the whole set — matching what
+   * the single-select control actually communicates.
+   */
+  function handleRoleChange(account: TeamAccount, roleName: string) {
+    const role = roles.find((r) => r.name === roleName)
+    if (!role) return
+    return assignRoles.mutateAsync({ userId: account.id, roleIds: [role.id] })
   }
 
-  function handleAdd() {
-    const user: AppUser = {
-      id: `user-${Date.now().toString(36)}`,
-      name,
-      email,
-      image: null,
-      localePreference: 'ar',
-    }
-    createMember.mutateAsync({ user, roleName }).then(() => {
-      setAddOpen(false)
-      resetForm()
-    })
-  }
-
-  const columns: DataTableColumn<TeamMember>[] = [
+  const columns: DataTableColumn<TeamAccount>[] = [
     {
       header: t('team.columns.name'),
       accessor: (m) => (
-        <div className="flex items-center gap-2.5">
-          <Avatar size="sm">
-            <AvatarFallback>{getInitials(m.user.name)}</AvatarFallback>
+        <span className="flex items-center gap-2">
+          <Avatar className="size-7">
+            {m.image && <AvatarImage src={m.image} alt="" />}
+            <AvatarFallback>{getInitials(m.name)}</AvatarFallback>
           </Avatar>
-          <span className="text-foreground">{m.user.name}</span>
-        </div>
+          <span className="text-foreground">{m.name}</span>
+        </span>
       ),
     },
-    { header: t('team.columns.email'), accessor: (m) => m.user.email },
+    { header: t('team.columns.email'), accessor: (m) => m.email },
     {
       header: t('team.columns.role'),
-      accessor: (m) => (
-        <Select value={m.roleName} onValueChange={(value) => updateMember.mutateAsync({ id: m.id, data: { roleName: value } })}>
-          <SelectTrigger className="w-40" aria-label={t('team.columns.role')}>
-            <SelectValue>
-              <Badge className={roleColor[m.roleName] ?? defaultRoleColor}>{m.roleName}</Badge>
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {mockRoles.map((r) => (
-              <SelectItem key={r.id} value={r.name}>
-                {r.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ),
-    },
-    {
-      header: t('common.actions'),
-      accessor: (m) => (
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button size="icon-sm" variant="ghost" aria-label={t('team.remove', { name: m.user.name })}>
-              <Trash2 aria-hidden className="size-4" />
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('team.removeConfirmTitle')}</AlertDialogTitle>
-              <AlertDialogDescription>{t('team.removeConfirmDescription', { name: m.user.name })}</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('team.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={() => deleteMember.mutateAsync(m.id)}>{t('common.delete')}</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      ),
+      accessor: (m) => {
+        const current = m.roles[0]?.name ?? ''
+        return (
+          <Select value={current} onValueChange={(value) => handleRoleChange(m, value)}>
+            <SelectTrigger className="w-44" aria-label={t('team.columns.role')}>
+              <SelectValue placeholder="—">
+                {current ? (
+                  <Badge className={roleColor[current] ?? defaultRoleColor}>{current}</Badge>
+                ) : (
+                  '—'
+                )}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {roles.map((r) => (
+                <SelectItem key={r.id} value={r.name}>
+                  {r.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )
+      },
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        title={t('team.title')}
-        actions={
-          <Dialog open={addOpen} onOpenChange={setAddOpen}>
-            <DialogTrigger asChild>
-              <Button size="sm">
-                <UserPlus aria-hidden className="me-2 size-4" />
-                {t('team.invite')}
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{t('team.addTitle')}</DialogTitle>
-                <DialogDescription>{t('team.addDescription')}</DialogDescription>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="team-add-name">{t('team.columns.name')}</Label>
-                  <Input id="team-add-name" value={name} onChange={(e) => setName(e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="team-add-email">{t('team.columns.email')}</Label>
-                  <Input id="team-add-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="team-add-role">{t('team.columns.role')}</Label>
-                  <Select value={roleName} onValueChange={setRoleName}>
-                    <SelectTrigger id="team-add-role" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {mockRoles.map((r) => (
-                        <SelectItem key={r.id} value={r.name}>
-                          {r.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <DialogFooter>
-                <Button onClick={handleAdd} disabled={!name || !email || createMember.isPending}>
-                  {t('team.invite')}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        }
+      <PageHeader title={t('team.title')} description={t('team.description', '')} />
+      <DataTable
+        caption={t('team.title')}
+        columns={columns}
+        data={accounts}
+        keyExtractor={(m) => m.id}
+        emptyState={<EmptyState icon={Users} title={t('team.empty', 'No accounts yet')} />}
       />
-      <DataTable caption={t('team.title')} columns={columns} data={mockTeamMembers} keyExtractor={(m) => m.user.id} />
     </div>
   )
 }

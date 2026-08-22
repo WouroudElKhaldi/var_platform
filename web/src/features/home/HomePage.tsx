@@ -10,7 +10,7 @@ import { VerdictBadge } from '@/components/composite/VerdictBadge'
 import { CoverArt } from '@/components/composite/CoverArt'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { mockCategories } from '@/mocks'
+import { useCategories } from '@/features/taxonomy/hooks/useTaxonomy'
 import { useMotionPreset } from '@/lib/motion-utils'
 
 export function HomePage() {
@@ -20,6 +20,7 @@ export function HomePage() {
   const { data: factChecks, isPending } = useFactChecks()
   const { data: verdictCounts } = useVerdictCounts()
   const { fade, riseIn, stagger, staggerChild, reduced } = useMotionPreset()
+  const { data: categories = [] } = useCategories()
 
   const [featured, ...rest] = factChecks ?? []
 
@@ -258,7 +259,7 @@ export function HomePage() {
           ------------------------------------------------------------------ */}
       <section className="mx-auto max-w-7xl px-4 pt-12">
         <motion.div {...stagger(0.03)} className="flex flex-wrap gap-2">
-          {mockCategories.map((c) => (
+          {categories.map((c) => (
             <motion.div key={c.id} {...staggerChild}>
               <Link
                 to={`/fact-checks?category=${c.slug}`}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
-import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
+import { useAccess } from '@/lib/access'
 import { dashboardNavGroups } from './nav-config'
 import logoWhiteAr from '@/assets/brand/logo-ar-white.png'
 
@@ -26,7 +26,7 @@ function readCollapsed(): string[] {
 
 export function DashboardSidebar() {
   const { t } = useTranslation(['nav'])
-  const { primaryRoleName } = useCurrentUser()
+  const { can } = useAccess()
   const location = useLocation()
   const [collapsed, setCollapsed] = useState<string[]>(readCollapsed)
 
@@ -51,9 +51,10 @@ export function DashboardSidebar() {
 
       <nav aria-label={t('nav.primaryNavigation')} className="relative z-10 flex-1 space-y-1 px-3 pb-6">
         {dashboardNavGroups.map((group) => {
-          const items = group.items.filter(
-            (item) => !item.roles || !primaryRoleName || item.roles.includes(primaryRoleName),
-          )
+          // Hidden purely for tidiness — every one of these pages is gated again
+          // by the route guard and by the API. An item the caller can't use is
+          // noise, not a security boundary.
+          const items = group.items.filter((item) => can(item.area))
           if (items.length === 0) return null
 
           // A group holding the active route stays open no matter what's stored.

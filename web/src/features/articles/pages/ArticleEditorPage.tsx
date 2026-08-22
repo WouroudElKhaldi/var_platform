@@ -1,10 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
-import { mockArticles, mockCategories, mockUsers } from '@/mocks'
-import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
-import type { Article, ArticleOrigin, ContentStatus } from '@/types'
+import { useCategories } from '@/features/taxonomy/hooks/useTaxonomy'
+import {
+  useCreateArticle,
+  useStaffArticle,
+  useTransitionArticle,
+  useUpdateArticle,
+  type ArticleInput,
+} from '../hooks/useArticles'
+import type { ArticleOrigin, ContentStatus } from '@/types'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
 import { RichTextEditor } from '@/components/composite/RichTextEditor'
@@ -14,19 +19,9 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-const { useCreate, useUpdate } = createDevDataMutations<Article>('articles', 'articles')
 
 const NONE_ORIGIN = 'NONE'
 
-function slugify(title: string) {
-  return (
-    title
-      .toLowerCase()
-      .trim()
-      .replace(/[^\p{L}\p{N}]+/gu, '-')
-      .replace(/^-+|-+$/g, '') || 'untitled'
-  )
-}
 
 interface EditorForm {
   titleAr: string
@@ -52,10 +47,11 @@ export function ArticleEditorPage() {
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
   const navigate = useNavigate()
-  const { user: sessionUser } = useCurrentUser()
-  const existing = id ? mockArticles.find((a) => a.id === id) : undefined
-  const createArticle = useCreate()
-  const updateArticle = useUpdate()
+  const { data: existing } = useStaffArticle(id ?? '')
+  const { data: categories = [] } = useCategories()
+  const createArticle = useCreateArticle()
+  const updateArticle = useUpdateArticle()
+  const transitionArticle = useTransitionArticle()
 
   const { register, control, handleSubmit } = useForm<EditorForm>({
     defaultValues: existing
@@ -85,7 +81,7 @@ export function ArticleEditorPage() {
           bodyAr: '',
           bodyEn: '',
           categoryId: '',
-          authorId: (sessionUser as { id?: string } | undefined)?.id ?? mockUsers[0]?.id ?? '',
+          authorId: '',
           coverImageUrl: '',
           videoUrl: '',
           originalNewsSummaryAr: '',
@@ -97,38 +93,45 @@ export function ArticleEditorPage() {
         },
   })
 
-  function onSave(data: EditorForm, status: ContentStatus) {
-    const category = mockCategories.find((c) => c.id === data.categoryId) ?? null
-    const author = mockUsers.find((u) => u.id === data.authorId) ?? existing?.author ?? mockUsers[0]
-
-    const payload: Partial<Article> = {
-      slug: existing?.slug ?? slugify(data.titleEn || data.titleAr),
+  /**
+   * Saves, then moves the article if a different status was requested.
+   *
+   * `status`, `slug`, `author` and timestamps are all server-owned — status in
+   * particular goes through the transition endpoint, which is where the publish
+   * and review permissions are enforced.
+   */
+  async function onSave(data: EditorForm, status: ContentStatus) {
+    const payload: ArticleInput = {
       titleAr: data.titleAr,
       titleEn: data.titleEn,
-      summaryAr: data.summaryAr || null,
-      summaryEn: data.summaryEn || null,
+      summaryAr: data.summaryAr || undefined,
+      summaryEn: data.summaryEn || undefined,
       bodyAr: data.bodyAr,
       bodyEn: data.bodyEn,
-      category,
-      author,
-      status,
-      publishedAt: status === 'PUBLISHED' ? (existing?.publishedAt ?? new Date().toISOString()) : (existing?.publishedAt ?? null),
-      coverImageUrl: data.coverImageUrl || null,
-      videoUrl: data.videoUrl || null,
-      originalNewsSummaryAr: data.originalNewsSummaryAr || null,
-      originalNewsSummaryEn: data.originalNewsSummaryEn || null,
-      originalNewsUrl: data.originalNewsUrl || null,
-      originalNewsOrigin: data.originalNewsOrigin === NONE_ORIGIN ? null : data.originalNewsOrigin,
-      originalNewsSubmittedByAr: data.originalNewsSubmittedByAr || null,
-      originalNewsSubmittedByEn: data.originalNewsSubmittedByEn || null,
-      createdAt: existing?.createdAt ?? new Date().toISOString(),
+      categoryId: data.categoryId || undefined,
+      coverImageUrl: data.coverImageUrl || undefined,
+      videoUrl: data.videoUrl || undefined,
+      originalNewsSummaryAr: data.originalNewsSummaryAr || undefined,
+      originalNewsSummaryEn: data.originalNewsSummaryEn || undefined,
+      originalNewsUrl: data.originalNewsUrl || undefined,
+      originalNewsOrigin:
+        data.originalNewsOrigin === NONE_ORIGIN ? undefined : data.originalNewsOrigin,
+      originalNewsSubmittedByAr: data.originalNewsSubmittedByAr || undefined,
+      originalNewsSubmittedByEn: data.originalNewsSubmittedByEn || undefined,
     }
 
-    const mutation = existing ? updateArticle.mutateAsync({ id: existing.id, data: payload }) : createArticle.mutateAsync(payload)
-    mutation.then(() => navigate('/dashboard/articles'))
+    const saved = existing
+      ? await updateArticle.mutateAsync({ id: existing.id, data: payload })
+      : await createArticle.mutateAsync(payload)
+
+    if (status !== (existing?.status ?? 'DRAFT')) {
+      await transitionArticle.mutateAsync({ id: saved.id, status })
+    }
+
+    navigate('/dashboard/articles')
   }
 
-  const isSaving = createArticle.isPending || updateArticle.isPending
+  const isSaving = createArticle.isPending || updateArticle.isPending || transitionArticle.isPending
 
   return (
     <form onSubmit={handleSubmit((data) => onSave(data, existing?.status ?? 'DRAFT'))} className="max-w-3xl space-y-6">
@@ -181,7 +184,7 @@ export function ArticleEditorPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {mockCategories.map((c) => (
+                    {categories.map((c) => (
                       <SelectItem key={c.id} value={c.id}>
                         {isAr ? c.nameAr : c.nameEn}
                       </SelectItem>
@@ -191,26 +194,17 @@ export function ArticleEditorPage() {
               )}
             />
           </div>
+          {/* Author picker removed: the API attributes an article to whoever
+              created it, and letting the client nominate a different author
+              would misattribute editorial work — which, for a fact-checking
+              outlet, is exactly the kind of provenance that has to be
+              trustworthy. Reassignment, if it's ever needed, belongs behind a
+              permission rather than in a free-choice dropdown. */}
           <div className="space-y-2">
-            <Label htmlFor="art-author">{t('articleEditor.author')}</Label>
-            <Controller
-              control={control}
-              name="authorId"
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger id="art-author" className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {mockUsers.map((u) => (
-                      <SelectItem key={u.id} value={u.id}>
-                        {u.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
+            <Label>{t('articleEditor.author')}</Label>
+            <p className="text-sm text-muted-foreground">
+              {existing?.author?.name ?? t('articleEditor.authorIsYou', 'You')}
+            </p>
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">

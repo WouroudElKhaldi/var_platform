@@ -1,26 +1,26 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
-import { PrismaService } from '../prisma/prisma.service';
+import { CurrentUser } from '../common/decorators';
+import type { RequestUser } from '../common/permissions';
 
 @ApiTags('auth')
 @Controller('me')
 export class MeController {
-  constructor(private readonly prisma: PrismaService) {}
-
   @Get()
-  @ApiOperation({ summary: "Current user's profile and role assignments" })
-  async me(@Session() session: UserSession) {
-    const userRoles = await this.prisma.userRole.findMany({
-      where: { userId: session.user.id },
-      include: { role: true },
-    });
-
+  @ApiOperation({ summary: "The signed-in user's profile, roles and permissions" })
+  me(@CurrentUser() user: RequestUser) {
+    // Resolved by PermissionsGuard, which already loaded and flattened the
+    // user's roles for this request — so this needs no query of its own.
+    //
+    // The permission keys are sent so the dashboard can hide what the caller
+    // cannot use. That's presentation only: every one of these is enforced
+    // again server-side, and a client that lies about them gains nothing.
     return {
-      id: session.user.id,
-      name: session.user.name,
-      email: session.user.email,
-      roles: userRoles.map((ur) => ({ id: ur.role.id, name: ur.role.name })),
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      roles: user.roleIds.map((id, i) => ({ id, name: user.roleNames[i] })),
+      permissions: [...user.permissions],
     };
   }
 }

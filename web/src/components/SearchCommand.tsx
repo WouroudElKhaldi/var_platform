@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { FileText, Newspaper, BookOpen, Search } from 'lucide-react'
-import { mockFactChecks, mockArticles, mockResources } from '@/mocks'
+import { useSearch } from '@/features/search/hooks/useSearch'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 
 interface SearchCommandProps {
@@ -22,14 +22,14 @@ export function SearchCommand({ open, onOpenChange }: SearchCommandProps) {
     if (!open) setQuery('')
   }, [open])
 
-  const q = query.trim().toLowerCase()
-  const factCheckResults = q
-    ? mockFactChecks
-        .filter((fc) => fc.status === 'PUBLISHED' && ((isAr ? fc.titleAr : fc.titleEn).toLowerCase().includes(q)))
-        .slice(0, 5)
-    : []
-  const articleResults = q ? mockArticles.filter((a) => (isAr ? a.titleAr : a.titleEn).toLowerCase().includes(q)).slice(0, 3) : []
-  const resourceResults = q ? mockResources.filter((r) => (isAr ? r.titleAr : r.titleEn).toLowerCase().includes(q)).slice(0, 3) : []
+  // Searching happens server-side now, across both languages at once — the old
+  // client-side filter only matched the *current* language's title, so an
+  // Arabic reader searching an English term found nothing.
+  const { data: results } = useSearch(query, { enabled: open })
+
+  const factCheckResults = (results?.factChecks ?? []).slice(0, 5)
+  const articleResults = (results?.articles ?? []).slice(0, 3)
+  const resourceResults = (results?.resources ?? []).slice(0, 3)
   const hasResults = factCheckResults.length + articleResults.length + resourceResults.length > 0
 
   function goToFullResults() {
@@ -53,7 +53,7 @@ export function SearchCommand({ open, onOpenChange }: SearchCommandProps) {
         }}
       />
       <CommandList>
-        {q && !hasResults && <CommandEmpty>{t('empty')}</CommandEmpty>}
+        {query.trim().length >= 2 && !hasResults && <CommandEmpty>{t('empty')}</CommandEmpty>}
 
         {factCheckResults.length > 0 && (
           <CommandGroup heading={t('type.factCheck')}>

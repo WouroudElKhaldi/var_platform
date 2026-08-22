@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
 import { Plus, Tag as TagIcon, Pencil, Trash2 } from 'lucide-react'
-import { mockTags } from '@/mocks'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
+import { tagMutations, useTags } from '../hooks/useTaxonomy'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
@@ -25,7 +23,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import type { Tag } from '@/types'
 
-const { useCreate, useUpdate, useDelete } = createDevDataMutations<Tag>('tags', 'tags')
+const { useCreate, useUpdate, useDelete } = tagMutations
 
 interface TagFormValues {
   nameAr: string
@@ -47,10 +45,7 @@ export function TagsManagerPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
 
-  const { data: tags = [] } = useQuery<Tag[]>({
-    queryKey: ['tags'],
-    queryFn: async () => mockTags,
-  })
+  const { data: tags = [] } = useTags()
 
   const createTag = useCreate()
   const updateTag = useUpdate()

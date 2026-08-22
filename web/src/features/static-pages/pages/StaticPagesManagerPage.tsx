@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, GripVertical, Pencil, Plus, Trash2 } from 'lucide-react'
 import {
   DndContext,
@@ -20,7 +19,7 @@ import {
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { mockStaticPages } from '@/mocks'
+import { useStaticPages } from '../hooks/useStaticPages'
 import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { CONTENT_ICON_NAMES, resolveContentIcon } from '@/components/composite/iconMap'
 import { PageHeader } from '@/components/composite/PageHeader'
@@ -69,7 +68,7 @@ function newSectionId() {
  * One editor for all seven About-menu pages (About, Methodology, Guide,
  * Funding, Correction Policy, Privacy, Terms). Their copy used to be hardcoded
  * in the locale files, so changing a sentence needed a developer; it now lives
- * in mocks/data/static-pages.json and is edited here.
+ * in the database (StaticPage/StaticPageSection) and is edited here.
  *
  * Master-detail rather than a separate route per page: there are exactly seven,
  * they're edited rarely, and keeping the list visible makes it obvious that
@@ -79,10 +78,7 @@ export function StaticPagesManagerPage() {
   const { t, i18n } = useTranslation(['admin', 'static'])
   const isAr = i18n.language === 'ar'
 
-  const { data: pages = [] } = useQuery<StaticPage[]>({
-    queryKey: ['static-pages'],
-    queryFn: async () => mockStaticPages,
-  })
+  const { data: pages = [] } = useStaticPages()
 
   const updatePage = useUpdate()
 

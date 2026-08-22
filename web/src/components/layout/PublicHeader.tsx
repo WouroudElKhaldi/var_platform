@@ -28,7 +28,7 @@ import { SearchCommand } from '@/components/SearchCommand'
 import { NavDropdown } from './NavDropdown'
 import { AboutMegaMenu } from './AboutMegaMenu'
 import { publicNavItems, aboutMenuItemKeys, aboutMenuPaths } from './nav-config'
-import { mockCategories, mockVerdicts } from '@/mocks'
+import { useCategories, useVerdicts } from '@/features/taxonomy/hooks/useTaxonomy'
 import logoNavy from '@/assets/brand/logo-en-navy.png'
 import logoNavyAr from '@/assets/brand/logo-ar-navy.png'
 
@@ -81,12 +81,15 @@ export function PublicHeader() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const categoryItems = mockCategories.map((c) => ({
+  const { data: categories = [] } = useCategories()
+  const { data: verdicts = [] } = useVerdicts()
+
+  const categoryItems = categories.map((c) => ({
     to: `/fact-checks?category=${c.slug}`,
     label: isAr ? c.nameAr : c.nameEn,
     icon: CATEGORY_ICONS[c.slug] ?? Tag,
   }))
-  const verdictItems = mockVerdicts.map((v) => ({ to: `/fact-checks?verdict=${v.id}`, label: isAr ? v.labelAr : v.labelEn, colorDot: v.color }))
+  const verdictItems = verdicts.map((v) => ({ to: `/fact-checks?verdict=${v.id}`, label: isAr ? v.labelAr : v.labelEn, colorDot: v.color }))
 
   return (
     <header

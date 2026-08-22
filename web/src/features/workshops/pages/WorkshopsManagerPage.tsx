@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
 import { Plus, CalendarDays, Pencil, Trash2, ListChecks } from 'lucide-react'
-import { mockWorkshops } from '@/mocks'
+import { useWorkshops } from '../hooks/useWorkshops'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
@@ -103,6 +103,8 @@ function emptyForm(existing?: WorkshopEvent): WorkshopForm {
 }
 
 export function WorkshopsManagerPage() {
+  const { data: workshops = [] } = useWorkshops()
+
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
   const navigate = useNavigate()
@@ -238,7 +240,7 @@ export function WorkshopsManagerPage() {
       <DataTable
         caption={t('workshopsManager.title')}
         columns={columns}
-        data={mockWorkshops}
+        data={workshops}
         keyExtractor={(w) => w.id}
         onRowClick={(w) => navigate(`/dashboard/workshops/${w.id}/form-builder`)}
         emptyState={<EmptyState icon={CalendarDays} title={t('workshopsManager.empty')} />}

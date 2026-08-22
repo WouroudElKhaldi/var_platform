@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { Inbox, FileText, MessageSquare, UserCog, Mail, CalendarCheck, Settings, LogIn, History } from 'lucide-react'
-import { mockActivityLog } from '@/mocks'
+import { useActivityLog } from '../hooks/useActivityLog'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Badge } from '@/components/ui/badge'
@@ -41,7 +41,10 @@ export function ActivityLogPage() {
   const isAr = i18n.language === 'ar'
   const [category, setCategory] = useState<ActivityLogCategory | 'ALL'>('ALL')
 
-  const data = mockActivityLog.filter((e) => category === 'ALL' || e.category === category)
+  // Filtering is server-side now — the log grows without bound, so pulling it
+  // all down to filter here stops working fairly quickly.
+  const { data: page } = useActivityLog({ category: category === 'ALL' ? undefined : category })
+  const data = page?.items ?? []
 
   return (
     <div>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Plus, Newspaper, Pencil, Trash2 } from 'lucide-react'
-import { mockArticles } from '@/mocks'
+import { useStaffArticles } from '../hooks/useArticles'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
@@ -25,6 +25,9 @@ import type { Article } from '@/types'
 const { useDelete } = createDevDataMutations<Article>('articles', 'articles')
 
 export function ArticlesManagerPage() {
+  const { data: page } = useStaffArticles()
+  const articles = page?.items ?? []
+
   const { t, i18n } = useTranslation(['admin', 'dashboard'])
   const isAr = i18n.language === 'ar'
   const navigate = useNavigate()
@@ -101,7 +104,7 @@ export function ArticlesManagerPage() {
       <DataTable
         caption={t('articlesManager.title')}
         columns={columns}
-        data={mockArticles}
+        data={articles}
         keyExtractor={(a) => a.id}
         onRowClick={(a) => navigate(`/dashboard/articles/${a.id}`)}
         emptyState={<EmptyState icon={Newspaper} title={t('articlesManager.empty')} />}

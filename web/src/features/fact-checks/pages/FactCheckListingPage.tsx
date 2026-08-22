@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Search } from 'lucide-react'
 import { useFactChecks } from '../hooks/useFactChecks'
-import { mockCategories, mockVerdicts } from '@/mocks'
+import { useCategories, useVerdicts } from '@/features/taxonomy/hooks/useTaxonomy'
 import { FactCheckCard } from '../components/FactCheckCard'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
@@ -24,6 +24,8 @@ export function FactCheckListingPage() {
 
   const { data: factChecks, isPending } = useFactChecks({ categorySlug, verdictId, query: searchParams.get('q') ?? undefined })
   const { reduced } = useMotionPreset()
+  const { data: categories = [] } = useCategories()
+  const { data: verdicts = [] } = useVerdicts()
   const filterKey = `${categorySlug ?? ''}|${verdictId ?? ''}|${searchParams.get('q') ?? ''}`
 
   function updateParam(key: string, value: string | undefined) {
@@ -71,7 +73,7 @@ export function FactCheckListingPage() {
           {t('listing.allCategories')}
           {!categorySlug && <span className="absolute inset-x-3 -bottom-1.5 h-0.5 rounded-full bg-accent" aria-hidden />}
         </Button>
-        {mockCategories.map((c) => {
+        {categories.map((c) => {
           const active = categorySlug === c.slug
           return (
             <Button
@@ -98,7 +100,7 @@ export function FactCheckListingPage() {
         >
           {t('listing.allVerdicts')}
         </Button>
-        {mockVerdicts.map((v) => {
+        {verdicts.map((v) => {
           const active = verdictId === v.id
           return (
             <button

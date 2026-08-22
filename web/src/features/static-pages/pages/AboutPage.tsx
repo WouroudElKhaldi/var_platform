@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, FileCheck2, Layers, Users } from 'lucide-react'
-import { mockCategories, mockFactChecks, mockTeamMembers } from '@/mocks'
+import { useCategories } from '@/features/taxonomy/hooks/useTaxonomy'
+import { useFactChecksPaginated } from '@/features/fact-checks/hooks/useFactChecks'
+import { usePublicTeam } from '@/features/team/hooks/useTeam'
 import { StaticPageView } from '../components/StaticPageView'
 import { AnimatedCounter } from '@/features/fact-checks/components/AnimatedCounter'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -19,13 +21,18 @@ export function AboutPage() {
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight
   const { reveal, stagger, staggerChild, lift } = useMotionPreset()
 
+  const { data: categories = [] } = useCategories()
+  const { data: team = [] } = usePublicTeam()
+  // Only the total is needed, so ask for a single row and read the count.
+  const { data: publishedPage } = useFactChecksPaginated({ pageSize: 1 })
+
   // Real counts derived from the app's own data — not invented figures. There's
   // no "founded year" anywhere in the data, so that stat is intentionally
   // omitted rather than fabricated.
   const stats = [
-    { icon: FileCheck2, value: mockFactChecks.filter((fc) => fc.publishedAt).length, label: t('about.statFactChecks') },
-    { icon: Layers, value: mockCategories.length, label: t('about.statCategories') },
-    { icon: Users, value: mockTeamMembers.length, label: t('about.statTeam') },
+    { icon: FileCheck2, value: publishedPage?.total ?? 0, label: t('about.statFactChecks') },
+    { icon: Layers, value: categories.length, label: t('about.statCategories') },
+    { icon: Users, value: team.length, label: t('about.statTeam') },
   ]
 
   return (
@@ -63,22 +70,24 @@ export function AboutPage() {
         </motion.div>
 
         <motion.div {...stagger(0.06)} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {mockTeamMembers.map((m) => (
-            <motion.div key={m.user.id} {...staggerChild}>
+          {team.map((m) => (
+            <motion.div key={m.id} {...staggerChild}>
               <motion.div
                 {...lift(4)}
                 className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40"
               >
                 <Avatar size="lg" className="ring-2 ring-accent/15 transition-all group-hover:ring-accent/40">
-                  {m.user.image && <AvatarImage src={m.user.image} alt="" />}
+                  {m.image && <AvatarImage src={m.image} alt="" />}
                   <AvatarFallback className="bg-brand/8 font-heading text-accent-text">
-                    {getInitials(m.user.name)}
+                    {getInitials(m.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-foreground">{m.user.name}</p>
+                  <p className="truncate font-medium text-foreground">{m.name}</p>
+                  {/* A user can hold more than one role, so this joins them
+                      rather than assuming a single primary one. */}
                   <p className="truncate text-sm text-muted-foreground">
-                    {t(`about.roles.${m.roleName.toLowerCase()}`, m.roleName)}
+                    {m.roles.map((role) => t(`about.roles.${role.toLowerCase()}`, role)).join(' · ')}
                   </p>
                 </div>
               </motion.div>

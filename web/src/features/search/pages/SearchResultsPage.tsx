@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon } from 'lucide-react'
-import { mockFactChecks, mockArticles, mockResources } from '@/mocks'
+import { useSearch } from '../hooks/useSearch'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Input } from '@/components/ui/input'
@@ -16,20 +16,33 @@ export function SearchResultsPage() {
   const q = searchParams.get('q') ?? ''
   const [value, setValue] = useState(q)
 
-  const query = q.toLowerCase()
-  const results = query
-    ? [
-        ...mockFactChecks
-          .filter((fc) => fc.status === 'PUBLISHED' && (fc.titleAr.includes(q) || fc.titleEn.toLowerCase().includes(query)))
-          .map((fc) => ({ type: 'factCheck' as const, to: `/fact-checks/${fc.slug}`, title: isAr ? fc.titleAr : fc.titleEn })),
-        ...mockArticles
-          .filter((a) => a.titleAr.includes(q) || a.titleEn.toLowerCase().includes(query))
-          .map((a) => ({ type: 'article' as const, to: `/articles/${a.slug}`, title: isAr ? a.titleAr : a.titleEn })),
-        ...mockResources
-          .filter((r) => r.titleAr.includes(q) || r.titleEn.toLowerCase().includes(query))
-          .map((r) => ({ type: 'resource' as const, to: `/resources/${r.id}`, title: isAr ? r.titleAr : r.titleEn })),
-      ]
-    : []
+  // Server-side now, and searching both languages plus summaries and bodies —
+  // the old client-side version only matched titles, and only in whichever
+  // language happened to be active.
+  const { data } = useSearch(q)
+
+  const results = [
+    ...(data?.factChecks ?? []).map((fc) => ({
+      type: 'factCheck' as const,
+      to: `/fact-checks/${fc.slug}`,
+      title: isAr ? fc.titleAr : fc.titleEn,
+    })),
+    ...(data?.articles ?? []).map((a) => ({
+      type: 'article' as const,
+      to: `/articles/${a.slug}`,
+      title: isAr ? a.titleAr : a.titleEn,
+    })),
+    ...(data?.resources ?? []).map((r) => ({
+      type: 'resource' as const,
+      to: `/resources/${r.id}`,
+      title: isAr ? r.titleAr : r.titleEn,
+    })),
+    ...(data?.workshops ?? []).map((w) => ({
+      type: 'workshop' as const,
+      to: `/workshops/${w.slug}`,
+      title: isAr ? w.titleAr : w.titleEn,
+    })),
+  ]
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">

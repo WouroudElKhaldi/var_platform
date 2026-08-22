@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { mockFactChecks } from '@/mocks'
+import { useStaffFactChecks } from '../hooks/useFactChecks'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { VerdictBadge } from '@/components/composite/VerdictBadge'
@@ -13,6 +13,11 @@ export function AllFactChecksPage() {
   const { t, i18n } = useTranslation('dashboard')
   const navigate = useNavigate()
   const isAr = i18n.language === 'ar'
+
+  // Every status, scoped server-side — a holder of `view_reports_assigned` gets
+  // only their own work back, so there is no client-side filtering to get wrong.
+  const { data: page } = useStaffFactChecks()
+  const factChecks = page?.items ?? []
 
   const columns: DataTableColumn<FactCheck>[] = [
     {
@@ -39,7 +44,7 @@ export function AllFactChecksPage() {
       <DataTable
         caption={t('allFactChecks.title')}
         columns={columns}
-        data={mockFactChecks}
+        data={factChecks}
         keyExtractor={(fc) => fc.id}
         onRowClick={(fc) => navigate(`/dashboard/fact-checks/${fc.id}`)}
       />

@@ -35,24 +35,24 @@ model User {
   accounts         Account[]
 
   // --- app-specific back-relations (added on top of Better Auth's generated fields) ---
-  userRoles                   UserRole[]
-  submissionsSubmitted        Submission[]         @relation("SubmissionSubmitter")
-  submissionsCreatedAsStaff   Submission[]         @relation("SubmissionCreatedByStaff")
-  submissionsAssigned         Submission[]         @relation("SubmissionAssignee")
-  submissionNotes             SubmissionNote[]
-  factChecksAuthored          FactCheck[]          @relation("FactCheckAuthor")
-  factChecksReviewed          FactCheck[]          @relation("FactCheckReviewer")
-  factChecksSupervised        FactCheck[]          @relation("FactCheckSupervisor")
-  mediaUploaded                Media[]
-  articlesAuthored            Article[]            @relation("ArticleAuthor")
-  articlesReviewed            Article[]            @relation("ArticleReviewer")
-  resourcesCreated            Resource[]
-  eventsCreated                Event[]
-  eventRegistrations          EventRegistration[]
-  comments                     Comment[]
-  emailTemplatesUpdated       EmailTemplate[]
-  newsletterCampaignsCreated  NewsletterCampaign[]
-  activityLogs                 ActivityLog[]
+  userRoles                  UserRole[]
+  submissionsSubmitted       Submission[]         @relation("SubmissionSubmitter")
+  submissionsCreatedAsStaff  Submission[]         @relation("SubmissionCreatedByStaff")
+  submissionsAssigned        Submission[]         @relation("SubmissionAssignee")
+  submissionNotes            SubmissionNote[]
+  factChecksAuthored         FactCheck[]          @relation("FactCheckAuthor")
+  factChecksReviewed         FactCheck[]          @relation("FactCheckReviewer")
+  factChecksSupervised       FactCheck[]          @relation("FactCheckSupervisor")
+  mediaUploaded              Media[]
+  articlesAuthored           Article[]            @relation("ArticleAuthor")
+  articlesReviewed           Article[]            @relation("ArticleReviewer")
+  resourcesCreated           Resource[]
+  eventsCreated              Event[]
+  eventRegistrations         EventRegistration[]
+  comments                   Comment[]
+  emailTemplatesUpdated      EmailTemplate[]
+  newsletterCampaignsCreated NewsletterCampaign[]
+  activityLogs               ActivityLog[]
 
   @@unique([email])
   @@map("user")
@@ -140,6 +140,13 @@ enum SubmissionPriority {
   NORMAL
   HIGH
   URGENT
+}
+
+// Who surfaced the original news item an article examines: a member of the
+// public via Submit a Claim, or the VAR team itself (e.g. from the news ticker).
+enum ArticleOrigin {
+  SUBMISSION
+  TEAM
 }
 
 // Shared by fact_checks and articles — see product.md's submission -> publish
@@ -244,28 +251,83 @@ model Role {
   name            String   @unique
   descriptionAr   String?
   descriptionEn   String?
-  // Marks the four starter roles (Trainee/Intern, Editor, Supervisor, Admin) so
-  // they're identifiable in code — they remain fully editable, not hardcoded logic.
+  // Marks a role VAR ships with (Admin, Supervisor, Editor, Researcher,
+  // Translator, Moderator, Communications Officer, Trainee, Observer).
+  //
+  // "Built in" means fixed *identity*, not fixed behaviour: these can't be
+  // renamed or deleted, so the system always has known anchors and an admin
+  // can't end up with no roles at all. Their permissions stay fully editable —
+  // an admin can give Trainee the right to publish, or take publishing away
+  // from Editor and leave them on drafts.
+  //
+  // Nothing in the codebase branches on a role's name, so a role means exactly
+  // what is ticked for it. These names are labels for humans; the permission
+  // set is the actual behaviour.
   isSystemDefault Boolean  @default(false)
+  // The Trainee/Intern rule (product.md). Content authored under a role with
+  // this flag is permanently barred from publication.
+  //
+  // Made an explicit role property rather than inferred, because the spec
+  // defines the rule's *behaviour* exactly but never says how to *detect* a
+  // training role: role names are configurable data so they can't be matched
+  // on, and permissions don't discriminate it either — Editor also lacks
+  // `publish_content`, yet Editor drafts do publish after approval.
+  //
+  // Being a stored flag also satisfies the spec's forward/backward split
+  // directly: flipping it changes what happens to content created *afterwards*,
+  // and can never reach back and alter records already written, because each
+  // record snapshots the answer at creation into FactCheck.isPublishable.
+  barsPublication Boolean  @default(false)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
   rolePermissions         RolePermission[]
   userRoles               UserRole[]
-  factChecksAuthoredUnder FactCheck[]       @relation("FactCheckAuthoredUnderRole")
+  factChecksAuthoredUnder FactCheck[]      @relation("FactCheckAuthoredUnderRole")
 
   @@map("roles")
 }
 
 model Permission {
-  id            String @id @default(cuid())
-  key           String @unique
+  id            String  @id @default(cuid())
+  key           String  @unique
   descriptionAr String?
   descriptionEn String?
 
+  // Presentation metadata for the permissions matrix, mirrored from the code
+  // catalogue (src/common/access/catalog.ts) by the seed. Stored so the UI can
+  // group and label rows from one query rather than shipping the catalogue twice.
+  //
+  // AREA rows gate a dashboard section at view/edit. ACTION rows gate a single
+  // operation (publish, assign, moderate) that isn't "editing".
+  kind      PermissionKind @default(ACTION)
+  /**
+   * Area key this row belongs to — the section itself, or the action's section.
+   */
+  area      String?
+  /**
+   * 'view' | 'edit' for AREA rows; null for ACTION rows.
+   */
+  level     String?
+  /**
+   * Nav group, so the matrix can be ordered the way the sidebar is.
+   */
+  group     String?
+  /**
+   * Marks a grant worth warning about before handing it out.
+   */
+  sensitive Boolean        @default(false)
+  sortOrder Int            @default(0)
+
   rolePermissions RolePermission[]
 
+  @@index([kind])
   @@map("permissions")
+}
+
+enum PermissionKind {
+  AREA
+  ACTION
 }
 
 model RolePermission {
@@ -345,19 +407,19 @@ model FactCheckTag {
 // ---------- Submissions ----------
 
 model Submission {
-  id                String               @id @default(cuid())
-  reportType        SubmissionReportType
-  status            SubmissionStatus     @default(NEW)
-  priority          SubmissionPriority   @default(NORMAL)
-  claimText         String?
-  linkUrl           String?
+  id               String               @id @default(cuid())
+  reportType       SubmissionReportType
+  status           SubmissionStatus     @default(NEW)
+  priority         SubmissionPriority   @default(NORMAL)
+  claimText        String?
+  linkUrl          String?
   // Required for public submissions; team-flagged items use createdByStaffId
   // instead — see product.md "Where investigations come from."
-  submitterUserId   String?
-  createdByStaffId  String?
-  assigneeId        String?
-  createdAt         DateTime             @default(now())
-  updatedAt         DateTime             @updatedAt
+  submitterUserId  String?
+  createdByStaffId String?
+  assigneeId       String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
 
   submitter      User? @relation("SubmissionSubmitter", fields: [submitterUserId], references: [id])
   createdByStaff User? @relation("SubmissionCreatedByStaff", fields: [createdByStaffId], references: [id])
@@ -386,11 +448,15 @@ model SubmissionNote {
 // ---------- Fact-checks ----------
 
 model FactCheck {
-  id     String @id @default(cuid())
-  titleAr String
-  titleEn String
-  summaryAr String?
-  summaryEn String?
+  id             String  @id @default(cuid())
+  // Public URL segment. Unique because /fact-checks/:slug must resolve to
+  // exactly one record, and stable once published because those URLs get
+  // shared, indexed, and cited by other outlets.
+  slug           String  @unique
+  titleAr        String
+  titleEn        String
+  summaryAr      String?
+  summaryEn      String?
   // Claim / Response two-part structure — product.md "Fact-check content
   // structure": two distinct fields, never one freeform body.
   claimBodyAr    String
@@ -398,12 +464,12 @@ model FactCheck {
   responseBodyAr String
   responseBodyEn String
 
-  categoryId  String?
-  verdictId   String?
-  authorId    String
-  reviewerId  String?
+  categoryId   String?
+  verdictId    String?
+  authorId     String
+  reviewerId   String?
   supervisorId String?
-  status      ContentStatus @default(DRAFT)
+  status       ContentStatus @default(DRAFT)
   submissionId String?
 
   // The Trainee/Intern hard rule (product.md, enforced in Phase 4) — snapshotted
@@ -418,6 +484,9 @@ model FactCheck {
   seoDescriptionAr String?
   seoDescriptionEn String?
   coverImageUrl    String?
+  // Supporting video evidence (e.g. the manipulated clip itself), distinct
+  // from the cover image.
+  videoUrl         String?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
@@ -492,26 +561,40 @@ model FactCheckMedia {
 // ---------- Articles & Resources ----------
 
 model Article {
-  id               String        @id @default(cuid())
-  titleAr          String
-  titleEn          String
-  summaryAr        String?
-  summaryEn        String?
-  bodyAr           String
-  bodyEn           String
-  categoryId       String?
-  authorId         String
-  reviewerId       String?
-  status           ContentStatus @default(DRAFT)
-  publishedAt      DateTime?
-  viewCount        Int           @default(0)
-  coverImageUrl    String?
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  titleAr       String
+  titleEn       String
+  summaryAr     String?
+  summaryEn     String?
+  bodyAr        String
+  bodyEn        String
+  categoryId    String?
+  authorId      String
+  reviewerId    String?
+  status        ContentStatus @default(DRAFT)
+  publishedAt   DateTime?
+  viewCount     Int           @default(0)
+  coverImageUrl String?
+  videoUrl      String?
+
+  // An article is VAR verifying a piece of news and writing it up. These fields
+  // hold the *original* news item being examined, kept distinct from the
+  // article body so a reader can always see what was actually claimed, and by
+  // whom, separately from VAR's own words about it.
+  originalNewsSummaryAr     String?
+  originalNewsSummaryEn     String?
+  originalNewsUrl           String?
+  originalNewsOrigin        ArticleOrigin?
+  originalNewsSubmittedByAr String?
+  originalNewsSubmittedByEn String?
+
   seoTitleAr       String?
   seoTitleEn       String?
   seoDescriptionAr String?
   seoDescriptionEn String?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   category Category? @relation(fields: [categoryId], references: [id])
   author   User      @relation("ArticleAuthor", fields: [authorId], references: [id])
@@ -528,6 +611,10 @@ model Resource {
   descriptionEn String?
   fileUrl       String?
   externalUrl   String?
+  videoUrl      String?
+  // Free-text grouping label ("Guide", "Toolkit") rather than a Category
+  // relation — resources are grouped by kind, which is a different axis from
+  // the topic taxonomy that classifies fact-checks.
   category      String?
   createdById   String?
   createdAt     DateTime @default(now())
@@ -541,7 +628,8 @@ model Resource {
 // ---------- Workshops & Trainings ----------
 
 model Event {
-  id                     String    @id @default(cuid())
+  id                     String      @id @default(cuid())
+  slug                   String      @unique
   titleAr                String
   titleEn                String
   descriptionAr          String
@@ -551,16 +639,16 @@ model Event {
   // Private — only exposed to confirmed registrants, never public.
   onlineLink             String?
   capacity               Int?
-  registrationOpen       Boolean   @default(true)
+  registrationOpen       Boolean     @default(true)
   registrationDeadline   DateTime?
   startsAt               DateTime
   endsAt                 DateTime?
   coverImageUrl          String?
   createdById            String?
-  createdAt              DateTime  @default(now())
-  updatedAt              DateTime  @updatedAt
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
 
-  createdBy     User?                @relation(fields: [createdById], references: [id])
+  createdBy     User?               @relation(fields: [createdById], references: [id])
   formFields    EventFormField[]
   registrations EventRegistration[]
 
@@ -750,13 +838,13 @@ model SiteSetting {
 // page always links back to the original publisher.
 
 model NewsTickerItem {
-  id          String   @id @default(cuid())
-  title       String
-  link        String   @unique
-  sourceName  String
-  language    String
-  publishedAt DateTime
-  fetchedAt   DateTime @default(now())
+  id              String   @id @default(cuid())
+  title           String
+  link            String   @unique
+  sourceName      String
+  language        String
+  publishedAt     DateTime
+  fetchedAt       DateTime @default(now())
   // Other real outlets covering the same story, parsed from Google News RSS's
   // own <description> field (a real "story cluster" Google itself provides —
   // not scraped, not generated). Array of { title, url, source }. See
@@ -765,4 +853,48 @@ model NewsTickerItem {
 
   @@index([publishedAt])
   @@map("news_ticker_items")
+}
+
+// The About-menu pages (About, Methodology, Guide, Funding, Correction Policy,
+// Privacy, Terms). Their copy used to be hardcoded in the frontend's locale
+// files, which meant staff couldn't change a word without a deploy.
+//
+// 'layout' selects the public renderer, so one content shape serves very
+// different-looking pages and staff can restyle one without a code change.
+model StaticPage {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  layout    String   @default("document")
+  icon      String   @default("FileText")
+  eyebrowAr String   @default("")
+  eyebrowEn String   @default("")
+  titleAr   String
+  titleEn   String
+  introAr   String   @default("")
+  introEn   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sections StaticPageSection[]
+
+  @@map("static_pages")
+}
+
+model StaticPageSection {
+  id      String @id @default(cuid())
+  pageId  String
+  // lucide-react icon name, resolved through a fixed allowlist on the frontend —
+  // never used to load an arbitrary module.
+  icon    String @default("FileText")
+  variant String @default("default")
+  titleAr String
+  titleEn String
+  bodyAr  String
+  bodyEn  String
+  order   Int    @default(0)
+
+  page StaticPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId])
+  @@map("static_page_sections")
 }

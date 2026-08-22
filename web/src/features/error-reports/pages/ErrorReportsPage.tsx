@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Trash2 } from 'lucide-react'
-import { mockErrorReports } from '@/mocks'
+import { useErrorReports } from '@/features/community/hooks/useCommunity'
 import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
@@ -25,9 +25,13 @@ import type { ErrorReport } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<ErrorReport>('error-reports', 'error-reports')
 
 export function ErrorReportsPage() {
+  const { data: page } = useErrorReports()
+  const reports = page?.items ?? []
+
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
-  const openCount = mockErrorReports.filter((r) => r.status === 'NEW' || r.status === 'REVIEWED').length
+  const openCount = reports.filter((r) => r.status === 'NEW' || r.status === 'REVIEWED').length
+
 
   const updateReport = useUpdate()
   const deleteReport = useDelete()
@@ -99,7 +103,7 @@ export function ErrorReportsPage() {
       <DataTable
         caption={t('errorReports.title')}
         columns={columns}
-        data={mockErrorReports}
+        data={reports}
         keyExtractor={(r) => r.id}
         emptyState={<EmptyState icon={AlertTriangle} title={t('errorReports.empty')} />}
       />

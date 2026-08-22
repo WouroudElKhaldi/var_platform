@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 import type { LucideIcon } from 'lucide-react'
 import { Plus, FileText, Link as LinkIcon, Video, BookOpen, Pencil, Trash2 } from 'lucide-react'
-import { mockResources } from '@/mocks'
+import { useResources } from '../hooks/useResources'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
@@ -74,6 +74,8 @@ function emptyForm(existing?: Resource): ResourceForm {
 }
 
 export function ResourcesManagerPage() {
+  const { data: resources = [] } = useResources()
+
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
   const createResource = useCreate()
@@ -167,7 +169,7 @@ export function ResourcesManagerPage() {
       <DataTable
         caption={t('resourcesManager.title')}
         columns={columns}
-        data={mockResources}
+        data={resources}
         keyExtractor={(r) => r.id}
         emptyState={<EmptyState icon={FileText} title={t('resourcesManager.empty')} />}
       />

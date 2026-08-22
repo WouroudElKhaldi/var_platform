@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Download, Users } from 'lucide-react'
-import { mockWorkshops } from '@/mocks'
+import { useStaffWorkshop, useWorkshopRegistrations } from '../hooks/useWorkshops'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
@@ -11,18 +11,15 @@ import { Button } from '@/components/ui/button'
 import { registrationStatusColor } from '@/lib/badge-colors'
 import type { EventRegistration } from '@/types'
 
-const MOCK_REGISTRANTS: EventRegistration[] = [
-  { id: 'reg-1', eventId: 'ev-1', fullName: 'ليلى حسن', email: 'layla@example.com', answers: {}, status: 'REGISTERED', createdAt: '2026-08-01T00:00:00.000Z' },
-  { id: 'reg-2', eventId: 'ev-1', fullName: 'عمر سعيد', email: 'omar@example.com', answers: {}, status: 'REGISTERED', createdAt: '2026-08-02T00:00:00.000Z' },
-  { id: 'reg-3', eventId: 'ev-1', fullName: 'مايا كرم', email: 'maya@example.com', answers: {}, status: 'WAITLISTED', createdAt: '2026-08-03T00:00:00.000Z' },
-]
 
 export function WorkshopRegistrantsPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
-  const workshop = mockWorkshops.find((w) => w.id === id) ?? mockWorkshops[0]
-  const waitlistedCount = MOCK_REGISTRANTS.filter((r) => r.status === 'WAITLISTED').length
+  const { data: workshop } = useStaffWorkshop(id ?? '')
+  const { data: page } = useWorkshopRegistrations(id ?? '')
+  const registrants = (page?.items ?? []) as EventRegistration[]
+  const waitlistedCount = registrants.filter((r) => r.status === 'WAITLISTED').length
 
   const columns: DataTableColumn<EventRegistration>[] = [
     { header: t('registrants.columns.name'), accessor: (r) => r.fullName },
@@ -36,7 +33,7 @@ export function WorkshopRegistrantsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={isAr ? workshop.titleAr : workshop.titleEn}
+        eyebrow={workshop ? (isAr ? workshop.titleAr : workshop.titleEn) : undefined}
         title={t('registrants.title')}
         actions={
           <Button variant="outline" size="sm">
@@ -47,7 +44,7 @@ export function WorkshopRegistrantsPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t('registrants.total')} value={MOCK_REGISTRANTS.length} icon={Users} />
+        <StatCard label={t('registrants.total')} value={registrants.length} icon={Users} />
         <StatCard
           label={t('registrants.waitlisted')}
           value={waitlistedCount}
@@ -58,7 +55,7 @@ export function WorkshopRegistrantsPage() {
       <DataTable
         caption={t('registrants.title')}
         columns={columns}
-        data={MOCK_REGISTRANTS}
+        data={registrants}
         keyExtractor={(r) => r.id}
         emptyState={<EmptyState icon={Users} title={t('registrants.empty')} />}
       />

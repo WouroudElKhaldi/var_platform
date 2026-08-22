@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Mail, Trash2 } from 'lucide-react'
-import { mockContactMessages } from '@/mocks'
+import { useContactMessages } from '@/features/community/hooks/useCommunity'
 import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
@@ -25,8 +25,12 @@ import type { ContactMessage } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<ContactMessage>('contact-messages', 'contact-messages')
 
 export function ContactMessagesPage() {
+  const { data: page } = useContactMessages()
+  const messages = page?.items ?? []
+
   const { t, i18n } = useTranslation('admin')
-  const unreadCount = mockContactMessages.filter((m) => m.status === 'NEW').length
+  const unreadCount = messages.filter((m) => m.status === 'NEW').length
+
 
   const updateMessage = useUpdate()
   const deleteMessage = useDelete()
@@ -110,7 +114,7 @@ export function ContactMessagesPage() {
       <DataTable
         caption={t('contactMessages.title')}
         columns={columns}
-        data={mockContactMessages}
+        data={messages}
         keyExtractor={(m) => m.id}
         emptyState={<EmptyState icon={Mail} title={t('contactMessages.empty')} />}
       />

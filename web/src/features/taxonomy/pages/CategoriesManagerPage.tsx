@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
 import { Plus, FolderTree, GripVertical, Pencil, Trash2 } from 'lucide-react'
 import {
   DndContext,
@@ -20,8 +19,7 @@ import {
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { mockCategories } from '@/mocks'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
+import { categoryMutations, useCategories } from '../hooks/useTaxonomy'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Badge } from '@/components/ui/badge'
@@ -42,7 +40,8 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { Category } from '@/types'
 
-const { useCreate, useUpdate, useDelete, useReorder } = createDevDataMutations<Category>('categories', 'categories')
+// Served by the API now; the query key is unchanged so nothing downstream cares.
+const { useCreate, useUpdate, useDelete, useReorder } = categoryMutations
 
 interface CategoryFormValues {
   nameAr: string
@@ -65,10 +64,8 @@ export function CategoriesManagerPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
 
-  const { data: categories = [] } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: async () => [...mockCategories].sort((a, b) => a.order - b.order),
-  })
+  // The API already returns these ordered, so the local sort is gone.
+  const { data: categories = [] } = useCategories()
 
   // Local mirror so drag reordering feels instant, resynced whenever the
   // underlying query data changes (after create/update/delete/reorder).
@@ -133,15 +130,11 @@ export function CategoriesManagerPage() {
 
     const reordered = arrayMove(items, oldIndex, newIndex)
     setItems(reordered)
+    // One call: the API writes every new position in a single transaction. The
+    // old dev-data endpoint only moved rows within the JSON file and left the
+    // `order` field stale, which is why this used to need a follow-up pass of
+    // per-item PATCHes.
     await reorderCategories.mutateAsync(reordered.map((c) => c.id))
-    // The reorder endpoint only rewrites file position, not the `order`
-    // field itself, so bring the field in line with the new positions.
-    await Promise.all(
-      reordered
-        .map((c, index) => ({ id: c.id, from: c.order, to: index + 1 }))
-        .filter(({ from, to }) => from !== to)
-        .map(({ id, to }) => updateCategory.mutateAsync({ id, data: { order: to } })),
-    )
   }
 
   const isSaving = createCategory.isPending || updateCategory.isPending

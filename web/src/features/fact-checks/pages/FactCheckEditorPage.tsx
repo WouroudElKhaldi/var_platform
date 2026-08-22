@@ -2,10 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useForm, useFieldArray, Controller } from 'react-hook-form'
 import { Plus, Trash2 } from 'lucide-react'
-import { mockFactChecks, mockCategories, mockVerdicts, mockUsers } from '@/mocks'
-import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
-import type { AppUser, ContentStatus, FactCheck } from '@/types'
+import { useCategories, useVerdicts } from '@/features/taxonomy/hooks/useTaxonomy'
+import {
+  useCreateFactCheck,
+  useStaffFactCheck,
+  useTransitionFactCheck,
+  useUpdateFactCheck,
+} from '../hooks/useFactChecks'
+import type { ContentStatus } from '@/types'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
 import { RichTextEditor } from '@/components/composite/RichTextEditor'
@@ -18,17 +22,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const STEPS = ['DRAFT', 'SUBMITTED_FOR_REVIEW', 'REVIEWED', 'APPROVED', 'PUBLISHED'] as const
 
-const { useCreate, useUpdate } = createDevDataMutations<FactCheck>('fact-checks', 'fact-checks')
-
-function slugify(title: string) {
-  return (
-    title
-      .toLowerCase()
-      .trim()
-      .replace(/[^\p{L}\p{N}]+/gu, '-')
-      .replace(/^-+|-+$/g, '') || 'untitled'
-  )
-}
+// No local slugify any more — the server derives the slug once at creation and
+// never regenerates it on a title edit, so published URLs stay stable.
 
 interface EditorForm {
   titleAr: string
@@ -47,10 +42,12 @@ export function FactCheckEditorPage() {
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
   const navigate = useNavigate()
-  const { user: sessionUser } = useCurrentUser()
-  const existing = id ? mockFactChecks.find((fc) => fc.id === id) : undefined
-  const createFactCheck = useCreate()
-  const updateFactCheck = useUpdate()
+  const { data: existing } = useStaffFactCheck(id ?? '')
+  const { data: categories = [] } = useCategories()
+  const { data: verdicts = [] } = useVerdicts()
+  const createFactCheck = useCreateFactCheck()
+  const updateFactCheck = useUpdateFactCheck()
+  const transitionFactCheck = useTransitionFactCheck()
 
   const { register, control, handleSubmit } = useForm<EditorForm>({
     defaultValues: existing
@@ -76,52 +73,58 @@ export function FactCheckEditorPage() {
   // is no longer the active step, so nothing is accented.
   const isDraftStage = currentStepIndex === 0
 
-  function onSave(data: EditorForm, status: ContentStatus) {
-    const category = mockCategories.find((c) => c.id === data.categoryId) ?? null
-    const verdict = mockVerdicts.find((v) => v.id === data.verdictId) ?? null
-    const author: AppUser = existing?.author ?? (sessionUser as AppUser | undefined) ?? mockUsers[0]
-
-    const payload: Partial<FactCheck> = {
-      slug: existing?.slug ?? slugify(data.titleEn || data.titleAr),
+  /**
+   * Saves the draft, then moves it if a different status was requested.
+   *
+   * Three things the client deliberately does NOT send:
+   *
+   * - `isPublishable` / the authoring role. The server snapshots those at
+   *   creation; a client-supplied value would be a way to lift the Trainee
+   *   publication bar.
+   * - `status`. Status changes go through the transition endpoint, which is the
+   *   single place the publication bar and the publish/review permissions are
+   *   enforced. Sending it on create/update would bypass both — and the API
+   *   rejects it.
+   * - `slug`, `author`, timestamps. All server-owned.
+   */
+  async function onSave(data: EditorForm, status: ContentStatus) {
+    const payload = {
       titleAr: data.titleAr,
       titleEn: data.titleEn,
-      summaryAr: existing?.summaryAr ?? null,
-      summaryEn: existing?.summaryEn ?? null,
       claimBodyAr: data.claimBodyAr,
       claimBodyEn: data.claimBodyEn,
       responseBodyAr: data.responseBodyAr,
       responseBodyEn: data.responseBodyEn,
-      category,
-      verdict,
-      author,
-      reviewer: existing?.reviewer ?? null,
-      supervisor: existing?.supervisor ?? null,
-      status,
-      isPublishable: existing?.isPublishable ?? true,
-      publishedAt: status === 'PUBLISHED' ? new Date().toISOString() : (existing?.publishedAt ?? null),
-      viewCount: existing?.viewCount ?? 0,
-      coverImageUrl: existing?.coverImageUrl ?? null,
-      videoUrl: existing?.videoUrl ?? null,
-      sources: data.sources.map((s, i) => ({
-        id: existing?.sources[i]?.id ?? `src-${Date.now()}-${i}`,
-        labelAr: s.labelAr,
-        labelEn: s.labelAr,
-        url: s.url,
-        type: null,
-        archivedUrl: s.archivedUrl || null,
-        isRightOfReply: s.isRightOfReply,
-        order: i + 1,
-      })),
-      tags: existing?.tags ?? [],
-      createdAt: existing?.createdAt ?? new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      categoryId: data.categoryId || undefined,
+      verdictId: data.verdictId || undefined,
+      sources: data.sources
+        // Empty rows are the form's default state, not real sources.
+        .filter((s) => s.url && s.labelAr)
+        .map((s, i) => ({
+          labelAr: s.labelAr,
+          // The form collects one label; the API is bilingual. Mirroring is
+          // honest here — better than silently storing an empty English label.
+          labelEn: s.labelAr,
+          url: s.url,
+          archivedUrl: s.archivedUrl || undefined,
+          isRightOfReply: s.isRightOfReply,
+          order: i + 1,
+        })),
     }
 
-    const mutation = existing ? updateFactCheck.mutateAsync({ id: existing.id, data: payload }) : createFactCheck.mutateAsync(payload)
-    mutation.then(() => navigate('/dashboard/fact-checks'))
+    const saved = existing
+      ? await updateFactCheck.mutateAsync({ id: existing.id, data: payload })
+      : await createFactCheck.mutateAsync(payload)
+
+    if (status !== (existing?.status ?? 'DRAFT')) {
+      await transitionFactCheck.mutateAsync({ id: saved.id, status })
+    }
+
+    navigate('/dashboard/fact-checks')
   }
 
-  const isSaving = createFactCheck.isPending || updateFactCheck.isPending
+  const isSaving =
+    createFactCheck.isPending || updateFactCheck.isPending || transitionFactCheck.isPending
 
   return (
     <form onSubmit={handleSubmit((data) => onSave(data, existing?.status ?? 'DRAFT'))} className="max-w-3xl space-y-6">
@@ -178,7 +181,7 @@ export function FactCheckEditorPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {mockCategories.map((c) => (
+                    {categories.map((c) => (
                       <SelectItem key={c.id} value={c.id}>
                         {isAr ? c.nameAr : c.nameEn}
                       </SelectItem>
@@ -199,7 +202,7 @@ export function FactCheckEditorPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {mockVerdicts.map((v) => (
+                    {verdicts.map((v) => (
                       <SelectItem key={v.id} value={v.id}>
                         {isAr ? v.labelAr : v.labelEn}
                       </SelectItem>

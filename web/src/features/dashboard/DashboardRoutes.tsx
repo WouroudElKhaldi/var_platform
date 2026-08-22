@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
+import { RequireAreaAccess } from '@/features/auth/components/RequireAreaAccess'
 import { DashboardHomePage } from './pages/DashboardHomePage'
 import { MyProfilePage } from './pages/MyProfilePage'
 import { SubmissionInboxPage } from '@/features/submissions/pages/SubmissionInboxPage'
@@ -38,41 +39,251 @@ export function DashboardRoutes() {
         <Route index element={<DashboardHomePage />} />
         <Route path="my-profile" element={<MyProfilePage />} />
 
-        <Route path="submissions" element={<SubmissionInboxPage />} />
-        <Route path="submissions/:id" element={<SubmissionDetailPage />} />
-        <Route path="fact-checks" element={<AllFactChecksPage />} />
-        <Route path="fact-checks/new" element={<FactCheckEditorPage />} />
-        <Route path="fact-checks/:id" element={<FactCheckEditorPage />} />
-        <Route path="review-queue" element={<ReviewQueuePage />} />
-        <Route path="articles" element={<ArticlesManagerPage />} />
-        <Route path="articles/new" element={<ArticleEditorPage />} />
-        <Route path="articles/:id" element={<ArticleEditorPage />} />
-        <Route path="resources" element={<ResourcesManagerPage />} />
+        <Route
+          path="submissions"
+          element={
+            <RequireAreaAccess area="submissions">
+              <SubmissionInboxPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="submissions/:id"
+          element={
+            <RequireAreaAccess area="submissions">
+              <SubmissionDetailPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="fact-checks"
+          element={
+            <RequireAreaAccess area="fact_checks">
+              <AllFactChecksPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="fact-checks/new"
+          element={
+            <RequireAreaAccess area="fact_checks" level="edit">
+              <FactCheckEditorPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="fact-checks/:id"
+          element={
+            <RequireAreaAccess area="fact_checks" level="edit">
+              <FactCheckEditorPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="review-queue"
+          element={
+            <RequireAreaAccess area="review_queue">
+              <ReviewQueuePage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="articles"
+          element={
+            <RequireAreaAccess area="articles">
+              <ArticlesManagerPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="articles/new"
+          element={
+            <RequireAreaAccess area="articles" level="edit">
+              <ArticleEditorPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="articles/:id"
+          element={
+            <RequireAreaAccess area="articles" level="edit">
+              <ArticleEditorPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="resources"
+          element={
+            <RequireAreaAccess area="resources">
+              <ResourcesManagerPage />
+            </RequireAreaAccess>
+          }
+        />
 
-        <Route path="workshops" element={<WorkshopsManagerPage />} />
-        <Route path="workshops/:id/form-builder" element={<WorkshopFormBuilderPage />} />
-        <Route path="workshops/:id/registrants" element={<WorkshopRegistrantsPage />} />
-        <Route path="media" element={<MediaLibraryPage />} />
+        <Route
+          path="workshops"
+          element={
+            <RequireAreaAccess area="workshops">
+              <WorkshopsManagerPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="workshops/:id/form-builder"
+          element={
+            <RequireAreaAccess area="workshops" level="edit">
+              <WorkshopFormBuilderPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="workshops/:id/registrants"
+          element={
+            <RequireAreaAccess area="workshops">
+              <WorkshopRegistrantsPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="media"
+          element={
+            <RequireAreaAccess area="media">
+              <MediaLibraryPage />
+            </RequireAreaAccess>
+          }
+        />
 
-        <Route path="categories" element={<CategoriesManagerPage />} />
-        <Route path="verdicts" element={<VerdictsManagerPage />} />
-        <Route path="tags" element={<TagsManagerPage />} />
+        <Route
+          path="categories"
+          element={
+            <RequireAreaAccess area="categories">
+              <CategoriesManagerPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="verdicts"
+          element={
+            <RequireAreaAccess area="verdicts">
+              <VerdictsManagerPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="tags"
+          element={
+            <RequireAreaAccess area="tags">
+              <TagsManagerPage />
+            </RequireAreaAccess>
+          }
+        />
 
-        <Route path="comments" element={<CommentModerationPage />} />
-        <Route path="error-reports" element={<ErrorReportsPage />} />
-        <Route path="contact-messages" element={<ContactMessagesPage />} />
+        <Route
+          path="comments"
+          element={
+            <RequireAreaAccess area="comments">
+              <CommentModerationPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="error-reports"
+          element={
+            <RequireAreaAccess area="error_reports">
+              <ErrorReportsPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="contact-messages"
+          element={
+            <RequireAreaAccess area="contact_messages">
+              <ContactMessagesPage />
+            </RequireAreaAccess>
+          }
+        />
 
-        <Route path="newsletter" element={<NewsletterSubscribersPage />} />
-        <Route path="email-templates" element={<EmailTemplatesPage />} />
-        <Route path="send-newsletter" element={<SendNewsletterPage />} />
+        <Route
+          path="newsletter"
+          element={
+            <RequireAreaAccess area="newsletter">
+              <NewsletterSubscribersPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="email-templates"
+          element={
+            <RequireAreaAccess area="email_templates">
+              <EmailTemplatesPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="send-newsletter"
+          element={
+            <RequireAreaAccess area="send_newsletter">
+              <SendNewsletterPage />
+            </RequireAreaAccess>
+          }
+        />
 
-        <Route path="team" element={<TeamAccountsPage />} />
-        <Route path="roles-permissions" element={<RolesPermissionsPage />} />
-        <Route path="analytics" element={<AnalyticsPage />} />
-        <Route path="activity-log" element={<ActivityLogPage />} />
-        <Route path="chatbot" element={<AiChatbotPage />} />
-        <Route path="pages" element={<StaticPagesManagerPage />} />
-        <Route path="settings" element={<SettingsPage />} />
+        <Route
+          path="team"
+          element={
+            <RequireAreaAccess area="team">
+              <TeamAccountsPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="roles-permissions"
+          element={
+            <RequireAreaAccess area="roles_permissions">
+              <RolesPermissionsPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="analytics"
+          element={
+            <RequireAreaAccess area="analytics">
+              <AnalyticsPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="activity-log"
+          element={
+            <RequireAreaAccess area="activity_log">
+              <ActivityLogPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="chatbot"
+          element={
+            <RequireAreaAccess area="ai_assistant">
+              <AiChatbotPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="pages"
+          element={
+            <RequireAreaAccess area="static_pages">
+              <StaticPagesManagerPage />
+            </RequireAreaAccess>
+          }
+        />
+        <Route
+          path="settings"
+          element={
+            <RequireAreaAccess area="settings">
+              <SettingsPage />
+            </RequireAreaAccess>
+          }
+        />
       </Route>
     </Routes>
   )

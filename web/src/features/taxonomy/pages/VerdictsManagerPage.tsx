@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
 import { Plus, ShieldCheck, GripVertical, Pencil, Trash2 } from 'lucide-react'
 import {
   DndContext,
@@ -20,8 +19,7 @@ import {
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { mockVerdicts } from '@/mocks'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
+import { useVerdicts, verdictMutations } from '../hooks/useTaxonomy'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Button } from '@/components/ui/button'
@@ -41,7 +39,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { Verdict } from '@/types'
 
-const { useCreate, useUpdate, useDelete, useReorder } = createDevDataMutations<Verdict>('verdicts', 'verdicts')
+const { useCreate, useUpdate, useDelete, useReorder } = verdictMutations
 
 const DEFAULT_COLOR = '#6b7280'
 
@@ -60,10 +58,8 @@ export function VerdictsManagerPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
 
-  const { data: verdicts = [] } = useQuery<Verdict[]>({
-    queryKey: ['verdicts'],
-    queryFn: async () => [...mockVerdicts].sort((a, b) => a.order - b.order),
-  })
+  // The API already returns these ordered, so the local sort is gone.
+  const { data: verdicts = [] } = useVerdicts()
 
   const [items, setItems] = useState<Verdict[]>(verdicts)
   useEffect(() => setItems(verdicts), [verdicts])
@@ -127,13 +123,8 @@ export function VerdictsManagerPage() {
 
     const reordered = arrayMove(items, oldIndex, newIndex)
     setItems(reordered)
+    // One call — the API persists every new position transactionally.
     await reorderVerdicts.mutateAsync(reordered.map((v) => v.id))
-    await Promise.all(
-      reordered
-        .map((v, index) => ({ id: v.id, from: v.order, to: index + 1 }))
-        .filter(({ from, to }) => from !== to)
-        .map(({ id, to }) => updateVerdict.mutateAsync({ id, data: { order: to } })),
-    )
   }
 
   const isSaving = createVerdict.isPending || updateVerdict.isPending

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
@@ -17,7 +17,7 @@ import {
   ChevronUp,
   ChevronDown,
 } from 'lucide-react'
-import { mockWorkshops } from '@/mocks'
+import { useSetWorkshopFormFields, useStaffWorkshop } from '../hooks/useWorkshops'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
 import { Input } from '@/components/ui/input'
@@ -26,10 +26,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import type { EventFieldType, EventFormField, WorkshopEvent } from '@/types'
-
-const { useUpdate } = createDevDataMutations<WorkshopEvent>('workshops', 'workshops')
 
 const FIELD_TYPES: EventFieldType[] = ['TEXT', 'TEXTAREA', 'EMAIL', 'PHONE', 'SELECT', 'MULTI_SELECT', 'RADIO', 'DATE', 'FILE']
 // The first two fields (name, email) are the permanent baseline every
@@ -60,8 +57,8 @@ function defaultBaselineFields(): EventFormField[] {
   ]
 }
 
-function initialFields(workshop: WorkshopEvent): EventFormField[] {
-  const sorted = [...workshop.formFields].sort((a, b) => a.displayOrder - b.displayOrder)
+function initialFields(workshop: WorkshopEvent | undefined): EventFormField[] {
+  const sorted = [...(workshop?.formFields ?? [])].sort((a, b) => a.displayOrder - b.displayOrder)
   return sorted.length >= BASELINE_COUNT ? sorted : [...defaultBaselineFields(), ...sorted]
 }
 
@@ -70,9 +67,17 @@ export function WorkshopFormBuilderPage() {
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
   const navigate = useNavigate()
-  const workshop = mockWorkshops.find((w) => w.id === id) ?? mockWorkshops[0]
+  const { data: workshop } = useStaffWorkshop(id ?? '')
   const [fields, setFields] = useState<EventFormField[]>(() => initialFields(workshop))
-  const updateWorkshop = useUpdate()
+  const setFormFields = useSetWorkshopFormFields()
+
+  // The workshop arrives asynchronously now, so the initial state above is a
+  // placeholder until it lands. Keyed on id rather than the object, so a
+  // background refetch can't wipe fields the user is mid-edit on.
+  useEffect(() => {
+    if (workshop) setFields(initialFields(workshop))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workshop?.id])
 
   function addField() {
     setFields((prev) => [
@@ -109,14 +114,25 @@ export function WorkshopFormBuilderPage() {
     })
   }
 
-  function handleSave() {
-    const ordered = fields.map((f, i) => ({ ...f, displayOrder: i }))
-    updateWorkshop.mutateAsync({ id: workshop.id, data: { formFields: ordered } }).then(() => navigate('/dashboard/workshops'))
+  /**
+   * Saves the form definition.
+   *
+   * Uses the dedicated form-fields endpoint rather than a general workshop
+   * update: the API refuses this change once anyone has registered, because
+   * answers are keyed by field id and deleting a field would orphan the
+   * responses already collected. That refusal surfaces here as an error rather
+   * than a silent no-op.
+   */
+  async function handleSave() {
+    if (!workshop) return
+    const ordered = fields.map((f, i) => ({ ...f, displayOrder: i + 1 }))
+    await setFormFields.mutateAsync({ id: workshop.id, fields: ordered })
+    navigate('/dashboard/workshops')
   }
 
   return (
     <div className="max-w-2xl space-y-6">
-      <PageHeader eyebrow={isAr ? workshop.titleAr : workshop.titleEn} title={t('formBuilder.title')} description={t('formBuilder.description')} />
+      <PageHeader eyebrow={workshop ? (isAr ? workshop.titleAr : workshop.titleEn) : undefined} title={t('formBuilder.title')} description={t('formBuilder.description')} />
       <p className="text-sm text-muted-foreground">{t('formBuilder.baseline')}</p>
 
       <FormSection title={t('formBuilder.title')}>
@@ -233,7 +249,7 @@ export function WorkshopFormBuilderPage() {
         </div>
       </FormSection>
 
-      <Button onClick={handleSave} disabled={updateWorkshop.isPending}>
+      <Button onClick={handleSave} disabled={setFormFields.isPending}>
         {t('common.save')}
       </Button>
     </div>
