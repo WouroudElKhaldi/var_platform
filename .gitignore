@@ -51,3 +51,8 @@ pgdata/
 
 # Uploaded/generated static site output (Plan A publish-time render)
 web-static/
+
+# Not ours to publish: the client's brand files and documents, and licensed fonts
+var-design-identity/
+docs/*.docx
+web/public/fonts/licensed/
