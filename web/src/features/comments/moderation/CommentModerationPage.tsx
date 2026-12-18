@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { StatCardRowSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,7 +26,7 @@ import type { Comment } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<Comment>('comments', 'comments')
 
 export function CommentModerationPage() {
-  const { data: page } = useCommentModerationQueue()
+  const { data: page, isPending } = useCommentModerationQueue()
   const comments = page?.items ?? []
 
   const { t, i18n } = useTranslation('admin')
@@ -102,14 +103,18 @@ export function CommentModerationPage() {
     <div className="space-y-6">
       <PageHeader title={t('commentModeration.title')} description={t('commentModeration.description')} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={t('commentModeration.pending')}
-          value={pendingCount}
-          icon={MessageSquare}
-          tone={pendingCount > 0 ? 'attention' : 'neutral'}
-        />
-      </div>
+      {isPending ? (
+        <StatCardRowSkeleton count={1} className="sm:grid-cols-2 lg:grid-cols-4" />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label={t('commentModeration.pending')}
+            value={pendingCount}
+            icon={MessageSquare}
+            tone={pendingCount > 0 ? 'attention' : 'neutral'}
+          />
+        </div>
+      )}
 
       <DataTable
         caption={t('commentModeration.title')}
@@ -117,6 +122,7 @@ export function CommentModerationPage() {
         data={comments}
         keyExtractor={(c) => c.id}
         emptyState={<EmptyState icon={MessageSquare} title={t('commentModeration.empty')} />}
+        loading={isPending}
       />
     </div>
   )

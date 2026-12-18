@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { defaultRoleColor, roleColor } from '@/lib/badge-colors'
 import { getInitials } from '@/lib/utils'
@@ -14,7 +15,20 @@ export function MyProfilePage() {
   const { t } = useTranslation(['admin', 'auth'])
   const { user, roles, isLoading } = useCurrentUser()
 
-  if (isLoading) return <Skeleton className="h-48 max-w-xl" />
+  if (isLoading) {
+    return (
+      <div className="max-w-xl">
+        <div className="mb-6 flex items-center gap-4 rounded-lg border border-border bg-card p-4">
+          <Skeleton className="size-12 shrink-0 rounded-full" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton className="h-5 w-40" />
+            <Skeleton className="h-3.5 w-52" />
+          </div>
+        </div>
+        <FormSectionSkeleton fields={3} />
+      </div>
+    )
+  }
 
   return (
     <div className="max-w-xl">

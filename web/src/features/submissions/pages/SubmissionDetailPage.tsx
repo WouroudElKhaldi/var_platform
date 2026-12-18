@@ -5,6 +5,8 @@ import { useSubmission } from '../hooks/useSubmissions'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { FormSection } from '@/components/composite/FormSection'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { ExternalLink } from 'lucide-react'
@@ -19,9 +21,22 @@ export function SubmissionDetailPage() {
   const isAr = i18n.language === 'ar'
   const navigate = useNavigate()
   const { id = '' } = useParams()
-  const { data } = useSubmission(id)
+  const { data, isPending } = useSubmission(id)
   const [note, setNote] = useState('')
   const [notes, setNotes] = useState(data?.notes ?? [])
+
+  if (isPending) {
+    return (
+      <div className="max-w-3xl space-y-6">
+        <div className="space-y-2">
+          <Skeleton className="h-7 w-56" />
+        </div>
+        <FormSectionSkeleton fields={3} />
+        <FormSectionSkeleton fields={2} />
+        <FormSectionSkeleton fields={1} />
+      </div>
+    )
+  }
 
   if (!data?.submission) {
     return <EmptyState title={t('submissionDetail.notFound')} />

@@ -5,6 +5,7 @@ import { Inbox, FileText, MessageSquare, UserCog, Mail, CalendarCheck, Settings,
 import { useActivityLog } from '../hooks/useActivityLog'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { ListRowsSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { ActivityLogEntry, ActivityLogCategory } from '@/types'
@@ -43,7 +44,7 @@ export function ActivityLogPage() {
 
   // Filtering is server-side now — the log grows without bound, so pulling it
   // all down to filter here stops working fairly quickly.
-  const { data: page } = useActivityLog({ category: category === 'ALL' ? undefined : category })
+  const { data: page, isPending } = useActivityLog({ category: category === 'ALL' ? undefined : category })
   const data = page?.items ?? []
 
   return (
@@ -68,7 +69,11 @@ export function ActivityLogPage() {
         }
       />
 
-      {data.length === 0 ? (
+      {isPending ? (
+        <div className="rounded-lg border border-border bg-card p-4">
+          <ListRowsSkeleton count={6} />
+        </div>
+      ) : data.length === 0 ? (
         <EmptyState icon={History} title={t('activityLog.empty')} />
       ) : (
         <ol className="rounded-lg border border-border bg-card p-4">

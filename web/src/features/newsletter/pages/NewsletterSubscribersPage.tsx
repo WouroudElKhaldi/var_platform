@@ -6,6 +6,7 @@ import { createDevDataMutations } from '@/lib/useDevDataMutations'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
+import { StatCardRowSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -47,7 +48,7 @@ const { useCreate, useUpdate, useDelete } = createDevDataMutations<NewsletterSub
 )
 
 export function NewsletterSubscribersPage() {
-  const { data: page } = useNewsletterSubscribers()
+  const { data: page, isPending } = useNewsletterSubscribers()
   const subscribers = page?.items ?? []
 
   const { t } = useTranslation('admin')
@@ -162,16 +163,21 @@ export function NewsletterSubscribersPage() {
           </div>
         }
       />
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard label={t('newsletterSubscribers.stats.total')} value={total} icon={Users} />
-        <StatCard label={t('newsletterSubscribers.stats.active')} value={active} icon={UserCheck} />
-        <StatCard label={t('newsletterSubscribers.stats.unsubscribed')} value={unsubscribed} icon={UserX} />
-      </div>
+      {isPending ? (
+        <StatCardRowSkeleton count={3} className="mb-6 sm:grid-cols-3" />
+      ) : (
+        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+          <StatCard label={t('newsletterSubscribers.stats.total')} value={total} icon={Users} />
+          <StatCard label={t('newsletterSubscribers.stats.active')} value={active} icon={UserCheck} />
+          <StatCard label={t('newsletterSubscribers.stats.unsubscribed')} value={unsubscribed} icon={UserX} />
+        </div>
+      )}
       <DataTable
         caption={t('newsletterSubscribers.title')}
         columns={columns}
         data={subscribers}
         keyExtractor={(s) => s.id}
+        loading={isPending}
       />
     </div>
   )

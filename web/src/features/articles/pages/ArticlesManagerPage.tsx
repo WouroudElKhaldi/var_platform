@@ -25,7 +25,7 @@ import type { Article } from '@/types'
 const { useDelete } = createDevDataMutations<Article>('articles', 'articles')
 
 export function ArticlesManagerPage() {
-  const { data: page } = useStaffArticles()
+  const { data: page, isPending } = useStaffArticles()
   const articles = page?.items ?? []
 
   const { t, i18n } = useTranslation(['admin', 'dashboard'])
@@ -108,6 +108,7 @@ export function ArticlesManagerPage() {
         keyExtractor={(a) => a.id}
         onRowClick={(a) => navigate(`/dashboard/articles/${a.id}`)}
         emptyState={<EmptyState icon={Newspaper} title={t('articlesManager.empty')} />}
+        loading={isPending}
       />
 
       <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => !open && setPendingDelete(null)}>

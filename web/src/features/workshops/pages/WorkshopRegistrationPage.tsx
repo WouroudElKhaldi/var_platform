@@ -5,13 +5,27 @@ import { CheckCircle2, Clock } from 'lucide-react'
 import { useWorkshop, workshopStatus } from '../hooks/useWorkshops'
 import { DynamicRegistrationForm } from '../components/DynamicRegistrationForm'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 
 export function WorkshopRegistrationPage() {
   const { t, i18n } = useTranslation('workshops')
   const { slug = '' } = useParams()
   const isAr = i18n.language === 'ar'
-  const { data: workshop } = useWorkshop(slug)
+  const { data: workshop, isPending } = useWorkshop(slug)
   const [result, setResult] = useState<'registered' | 'waitlisted' | null>(null)
+
+  if (isPending) {
+    return (
+      <div className="mx-auto max-w-xl space-y-6 px-4 py-8">
+        <div className="space-y-2">
+          <Skeleton className="h-7 w-56" />
+          <Skeleton className="h-4 w-40" />
+        </div>
+        <FormSectionSkeleton fields={4} />
+      </div>
+    )
+  }
 
   if (!workshop) {
     return (

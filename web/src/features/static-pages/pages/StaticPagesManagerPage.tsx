@@ -25,6 +25,8 @@ import { CONTENT_ICON_NAMES, resolveContentIcon } from '@/components/composite/i
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -78,7 +80,7 @@ export function StaticPagesManagerPage() {
   const { t, i18n } = useTranslation(['admin', 'static'])
   const isAr = i18n.language === 'ar'
 
-  const { data: pages = [] } = useStaticPages()
+  const { data: pages = [], isPending } = useStaticPages()
 
   const updatePage = useUpdate()
 
@@ -162,6 +164,25 @@ export function StaticPagesManagerPage() {
     if (oldIndex === -1 || newIndex === -1) return
     setSections(arrayMove(sections, oldIndex, newIndex))
     setDirty(true)
+  }
+
+  if (isPending) {
+    return (
+      <div>
+        <PageHeader eyebrow={t('pages.eyebrow')} title={t('pages.title')} description={t('pages.description')} />
+        <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <div className="space-y-2">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <Skeleton key={i} className="h-9 w-full" />
+            ))}
+          </div>
+          <div className="min-w-0 space-y-6">
+            <FormSectionSkeleton fields={4} />
+            <FormSectionSkeleton fields={2} />
+          </div>
+        </div>
+      </div>
+    )
   }
 
   if (pages.length === 0) {

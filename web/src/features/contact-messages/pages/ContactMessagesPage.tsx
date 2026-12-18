@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { StatCardRowSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,7 +26,7 @@ import type { ContactMessage } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<ContactMessage>('contact-messages', 'contact-messages')
 
 export function ContactMessagesPage() {
-  const { data: page } = useContactMessages()
+  const { data: page, isPending } = useContactMessages()
   const messages = page?.items ?? []
 
   const { t, i18n } = useTranslation('admin')
@@ -102,14 +103,18 @@ export function ContactMessagesPage() {
     <div className="space-y-6">
       <PageHeader title={t('contactMessages.title')} description={t('contactMessages.description')} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={t('contactMessages.unread')}
-          value={unreadCount}
-          icon={Mail}
-          tone={unreadCount > 0 ? 'attention' : 'neutral'}
-        />
-      </div>
+      {isPending ? (
+        <StatCardRowSkeleton count={1} className="sm:grid-cols-2 lg:grid-cols-4" />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label={t('contactMessages.unread')}
+            value={unreadCount}
+            icon={Mail}
+            tone={unreadCount > 0 ? 'attention' : 'neutral'}
+          />
+        </div>
+      )}
 
       <DataTable
         caption={t('contactMessages.title')}
@@ -117,6 +122,7 @@ export function ContactMessagesPage() {
         data={messages}
         keyExtractor={(m) => m.id}
         emptyState={<EmptyState icon={Mail} title={t('contactMessages.empty')} />}
+        loading={isPending}
       />
     </div>
   )

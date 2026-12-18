@@ -22,6 +22,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { categoryMutations, useCategories } from '../hooks/useTaxonomy'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { TableSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -65,7 +66,7 @@ export function CategoriesManagerPage() {
   const isAr = i18n.language === 'ar'
 
   // The API already returns these ordered, so the local sort is gone.
-  const { data: categories = [] } = useCategories()
+  const { data: categories = [], isPending } = useCategories()
 
   // Local mirror so drag reordering feels instant, resynced whenever the
   // underlying query data changes (after create/update/delete/reorder).
@@ -152,7 +153,9 @@ export function CategoriesManagerPage() {
         }
       />
 
-      {items.length === 0 ? (
+      {isPending ? (
+        <TableSkeleton columns={5} caption={t('topics.title')} />
+      ) : items.length === 0 ? (
         <EmptyState icon={FolderTree} title={t('topics.empty')} />
       ) : (
         <div className="max-h-[70vh] overflow-auto rounded-lg border border-border bg-card">

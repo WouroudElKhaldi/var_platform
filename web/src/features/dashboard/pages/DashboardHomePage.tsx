@@ -9,6 +9,7 @@ import { StatCard } from '@/components/composite/StatCard'
 import { FormSection } from '@/components/composite/FormSection'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { StatCardRowSkeleton, ListRowsSkeleton } from '@/components/composite/skeletons'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { getInitials } from '@/lib/utils'
@@ -39,10 +40,12 @@ export function DashboardHomePage() {
   // All server-scoped: a holder of `view_reports_assigned` gets only their own
   // rows back, so these counts are already correct per-viewer without any
   // client-side filtering by user id.
-  const { data: submissionCounts } = useSubmissionCounts()
-  const { data: submissions = [] } = useSubmissions()
-  const { data: reviewPage } = useStaffFactChecks({ status: 'SUBMITTED_FOR_REVIEW' })
-  const { data: publishedPage } = useStaffFactChecks({ status: 'PUBLISHED', pageSize: 5 })
+  const { data: submissionCounts, isPending: countsPending } = useSubmissionCounts()
+  const { data: submissions = [], isPending: submissionsPending } = useSubmissions()
+  const { data: reviewPage, isPending: reviewPending } = useStaffFactChecks({ status: 'SUBMITTED_FOR_REVIEW' })
+  const { data: publishedPage, isPending: publishedPending } = useStaffFactChecks({ status: 'PUBLISHED', pageSize: 5 })
+
+  const isPending = countsPending || submissionsPending || reviewPending || publishedPending
 
   const pendingReviewItems = reviewPage?.items ?? []
   const recentlyPublished = publishedPage?.items ?? []
@@ -131,41 +134,45 @@ export function DashboardHomePage() {
 
       {/* Stat tiles are now shortcuts into the queue each one counts — the
           number and the way to act on it are the same control. */}
-      <motion.div {...stagger(0.06)} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <motion.div {...staggerChild}>
-          <StatCard
-            label={t('home.newSubmissions')}
-            value={newCount}
-            icon={Inbox}
-            onClick={() => navigate('/dashboard/submissions')}
-          />
+      {isPending ? (
+        <StatCardRowSkeleton count={4} />
+      ) : (
+        <motion.div {...stagger(0.06)} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div {...staggerChild}>
+            <StatCard
+              label={t('home.newSubmissions')}
+              value={newCount}
+              icon={Inbox}
+              onClick={() => navigate('/dashboard/submissions')}
+            />
+          </motion.div>
+          <motion.div {...staggerChild}>
+            <StatCard
+              label={t('home.assignedToMe')}
+              value={assignedCount}
+              icon={UserCheck}
+              onClick={() => navigate('/dashboard/submissions')}
+            />
+          </motion.div>
+          <motion.div {...staggerChild}>
+            <StatCard
+              label={t('home.pendingReview')}
+              value={pendingReview}
+              icon={ClipboardCheck}
+              tone={pendingReview > 0 ? 'attention' : 'neutral'}
+              onClick={() => navigate('/dashboard/review-queue')}
+            />
+          </motion.div>
+          <motion.div {...staggerChild}>
+            <StatCard
+              label={t('home.publishedThisMonth')}
+              value={publishedThisMonth}
+              icon={TrendingUp}
+              onClick={() => navigate('/dashboard/fact-checks')}
+            />
+          </motion.div>
         </motion.div>
-        <motion.div {...staggerChild}>
-          <StatCard
-            label={t('home.assignedToMe')}
-            value={assignedCount}
-            icon={UserCheck}
-            onClick={() => navigate('/dashboard/submissions')}
-          />
-        </motion.div>
-        <motion.div {...staggerChild}>
-          <StatCard
-            label={t('home.pendingReview')}
-            value={pendingReview}
-            icon={ClipboardCheck}
-            tone={pendingReview > 0 ? 'attention' : 'neutral'}
-            onClick={() => navigate('/dashboard/review-queue')}
-          />
-        </motion.div>
-        <motion.div {...staggerChild}>
-          <StatCard
-            label={t('home.publishedThisMonth')}
-            value={publishedThisMonth}
-            icon={TrendingUp}
-            onClick={() => navigate('/dashboard/fact-checks')}
-          />
-        </motion.div>
-      </motion.div>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
@@ -177,12 +184,15 @@ export function DashboardHomePage() {
               keyExtractor={(item) => `${item.kind}-${item.id}`}
               onRowClick={(item) => navigate(item.path)}
               emptyState={<EmptyState title={t('home.attentionEmpty')} />}
+              loading={isPending}
             />
           </FormSection>
         </div>
 
         <FormSection title={t('home.recentActivity')}>
-          {recentlyPublished.length === 0 ? (
+          {isPending ? (
+            <ListRowsSkeleton count={4} />
+          ) : recentlyPublished.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t('home.recentActivityEmpty')}</p>
           ) : (
             <ul>

@@ -7,13 +7,14 @@ import { EmptyState } from '@/components/composite/EmptyState'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Calendar, CalendarDays, MapPin } from 'lucide-react'
 import { useMotionPreset } from '@/lib/motion-utils'
 
 export function WorkshopListingPage() {
   const { t, i18n } = useTranslation('workshops')
   const isAr = i18n.language === 'ar'
-  const { data: workshops } = useWorkshops()
+  const { data: workshops, isPending } = useWorkshops()
   const { fade } = useMotionPreset()
 
   const now = Date.now()
@@ -79,18 +80,26 @@ export function WorkshopListingPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <PageHeader title={t('listing.title')} description={t('listing.description')} />
-      <Tabs defaultValue="upcoming">
-        <TabsList>
-          <TabsTrigger value="upcoming">{t('listing.upcoming')}</TabsTrigger>
-          <TabsTrigger value="past">{t('listing.past')}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="upcoming" className="mt-6">
-          <motion.div {...fade(0)}>{renderList(upcoming)}</motion.div>
-        </TabsContent>
-        <TabsContent value="past" className="mt-6">
-          <motion.div {...fade(0)}>{renderList(past)}</motion.div>
-        </TabsContent>
-      </Tabs>
+      {isPending ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-16/9 w-full" />
+          ))}
+        </div>
+      ) : (
+        <Tabs defaultValue="upcoming">
+          <TabsList>
+            <TabsTrigger value="upcoming">{t('listing.upcoming')}</TabsTrigger>
+            <TabsTrigger value="past">{t('listing.past')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="upcoming" className="mt-6">
+            <motion.div {...fade(0)}>{renderList(upcoming)}</motion.div>
+          </TabsContent>
+          <TabsContent value="past" className="mt-6">
+            <motion.div {...fade(0)}>{renderList(past)}</motion.div>
+          </TabsContent>
+        </Tabs>
+      )}
     </div>
   )
 }

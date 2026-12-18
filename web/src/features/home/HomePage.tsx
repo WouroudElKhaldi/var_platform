@@ -258,18 +258,26 @@ export function HomePage() {
           Category quick links
           ------------------------------------------------------------------ */}
       <section className="mx-auto max-w-7xl px-4 pt-12">
-        <motion.div {...stagger(0.03)} className="flex flex-wrap gap-2">
-          {categories.map((c) => (
-            <motion.div key={c.id} {...staggerChild}>
-              <Link
-                to={`/fact-checks?category=${c.slug}`}
-                className="inline-block rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-foreground"
-              >
-                {isAr ? c.nameAr : c.nameEn}
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+        {isPending ? (
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-8 w-24 rounded-full" />
+            ))}
+          </div>
+        ) : (
+          <motion.div {...stagger(0.03)} className="flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <motion.div key={c.id} {...staggerChild}>
+                <Link
+                  to={`/fact-checks?category=${c.slug}`}
+                  className="inline-block rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+                >
+                  {isAr ? c.nameAr : c.nameEn}
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
       </section>
 
       {/* ------------------------------------------------------------------

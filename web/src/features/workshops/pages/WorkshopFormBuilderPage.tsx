@@ -20,6 +20,8 @@ import {
 import { useSetWorkshopFormFields, useStaffWorkshop } from '../hooks/useWorkshops'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -67,7 +69,7 @@ export function WorkshopFormBuilderPage() {
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
   const navigate = useNavigate()
-  const { data: workshop } = useStaffWorkshop(id ?? '')
+  const { data: workshop, isPending } = useStaffWorkshop(id ?? '')
   const [fields, setFields] = useState<EventFormField[]>(() => initialFields(workshop))
   const setFormFields = useSetWorkshopFormFields()
 
@@ -78,6 +80,18 @@ export function WorkshopFormBuilderPage() {
     if (workshop) setFields(initialFields(workshop))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workshop?.id])
+
+  if (isPending) {
+    return (
+      <div className="max-w-2xl space-y-6">
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="h-7 w-56" />
+        </div>
+        <FormSectionSkeleton fields={3} />
+      </div>
+    )
+  }
 
   function addField() {
     setFields((prev) => [

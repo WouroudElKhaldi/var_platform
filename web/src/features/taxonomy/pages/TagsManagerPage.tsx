@@ -45,7 +45,7 @@ export function TagsManagerPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
 
-  const { data: tags = [] } = useTags()
+  const { data: tags = [], isPending } = useTags()
 
   const createTag = useCreate()
   const updateTag = useUpdate()
@@ -151,6 +151,7 @@ export function TagsManagerPage() {
         data={tags}
         keyExtractor={(tag) => tag.id}
         emptyState={<EmptyState icon={TagIcon} title={t('tags.empty')} />}
+        loading={isPending}
       />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

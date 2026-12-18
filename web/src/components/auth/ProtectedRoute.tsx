@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useSession } from '@/lib/auth-client'
+import { PageLoadingSkeleton } from '@/components/composite/skeletons'
 
 // Temporary, demo-only bypass — set only by scripts/demo.ps1 via a
 // VITE_DEMO_MODE=true shell env var, never committed anywhere as a default.
@@ -18,7 +19,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   }
 
   if (isPending) {
-    return null
+    return <PageLoadingSkeleton />
   }
 
   if (!session?.user) {

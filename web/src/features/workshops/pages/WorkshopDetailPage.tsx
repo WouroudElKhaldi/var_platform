@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Calendar, MapPin, Users } from 'lucide-react'
 import { useWorkshop, workshopStatus } from '../hooks/useWorkshops'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { DetailSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
@@ -10,7 +11,15 @@ export function WorkshopDetailPage() {
   const { t, i18n } = useTranslation('workshops')
   const { slug = '' } = useParams()
   const isAr = i18n.language === 'ar'
-  const { data: workshop } = useWorkshop(slug)
+  const { data: workshop, isPending } = useWorkshop(slug)
+
+  if (isPending) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-8">
+        <DetailSkeleton className="max-w-3xl" />
+      </div>
+    )
+  }
 
   if (!workshop) {
     return (

@@ -26,7 +26,7 @@ import { getInitials } from '@/lib/utils'
 export function TeamAccountsPage() {
   const { t } = useTranslation('admin')
 
-  const { data: page } = useTeamAccounts()
+  const { data: page, isPending } = useTeamAccounts()
   const { data: roles = [] } = useRoles()
   const assignRoles = useAssignRoles()
 
@@ -93,6 +93,7 @@ export function TeamAccountsPage() {
         columns={columns}
         data={accounts}
         keyExtractor={(m) => m.id}
+        loading={isPending}
         emptyState={<EmptyState icon={Users} title={t('team.empty', 'No accounts yet')} />}
       />
     </div>

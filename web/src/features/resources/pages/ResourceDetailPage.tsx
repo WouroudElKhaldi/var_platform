@@ -4,6 +4,7 @@ import { Download, ExternalLink } from 'lucide-react'
 import { useResource } from '../hooks/useResources'
 import { getResourceVisual } from '../resourceTypeConfig'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { DetailSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
@@ -11,7 +12,15 @@ export function ResourceDetailPage() {
   const { t, i18n } = useTranslation('resources')
   const { id = '' } = useParams()
   const isAr = i18n.language === 'ar'
-  const { data: resource } = useResource(id)
+  const { data: resource, isPending } = useResource(id)
+
+  if (isPending) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-8">
+        <DetailSkeleton className="max-w-3xl" />
+      </div>
+    )
+  }
 
   if (!resource) {
     return (

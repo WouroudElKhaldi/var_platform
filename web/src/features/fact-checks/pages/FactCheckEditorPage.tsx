@@ -12,6 +12,8 @@ import {
 import type { ContentStatus } from '@/types'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { FormSection } from '@/components/composite/FormSection'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 import { RichTextEditor } from '@/components/composite/RichTextEditor'
 import { Stepper } from '@/components/composite/Stepper'
 import { Input } from '@/components/ui/input'
@@ -42,7 +44,7 @@ export function FactCheckEditorPage() {
   const isAr = i18n.language === 'ar'
   const { id } = useParams()
   const navigate = useNavigate()
-  const { data: existing } = useStaffFactCheck(id ?? '')
+  const { data: existing, isLoading: isPending } = useStaffFactCheck(id ?? '')
   const { data: categories = [] } = useCategories()
   const { data: verdicts = [] } = useVerdicts()
   const createFactCheck = useCreateFactCheck()
@@ -50,7 +52,9 @@ export function FactCheckEditorPage() {
   const transitionFactCheck = useTransitionFactCheck()
 
   const { register, control, handleSubmit } = useForm<EditorForm>({
-    defaultValues: existing
+    // The record arrives after the first render: `values` fills the form then,
+    // and a background refresh doesn't overwrite what you are typing.
+    values: existing
       ? {
           titleAr: existing.titleAr,
           titleEn: existing.titleEn,
@@ -62,7 +66,9 @@ export function FactCheckEditorPage() {
           verdictId: existing.verdict?.id ?? '',
           sources: existing.sources.map((s) => ({ labelAr: s.labelAr, url: s.url, archivedUrl: s.archivedUrl ?? '', isRightOfReply: s.isRightOfReply })),
         }
-      : { sources: [{ labelAr: '', url: '', archivedUrl: '', isRightOfReply: false }] },
+      : undefined,
+    resetOptions: { keepDirtyValues: true },
+    defaultValues: { sources: [{ labelAr: '', url: '', archivedUrl: '', isRightOfReply: false }] },
   })
   const { fields, append, remove } = useFieldArray({ control, name: 'sources' })
 
@@ -125,6 +131,16 @@ export function FactCheckEditorPage() {
 
   const isSaving =
     createFactCheck.isPending || updateFactCheck.isPending || transitionFactCheck.isPending
+
+  if (isPending) {
+    return (
+      <div className="max-w-3xl space-y-6">
+        <Skeleton className="h-9 w-64" />
+        <FormSectionSkeleton fields={4} />
+        <FormSectionSkeleton fields={3} />
+      </div>
+    )
+  }
 
   return (
     <form onSubmit={handleSubmit((data) => onSave(data, existing?.status ?? 'DRAFT'))} className="max-w-3xl space-y-6">

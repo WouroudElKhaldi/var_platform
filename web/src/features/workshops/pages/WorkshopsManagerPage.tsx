@@ -103,7 +103,7 @@ function emptyForm(existing?: WorkshopEvent): WorkshopForm {
 }
 
 export function WorkshopsManagerPage() {
-  const { data: workshops = [] } = useWorkshops()
+  const { data: workshops = [], isPending } = useWorkshops()
 
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
@@ -244,6 +244,7 @@ export function WorkshopsManagerPage() {
         keyExtractor={(w) => w.id}
         onRowClick={(w) => navigate(`/dashboard/workshops/${w.id}/form-builder`)}
         emptyState={<EmptyState icon={CalendarDays} title={t('workshopsManager.empty')} />}
+        loading={isPending}
       />
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>

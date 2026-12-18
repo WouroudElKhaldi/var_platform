@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { FormSectionSkeleton } from '@/components/composite/skeletons'
 import { Skeleton } from '@/components/ui/skeleton'
 
 export function MyAccountPage() {
@@ -22,8 +23,9 @@ export function MyAccountPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-8">
-        <Skeleton className="h-40 w-full" />
+      <div className="mx-auto max-w-xl space-y-6 px-4 py-8">
+        <Skeleton className="h-7 w-40" />
+        <FormSectionSkeleton fields={4} />
       </div>
     )
   }

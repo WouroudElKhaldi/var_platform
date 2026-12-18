@@ -11,7 +11,7 @@ import type { Submission } from '@/types'
 export function SubmissionInboxPage() {
   const { t } = useTranslation('dashboard')
   const navigate = useNavigate()
-  const { data: submissions } = useSubmissions()
+  const { data: submissions, isPending } = useSubmissions()
 
   const columns: DataTableColumn<Submission>[] = [
     {
@@ -51,6 +51,7 @@ export function SubmissionInboxPage() {
         keyExtractor={(s) => s.id}
         onRowClick={(s) => navigate(`/dashboard/submissions/${s.id}`)}
         emptyState={<EmptyState title={t('submissionInbox.empty')} />}
+        loading={isPending}
       />
     </div>
   )

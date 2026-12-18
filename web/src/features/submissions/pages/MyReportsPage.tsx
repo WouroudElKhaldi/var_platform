@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useSubmissions } from '../hooks/useSubmissions'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { ListRowsSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { SubmissionReportType } from '@/types'
@@ -11,7 +12,7 @@ const TYPES: SubmissionReportType[] = ['CLAIM', 'LINK', 'PHOTO', 'VIDEO', 'AI_IM
 
 export function MyReportsPage() {
   const { t } = useTranslation('submissions')
-  const { data: submissions } = useSubmissions()
+  const { data: submissions, isPending } = useSubmissions()
   const [filter, setFilter] = useState<SubmissionReportType | 'ALL'>('ALL')
 
   const filtered = submissions?.filter((s) => filter === 'ALL' || s.reportType === filter) ?? []
@@ -31,7 +32,9 @@ export function MyReportsPage() {
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {isPending ? (
+        <ListRowsSkeleton count={5} />
+      ) : filtered.length === 0 ? (
         <EmptyState title={t('myReports.empty')} />
       ) : (
         <ul className="space-y-3">

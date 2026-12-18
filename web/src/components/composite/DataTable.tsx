@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { TableSkeleton } from '@/components/composite/skeletons'
 
 export interface DataTableColumn<T> {
   header: string
@@ -15,13 +16,19 @@ interface DataTableProps<T> {
   onRowClick?: (row: T) => void
   /** Visually-hidden table caption — screen readers announce it before the first cell. */
   caption?: string
+  /** While true, renders skeleton rows matching `columns` instead of `data`. */
+  loading?: boolean
 }
 
 // Presentational only, no entrance motion — this is dashboard staff tooling,
 // used repeatedly by the same small team every day. Per the motion spec,
 // tables here should be instant; row hover/click stays a plain CSS
 // transition (functional, not a "signature moment").
-export function DataTable<T>({ columns, data, keyExtractor, emptyState, onRowClick, caption }: DataTableProps<T>) {
+export function DataTable<T>({ columns, data, keyExtractor, emptyState, onRowClick, caption, loading }: DataTableProps<T>) {
+  if (loading) {
+    return <TableSkeleton columns={columns.length} caption={caption} />
+  }
+
   if (data.length === 0 && emptyState) {
     return <>{emptyState}</>
   }

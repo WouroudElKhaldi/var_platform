@@ -16,7 +16,7 @@ export function AllFactChecksPage() {
 
   // Every status, scoped server-side — a holder of `view_reports_assigned` gets
   // only their own work back, so there is no client-side filtering to get wrong.
-  const { data: page } = useStaffFactChecks()
+  const { data: page, isPending } = useStaffFactChecks()
   const factChecks = page?.items ?? []
 
   const columns: DataTableColumn<FactCheck>[] = [
@@ -47,6 +47,7 @@ export function AllFactChecksPage() {
         data={factChecks}
         keyExtractor={(fc) => fc.id}
         onRowClick={(fc) => navigate(`/dashboard/fact-checks/${fc.id}`)}
+        loading={isPending}
       />
     </div>
   )

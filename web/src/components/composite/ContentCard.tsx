@@ -61,7 +61,17 @@ export function ContentCard({
           viewTransition
           className="block h-full outline-none focus-visible:ring-3 focus-visible:-outline-offset-2 focus-visible:ring-ring/50"
         >
-          <div className={`relative w-full overflow-hidden bg-brand ${isLead ? 'aspect-16/10' : 'aspect-4/3'}`}>
+          {/* Lead cards sit in a grid cell that spans 2 rows from `lg` up
+              (see HomePage/FactCheckListingPage's `lg:row-span-2`) — below
+              that they're just wide, not tall, so the fixed ratio fits. At
+              `lg`+ a fixed aspect-ratio would stop short of the tall cell
+              and leave a gap under the art, so it switches to filling the
+              cell's actual height instead. */}
+          <div
+            className={`relative w-full overflow-hidden bg-brand ${
+              isLead ? 'aspect-16/10 lg:aspect-auto lg:h-full' : 'aspect-4/3'
+            }`}
+          >
             {coverImageUrl ? (
               <img
                 src={coverImageUrl}

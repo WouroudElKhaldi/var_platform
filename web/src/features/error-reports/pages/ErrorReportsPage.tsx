@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/composite/PageHeader'
 import { StatCard } from '@/components/composite/StatCard'
 import { DataTable, type DataTableColumn } from '@/components/composite/DataTable'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { StatCardRowSkeleton } from '@/components/composite/skeletons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,7 +26,7 @@ import type { ErrorReport } from '@/types'
 const { useUpdate, useDelete } = createDevDataMutations<ErrorReport>('error-reports', 'error-reports')
 
 export function ErrorReportsPage() {
-  const { data: page } = useErrorReports()
+  const { data: page, isPending } = useErrorReports()
   const reports = page?.items ?? []
 
   const { t, i18n } = useTranslation('admin')
@@ -91,14 +92,18 @@ export function ErrorReportsPage() {
     <div className="space-y-6">
       <PageHeader title={t('errorReports.title')} description={t('errorReports.description')} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={t('errorReports.open')}
-          value={openCount}
-          icon={AlertTriangle}
-          tone={openCount > 0 ? 'attention' : 'neutral'}
-        />
-      </div>
+      {isPending ? (
+        <StatCardRowSkeleton count={1} className="sm:grid-cols-2 lg:grid-cols-4" />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label={t('errorReports.open')}
+            value={openCount}
+            icon={AlertTriangle}
+            tone={openCount > 0 ? 'attention' : 'neutral'}
+          />
+        </div>
+      )}
 
       <DataTable
         caption={t('errorReports.title')}
@@ -106,6 +111,7 @@ export function ErrorReportsPage() {
         data={reports}
         keyExtractor={(r) => r.id}
         emptyState={<EmptyState icon={AlertTriangle} title={t('errorReports.empty')} />}
+        loading={isPending}
       />
     </div>
   )

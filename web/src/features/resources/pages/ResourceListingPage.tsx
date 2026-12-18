@@ -7,16 +7,31 @@ import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Skeleton } from '@/components/ui/skeleton'
 
 export function ResourceListingPage() {
   const { t, i18n } = useTranslation(['resources', 'common'])
   const isAr = i18n.language === 'ar'
-  const { data: resources } = useResources()
+  const { data: resources, isPending } = useResources()
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <PageHeader title={t('listing.title')} description={t('listing.description')} />
-      {resources && resources.length === 0 ? (
+      {isPending ? (
+        <div className="space-y-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Card key={i}>
+              <CardContent className="flex items-start gap-4 p-4">
+                <Skeleton className="size-12 shrink-0 rounded-lg" />
+                <div className="min-w-0 flex-1 space-y-2">
+                  <Skeleton className="h-4.5 w-1/2" />
+                  <Skeleton className="h-3.5 w-3/4" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : resources && resources.length === 0 ? (
         <EmptyState icon={FolderOpen} title={t('listing.empty', 'No resources yet')} variant="public" />
       ) : (
         <div className="space-y-4">

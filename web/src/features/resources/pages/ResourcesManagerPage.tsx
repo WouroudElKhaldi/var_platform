@@ -74,7 +74,7 @@ function emptyForm(existing?: Resource): ResourceForm {
 }
 
 export function ResourcesManagerPage() {
-  const { data: resources = [] } = useResources()
+  const { data: resources = [], isPending } = useResources()
 
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
@@ -172,6 +172,7 @@ export function ResourcesManagerPage() {
         data={resources}
         keyExtractor={(r) => r.id}
         emptyState={<EmptyState icon={FileText} title={t('resourcesManager.empty')} />}
+        loading={isPending}
       />
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>

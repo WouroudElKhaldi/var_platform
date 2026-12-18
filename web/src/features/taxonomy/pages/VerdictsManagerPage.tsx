@@ -22,6 +22,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { useVerdicts, verdictMutations } from '../hooks/useTaxonomy'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { TableSkeleton } from '@/components/composite/skeletons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -59,7 +60,7 @@ export function VerdictsManagerPage() {
   const isAr = i18n.language === 'ar'
 
   // The API already returns these ordered, so the local sort is gone.
-  const { data: verdicts = [] } = useVerdicts()
+  const { data: verdicts = [], isPending } = useVerdicts()
 
   const [items, setItems] = useState<Verdict[]>(verdicts)
   useEffect(() => setItems(verdicts), [verdicts])
@@ -142,7 +143,9 @@ export function VerdictsManagerPage() {
         }
       />
 
-      {items.length === 0 ? (
+      {isPending ? (
+        <TableSkeleton columns={5} caption={t('verdicts.title')} />
+      ) : items.length === 0 ? (
         <EmptyState icon={ShieldCheck} title={t('verdicts.empty')} />
       ) : (
         <div className="max-h-[70vh] overflow-auto rounded-lg border border-border bg-card">

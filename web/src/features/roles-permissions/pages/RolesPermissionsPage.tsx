@@ -8,6 +8,8 @@ import {
   type PermissionCatalogEntry,
   type RoleSummary,
 } from '@/features/team/hooks/useTeam'
+import { TableSkeleton } from '@/components/composite/skeletons'
+import { Skeleton } from '@/components/ui/skeleton'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { Badge } from '@/components/ui/badge'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -48,8 +50,9 @@ export function RolesPermissionsPage() {
   const { t, i18n } = useTranslation('admin')
   const isAr = i18n.language === 'ar'
 
-  const { data: roles = [] } = useRoles()
-  const { data: catalogue = [] } = usePermissionCatalogue()
+  const { data: roles = [], isPending: rolesPending } = useRoles()
+  const { data: catalogue = [], isPending: cataloguePending } = usePermissionCatalogue()
+  const isPending = rolesPending || cataloguePending
   const setRolePermissions = useSetRolePermissions()
 
   // Group the catalogue the way the sidebar is ordered, so the matrix reads in
@@ -120,6 +123,17 @@ export function RolesPermissionsPage() {
         )}
       />
 
+      {isPending ? (
+        <div className="space-y-6">
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={i} className="h-6 w-24 rounded-full" />
+            ))}
+          </div>
+          <TableSkeleton columns={6} rows={8} caption={t('rolesPermissions.title')} />
+        </div>
+      ) : (
+        <>
       <div className="flex flex-wrap gap-2">
         {roles.map((role) => (
           <Badge key={role.id} variant="outline" className="gap-1.5">
@@ -241,6 +255,8 @@ export function RolesPermissionsPage() {
           </tbody>
         </table>
       </div>
+        </>
+      )}
     </div>
   )
 }

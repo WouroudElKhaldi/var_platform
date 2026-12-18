@@ -5,6 +5,7 @@ import { Search as SearchIcon } from 'lucide-react'
 import { useSearch } from '../hooks/useSearch'
 import { PageHeader } from '@/components/composite/PageHeader'
 import { EmptyState } from '@/components/composite/EmptyState'
+import { ListRowsSkeleton } from '@/components/composite/skeletons'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -19,7 +20,7 @@ export function SearchResultsPage() {
   // Server-side now, and searching both languages plus summaries and bodies —
   // the old client-side version only matched titles, and only in whichever
   // language happened to be active.
-  const { data } = useSearch(q)
+  const { data, isLoading: isPending } = useSearch(q)
 
   const results = [
     ...(data?.factChecks ?? []).map((fc) => ({
@@ -62,7 +63,9 @@ export function SearchResultsPage() {
 
       {q && <p className="mb-4 text-sm text-muted-foreground">{t('resultsFor', { query: q })}</p>}
 
-      {q && results.length === 0 ? (
+      {q && isPending ? (
+        <ListRowsSkeleton count={4} />
+      ) : q && results.length === 0 ? (
         <EmptyState title={t('empty')} />
       ) : (
         <ul className="space-y-2">
