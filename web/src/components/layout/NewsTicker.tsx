@@ -72,7 +72,11 @@ export function NewsTicker() {
     socket.on('news:new', (newItems: NewsTickerItemDto[]) => {
       const matching = newItems.filter((item) => item.language === language)
       if (matching.length === 0) return
-      setItems((current) => [...matching, ...current].slice(0, 30))
+      setItems((current) => {
+        // a headline can come both from the first load and from the live feed
+        const fresh = new Set(matching.map((item) => item.id))
+        return [...matching, ...current.filter((item) => !fresh.has(item.id))].slice(0, 30)
+      })
     })
     return () => {
       socket.disconnect()

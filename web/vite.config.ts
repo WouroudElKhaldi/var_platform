@@ -41,13 +41,13 @@ export default defineConfig({
     }),
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: process.env.API_URL ?? 'http://localhost:3000',
         changeOrigin: true,
       },
       // Socket.IO's transport path — used by the live news ticker
       // (io('/news-ticker') connects here, namespace-routed on top).
       '/socket.io': {
-        target: 'http://localhost:3000',
+        target: process.env.API_URL ?? 'http://localhost:3000',
         changeOrigin: true,
         ws: true,
       },

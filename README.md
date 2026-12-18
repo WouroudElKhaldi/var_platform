@@ -1,5 +1,18 @@
 # VAR Platform
 
+<p>
+  <img src="docs/screenshots/home-laptop.webp" width="74%" alt="The home page, on a laptop" />
+  <img src="docs/screenshots/home-phone.webp" width="21%" alt="The home page, on a phone" />
+</p>
+<p>
+  <img src="docs/screenshots/fact-checks-laptop.webp" width="74%" alt="The fact-checks, on a laptop" />
+  <img src="docs/screenshots/fact-checks-phone.webp" width="21%" alt="The fact-checks, on a phone" />
+</p>
+<p>
+  <img src="docs/screenshots/dashboard-laptop.webp" width="74%" alt="The dashboard, on a laptop" />
+  <img src="docs/screenshots/dashboard-phone.webp" width="21%" alt="The dashboard, on a phone" />
+</p>
+
 Monorepo for VAR (Validated Arab Reports)'s public website, editorial dashboard, and
 backend API. See `CLAUDE.md` and `docs/` for the full spec — this file only records
 structural decisions made while building Phase 0 that aren't self-evident from the code.
@@ -42,10 +55,8 @@ a deviation from the spec.
   PDF's third swatch) wasn't dropped — it's kept as a separate `--highlight` token
   (`bg-highlight`/`text-highlight` in Tailwind) for narrower future uses like verdict
   badges or alerts, outside the three admin-editable branding fields.
-- Fonts: Mortend Bold (display/heading), Axiforma (Latin body/UI), Noto Kufi Arabic
-  (Arabic, OFL-licensed) — see `web/src/assets/fonts/`. Mortend Bold's bundled license
-  says "personal use only"; VAR staff supplied the file directly and asked for it to be
-  used regardless — flagging here for the record, not blocking the build.
+- Fonts: Mortend Bold (headings) and Axiforma (Latin text) are licensed, so they are not in this
+  repository: the site falls back to other fonts without them. Noto Kufi Arabic (OFL) is included.
 - Logo: the تقارير عربية موثقة ("Verified Arab Reports") tagline lockup is the confirmed
   default, in navy/white/orange variants under `web/src/assets/brand/`. No square
   icon-only mark exists in the delivered raster exports (only full wordmark lockups) —

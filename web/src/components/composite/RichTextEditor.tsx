@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import Image from '@tiptap/extension-image'
 import {
@@ -40,8 +39,8 @@ interface RichTextEditorProps {
 export function RichTextEditor({ value, onChange, placeholder, dir = 'ltr', className }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ heading: { levels: [2, 3] } }),
-      Link.configure({ openOnClick: false, autolink: true }),
+      // StarterKit 3 brings its own Link: adding the extension again registers it twice.
+      StarterKit.configure({ heading: { levels: [2, 3] }, link: { openOnClick: false, autolink: true } }),
       Image,
       Placeholder.configure({ placeholder }),
     ],
